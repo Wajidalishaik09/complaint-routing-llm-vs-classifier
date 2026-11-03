@@ -1,0 +1,15 @@
+# Usage:
+#   docker compose run --rm pipeline                          # verify the environment
+#   docker compose run --rm pipeline python src/02_filter.py  # run a stage
+#
+# data/, results/ and notes/ are bind-mounted, so outputs land on the host
+# exactly as if the scripts had been run natively.
+
+services:
+  pipeline:
+    build: .
+    volumes:
+      - ./data:/app/data
+      - ./results:/app/results
+      - ./notes:/app/notes
+    working_dir: /app

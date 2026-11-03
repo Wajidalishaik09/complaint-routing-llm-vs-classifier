@@ -158,3 +158,25 @@ Package versions: `notes/environment.txt`.
 
 - [CFPB Consumer Complaint Database Narratives Archive](https://www.consumerfinance.gov/foia-requests/foia-electronic-reading-room/cfpb-consumer-complaint-database-narratives-archive/)
 - [CFPB Consumer Complaint Database field reference](https://cfpb.github.io/api/ccdb/fields.html)
+
+## Running in Docker
+
+The environment is pinned so the results can be reproduced without matching the
+authoring machine's Python installation.
+
+```bash
+docker compose run --rm pipeline                           # verify the environment
+docker compose run --rm pipeline python src/02_filter.py   # run a stage
+```
+
+`data/`, `results/` and `notes/` are bind-mounted, so outputs land on the host
+exactly as if the scripts had run natively. The raw CFPB exports are not included
+(3.4 GB) and must be downloaded into `data/raw/` first; `src/02_filter.py` and
+`src/03_split.py` rebuild everything downstream of them.
+
+**On numerical reproducibility.** The experimental design reproduces exactly: the
+sealed test set is byte-identical (verify against `notes/checksums.txt`) and all
+sampling uses a fixed seed. The arithmetic does not reproduce bit-identically
+across processor architectures — results here were produced on arm64 (Apple M4),
+and BLAS implementations differ on amd64, so figures may vary in roughly the
+fourth decimal place.

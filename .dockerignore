@@ -1,0 +1,10 @@
+.git
+.venv
+.env
+data/
+results/
+notebooks/
+notes/
+*.pdf
+__pycache__/
+.DS_Store
