@@ -164,3 +164,110 @@ that no result was tuned against the test set.
 ### Next session starts with
 - src/04_method_a.py — the Method A learning curve at 100, 500, 2,000,
   10,000 and 50,000 training examples, three repeats at the smaller sizes.
+
+### Environment note (Day 1, later)
+The project venv was never created — the command was lost when zsh treated a
+pasted `#` comment literally. The scripts run under the existing Anaconda
+`base` environment, which already provides pandas, scikit-learn, matplotlib
+and pyarrow. Because that environment is shared rather than project-specific,
+exact package versions must be exported to notes/environment.txt and
+committed for the reproducibility deliverable.
+
+Also noted: piping python output into `tee` buffers stdout, so a long run
+appears to produce nothing. Use `python -u` for unbuffered output.
+
+---
+
+## 2026-11-03 (Day 1, evening) — Method A learning curve complete
+
+Week 2 deliverable finished on Day 1.
+
+**Did:** ran src/04_method_a.py — TF-IDF + logistic regression at 100, 500,
+2,000, 10,000 and 50,000 training examples, three repeats at the three
+smaller sizes, all scored on the sealed 2,000-complaint test set.
+
+### Learning curve (results/learning_curve.csv)
+
+| n | accuracy | macro-F1 | macro-F1 min | macro-F1 max | sec/1000 predict |
+|---|---|---|---|---|---|
+| 100 | 0.7380 | 0.2409 | 0.2132 | 0.2618 | 0.131 |
+| 500 | 0.8047 | 0.3914 | 0.3355 | 0.4384 | 0.142 |
+| 2,000 | 0.8380 | 0.5201 | 0.5148 | 0.5274 | 0.160 |
+| 10,000 | 0.8665 | 0.6652 | — | — | 0.176 |
+| 50,000 | 0.8695 | 0.7018 | — | — | 0.197 |
+
+Fit times: 1–3s at the small sizes, 10s at 10,000, 50s at 50,000.
+Prediction cost is ~0.2 seconds per 1,000 complaints (Mac M4, CPU only).
+
+**Majority-class baseline accuracy = 0.6190.** A model that always predicted
+"credit reporting" and read no text at all would score 0.619. The 100-example
+model's 0.738 accuracy is therefore only 12pp better than reading nothing,
+while its macro-F1 of 0.241 shows it is barely functioning. This is the
+concrete justification for reporting macro-F1 as the primary measure.
+
+### Finding: accuracy saturates, macro-F1 does not
+
+From 100 to 50,000 examples accuracy rises 13pp (0.738 -> 0.870) but
+macro-F1 rises 46pp (0.241 -> 0.702), nearly tripling. From 10,000 to 50,000
+accuracy gains only 0.3pp while macro-F1 still gains 3.7pp. Accuracy is
+saturated by the 61.9% dominant category; macro-F1 is what actually tracks
+the model learning the rare categories.
+
+### RISK TO THE MAIN DELIVERABLE: the curve has not plateaued
+
+Macro-F1 is still climbing at 50,000 (0.6652 -> 0.7018). If Method B scores
+above ~0.70 macro-F1, the crossover point lies beyond the measured range and
+the answer becomes "more than 50,000 examples" rather than a specific N,
+which substantially weakens the decision rule the memo requires.
+Mitigation available: the training pool holds 646,057 complaints, so the
+curve can be extended to 100,000 and 200,000. Decide after the Week 3 LLM
+result, since the need depends on where the LLM line falls.
+
+### Per-category results at 50,000 (results/method_a_per_category.csv)
+
+| Category | test n | precision | recall | F1 |
+|---|---|---|---|---|
+| Credit reporting or other personal consumer reports | 1,238 | 0.978 | 0.899 | 0.937 |
+| Debt collection | 281 | 0.741 | 0.875 | 0.803 |
+| Checking or savings account | 133 | 0.791 | 0.797 | 0.794 |
+| Credit card | 130 | 0.710 | 0.846 | 0.772 |
+| Money transfer, virtual currency, or money service | 65 | 0.736 | 0.815 | 0.774 |
+| Mortgage | 46 | 0.778 | 0.913 | 0.840 |
+| Vehicle loan or lease | 38 | 0.683 | 0.737 | 0.709 |
+| Payday loan, title loan, personal loan, or advance loan | 27 | 0.436 | 0.630 | 0.515 |
+| Student loan | 25 | 0.655 | 0.760 | 0.704 |
+| Prepaid card | 10 | 0.750 | 0.300 | 0.429 |
+| Debt or credit management | 7 | 1.000 | 0.286 | 0.444 |
+
+### Finding: the measure chosen moves the headline by 10 points
+
+- macro-F1 across all 11 categories:                    0.7018
+- macro-F1 across the 7 categories with >=30 test n:    0.8040
+
+The 10pp gap comes entirely from four categories with 7–27 test examples.
+"Debt or credit management" has precision 1.000 and recall 0.286 — it made
+two predictions, both correct, and missed five. On seven examples that is
+noise, not a measurement. This is concrete evidence for open question 2:
+the choice of measure will move the break-even estimate materially, so
+Dr. Guha should decide which is the headline.
+
+### Finding: the dominant error is a genuine dual-product case
+
+Top confusions at 50,000:
+  76  true=Credit reporting  -> predicted=Debt collection
+  20  true=Credit reporting  -> predicted=Credit card
+  18  true=Debt collection   -> predicted=Credit reporting
+  12  true=Checking/savings  -> predicted=Credit card
+  10  true=Money transfer    -> predicted=Checking/savings
+
+Credit reporting <-> debt collection accounts for 94 of roughly 261 errors.
+A debt sent to a collections agency and also reported to a credit bureau
+genuinely involves both products; the consumer selected one. This is the
+"genuinely two products" bucket of the Week 5 error analysis, identified
+with evidence in Week 2. Read a sample of these 94 before Week 5.
+
+### Next session starts with
+- `conda list --export > notes/environment.txt` for the reproducibility
+  deliverable (running in Anaconda base, not an isolated venv).
+- Plot the learning curve.
+- API account, spending cap, and prompt v1 on the 200-complaint dev set.

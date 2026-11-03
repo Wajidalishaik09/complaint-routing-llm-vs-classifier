@@ -1,0 +1,28 @@
+n=   100 rep=0  acc=0.7425  macroF1=0.2476  fit=2s
+n=   100 rep=1  acc=0.7465  macroF1=0.2618  fit=1s
+n=   100 rep=2  acc=0.7250  macroF1=0.2132  fit=1s
+n=   500 rep=0  acc=0.8175  macroF1=0.4384  fit=2s
+n=   500 rep=1  acc=0.7910  macroF1=0.3355  fit=2s
+n=   500 rep=2  acc=0.8055  macroF1=0.4003  fit=0s
+n= 2,000 rep=0  acc=0.8430  macroF1=0.5274  fit=3s
+n= 2,000 rep=1  acc=0.8350  macroF1=0.5180  fit=3s
+n= 2,000 rep=2  acc=0.8360  macroF1=0.5148  fit=3s
+n=10,000 rep=0  acc=0.8665  macroF1=0.6652  fit=10s
+n=50,000 rep=0  acc=0.8695  macroF1=0.7018  fit=50s
+
+       accuracy_mean  macro_f1_mean  macro_f1_min  macro_f1_max  sec_per_1000
+n                                                                            
+100           0.7380         0.2409        0.2132        0.2618        0.1307
+500           0.8047         0.3914        0.3355        0.4384        0.1423
+2000          0.8380         0.5201        0.5148        0.5274        0.1600
+10000         0.8665         0.6652        0.6652        0.6652        0.1760
+50000         0.8695         0.7018        0.7018        0.7018        0.1970
+
+Saved results/learning_curve.csv and method_a_confusion.csv
+
+Top confusions:
+    76  true=Credit reporting or other personal consumer reports  ->  predicted=Debt collection
+    20  true=Credit reporting or other personal consumer reports  ->  predicted=Credit card
+    18  true=Debt collection  ->  predicted=Credit reporting or other personal consumer reports
+    12  true=Checking or savings account  ->  predicted=Credit card
+    10  true=Money transfer, virtual currency, or money service  ->  predicted=Checking or savings account
