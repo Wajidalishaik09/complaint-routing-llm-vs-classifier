@@ -8,3 +8,6 @@ data/splits/train_pool.parquet
 __pycache__/
 .DS_Store
 .ipynb_checkpoints/
+
+# reading material, not part of the deliverable
+*.pdf
