@@ -1,0 +1,20 @@
+6 files
+
+CCDB_Export_16_March_2026.csv            ISO           614,945 ->   21,640
+CCDB_Export_17_April_2026.csv            ISO           618,293 ->   21,052
+CCDB_Export_18_May_2026.csv              ISO           619,940 ->   17,528
+CCDB_Export_19_June_2026.csv             ISO           620,794 ->   16,820
+CCDB_Export_20_July_2026.csv             ISO           672,036 ->   10,002
+CCDB_Export_21_August_2026.csv           DD/MM/YYYY    667,140 ->        1
+
+combined                                             3,813,148 ->   87,043
+after dedupe on Complaint ID                            87,043 ->   87,043   (0 removed)
+
+SAVED data/interim/filtered.parquet
+  87,043 complaints · 11 categories
+  dates 2026-03-01 to 2026-08-11
+
+FUNNEL FOR YOUR LOGBOOK AND REPORT:
+  raw rows across 6 monthly exports : 3,813,148
+  with a usable narrative + post-Aug-2023 : 87,043
+  after de-duplicating Complaint ID : 87,043
