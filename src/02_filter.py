@@ -9,7 +9,7 @@ Handles two quirks found in the real data:
 Usage:  python src/02_filter.py
 Output: data/interim/filtered.parquet
 """
-import glob
+import pathlib
 import pandas as pd
 
 NARR = "Consumer complaint narrative"
@@ -20,7 +20,25 @@ USE = [DATE, PROD, "Sub-product", "Issue", "Sub-issue", NARR, "Company", CID]
 CUTOFF = pd.Timestamp("2023-08-31")
 CHUNK = 200_000
 
-files = sorted(f for f in glob.glob("data/raw/*.csv") if " 2.csv" not in f)
+# The brief specifies "one or two recent export files, for example those
+# covering March to August 2026". Those six months are six separate monthly
+# exports in the current archive, so "one or two files" cannot be taken
+# literally: two files yield 10,003 complaints, and the brief's own Method A
+# requires a 50,000-example training draw plus a 2,000 test and 200 dev set.
+# March-August 2026 is the range the brief names and the smallest window that
+# satisfies its own method. Recorded in notes/decisions.md.
+WINDOW = [
+    "CCDB_Export_16_March_2026.csv",
+    "CCDB_Export_17_April_2026.csv",
+    "CCDB_Export_18_May_2026.csv",
+    "CCDB_Export_19_June_2026.csv",
+    "CCDB_Export_20_July_2026.csv",
+    "CCDB_Export_21_August_2026.csv",
+]
+files = [f"data/raw/{n}" for n in WINDOW]
+missing = [f for f in files if not pathlib.Path(f).exists()]
+if missing:
+    raise SystemExit(f"missing expected exports: {missing}")
 if not files:
     raise SystemExit("No CSVs in data/raw/")
 print(f"{len(files)} files\n")
@@ -49,6 +67,10 @@ for path in files:
         chunk = chunk[chunk[NARR].notna()]
         if chunk.empty:
             continue
+        # Deliberate deviation from the brief, which says only "keep complaints
+        # that have a narrative": narratives of 20 characters or fewer are
+        # dropped as stubs ("see attached", ".") that carry no routing signal.
+        # Recorded in notes/decisions.md.
         chunk = chunk[chunk[NARR].astype(str).str.strip().str.len() > 20]
         if chunk.empty:
             continue
