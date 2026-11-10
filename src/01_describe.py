@@ -34,7 +34,8 @@ print(f"Largest category is {s['pct'].iloc[0]:.1f}% of the data")
 print("  -> macro-F1 is reported alongside accuracy because a model that")
 print("     always predicted this one category would score well on accuracy.")
 
-print("\nEstimated test-set examples per category (2,000 stratified):")
+print("\nExpected test-set examples per category (2,000 drawn at random; "
+      "actual counts vary):")
 est = (2000 * s["n"] / s["n"].sum()).round(0).astype(int)
 for cat, e in est.items():
     flag = "  << thin" if e < 30 else ""

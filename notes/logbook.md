@@ -343,7 +343,9 @@ Credit reporting, Credit card → Checking.
 
 **Note:** README.md and the 3 Nov logbook entries still quote the superseded
 v1 figures (61.9% credit reporting, 0.7018 macro-F1, 0.619 baseline). They are
-historical; the figures above are current.
+historical; the figures above are current. *(Resolved later on 10 Nov: README
+rewritten with current figures in commit d5a9cdc. The 3 Nov logbook entries
+are left as written, as the historical record.)*
 
 ### Next
 - Freeze prompt v2 (git commit).
@@ -351,3 +353,45 @@ historical; the figures above are current.
   (needs approval; save pricing-page screenshot that day).
 - Friday: one-to-one with Dr. Guha — category table, sealed test set, open
   questions (six files for Mar–Aug, macro-F1 headline, extending the curve).
+
+## 2026-11-10 (evening) — Step C: frozen v2 run once on the test set; audit
+
+**Prompt frozen** in commit e5f2d53 (15:00 UTC), sha256 1bf48dfa8c2a…
+Both test runs started after it (15:05 UTC) and every JSONL row carries that
+prompt hash. The prompt has not changed since.
+
+**Test runs (2,000 complaints each, run once, nothing changed afterwards):**
+| Model | accuracy | macro-F1 | invalid | API errors | mean s/call | wall time |
+|---|---|---|---|---|---|---|
+| gemini-3.5-flash-lite (thinking minimal) | 0.8275 | 0.7532 | 0 | 0 | 0.84 | 1,684 s |
+| gemini-3.8-flash (thinking low) | 0.8425 | 0.7659 | 0 | 0 | 2.86 | 5,714 s |
+Tokens recorded from the API: input 1,540,356 for each model; output 7,705
+(Flash-Lite) and 186,476 output + thinking (Flash). The two models give the
+same answer on 90.6% of test complaints. Raw responses:
+results/method_b/test_*_v2.jsonl. Costs and timings are week 4 work.
+
+**Audit against the brief (before building the week 3 table).** Checked:
+test/dev checksums match the committed ones; 2,000 + 200 + 84,843 = 87,043
+with zero Complaint ID overlap; split code is a plain random draw (seed 42);
+no empty narratives; all dates 1 Mar – 11 Aug 2026; XXXX kept; Method A drew
+only from the pool; the four dev-run files contain dev IDs only (no test
+complaint was used in prompt design); both test files hold exactly the 2,000
+test IDs with matching labels, temperature 0, finish reason STOP. Scores were
+re-computed with an independent script (sklearn defaults) and match.
+
+**Gaps found and fixed:** (1) week 1 "examples" were missing — added
+src/03b_examples.py and results/category_examples.md (one per category, from
+the training pool only); (2) run-day prices marked final in
+notes/assumptions.md; (3) superseded 3 Nov rows in notes/decisions.md marked
+as superseded with current figures; (4) stale print label in
+src/01_describe.py; (5) disclosure added that the 20-complaint trial ran on
+the Free tier before the prepaid cap existed (no charge possible).
+
+**Week numbering.** The brief gives no start date. Counting from Day 1
+(3 Nov), 10 Nov is week 2; the week 1–3 work is complete. To confirm with
+Dr. Guha.
+
+### Next
+- Save a screenshot of aistudio.google.com/docs/pricing (run-day prices).
+- Week 3 table: both methods' test scores (needs approval).
+- Update README status after the table.

@@ -54,7 +54,7 @@ Errors observed:
 - Debt or credit management and Prepaid card have 1 dev complaint each, so
   their F1 on dev is 0 or 1 and carries no information.
 
-Change for v2: proposed, awaiting approval (see logbook / chat 10 Nov 2026).
+Change for v2: proposed and approved 10 Nov 2026 (see v2 below).
 
 ## v2 — 2026-11-10 · `prompts/v2.txt`
 One change from v1 (nothing else edited): a routing rule for the dominant dev
