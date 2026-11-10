@@ -395,3 +395,20 @@ Dr. Guha.
 - Save a screenshot of aistudio.google.com/docs/pricing (run-day prices).
 - Week 3 table: both methods' test scores (needs approval).
 - Update README status after the table.
+
+## 2026-11-10 (late) — Week 3 table built
+
+Built src/06_week3_table.py → results/week3_table.md and .csv: one table with
+both methods' test scores (brief, week 3). It reads saved outputs only — no
+training, no API calls — and checks each LLM file holds exactly the 2,000
+test IDs. Figures shown to 4 decimals to avoid rounding mismatches (e.g.
+0.3745 and 0.8085). README updated: status, week 3 section, layout,
+remaining work.
+
+Run-day prices recorded in notes/evidence/pricing_2026-11-10.md (page text
+retrieved 10 Nov 2026); a manual screenshot is still to be added.
+
+### Next (week 4, after approval)
+- Confusion matrix per LLM; cost and time per 1,000 from recorded tokens.
+- Time myself labelling 50 complaints; find a cited analyst wage.
+- Decision chart.

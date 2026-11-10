@@ -6,11 +6,10 @@ untrained large language model at routing bank complaints — and at what cost?*
 MAIB research project · S P Jain School of Global Management, Dubai
 Shaik Wajid Ali (AM25DXB013) · Supervisor: Dr. Debashis Guha
 
-> **Status: in progress (updated 10 Nov 2026).** Weeks 1–2 complete; week 3 in
-> progress. Method A is measured on the sealed test set. Method B's prompt is
-> designed on the dev set and frozen; it has **not yet been run on the test set**,
-> so the headline break-even figure does not exist yet. Nothing below is a final
-> result.
+> **Status: in progress (updated 10 Nov 2026).** The work for weeks 1–3 is
+> complete: both methods are scored on the same sealed test set
+> ([week 3 table](results/week3_table.md)). Costs, timings and the decision chart
+> (week 4) are not done yet, so there is no break-even figure or decision rule yet.
 
 ---
 
@@ -130,7 +129,7 @@ or savings ↔ money transfer accounts for 62 and debt collection ↔ credit rep
 for 31. Some of these complaints genuinely involve two products; this is examined
 in the week 5 error analysis.
 
-## Method B — LLM with no training (prompt frozen, test run pending)
+## Method B — LLM with no training
 
 Google Gemini API, two models from one provider: **`gemini-3.5-flash-lite`**
 (low-cost, thinking `minimal`) and **`gemini-3.8-flash`** (higher-priced, thinking
@@ -150,7 +149,36 @@ v2 was adopted by a rule written down before it was run (macro-F1 +0.02 on both
 models, no accuracy drop) and frozen in `e5f2d53`. These are **dev-set** scores, not
 results. Full history: [`notes/prompts.md`](notes/prompts.md); model choice and
 prices: [`notes/decisions.md`](notes/decisions.md),
-[`notes/assumptions.md`](notes/assumptions.md).
+[`notes/assumptions.md`](notes/assumptions.md),
+[`notes/evidence/pricing_2026-11-10.md`](notes/evidence/pricing_2026-11-10.md).
+
+## Week 3 — both methods on the same test set
+
+The frozen v2 prompt was run **once** on the 2,000 test complaints on 10 Nov 2026,
+after the freeze commit; nothing was changed after seeing the results. Raw
+responses: `results/method_b/test_*_v2.jsonl`.
+
+| Method | Labelled examples | Accuracy | Macro-F1 | Invalid answers |
+|---|---|---|---|---|
+| Majority baseline | 0 | 0.318 | — | — |
+| Method A | 100 (mean of 3) | 0.576 | 0.375 | — |
+| Method A | 500 (mean of 3) | 0.703 | 0.523 | — |
+| Method A | 2,000 (mean of 3) | 0.762 | 0.626 | — |
+| Method A | 10,000 | 0.809 | 0.741 | — |
+| **Method B: gemini-3.5-flash-lite** | **0** | **0.828** | **0.753** | 0 |
+| **Method B: gemini-3.8-flash** | **0** | **0.843** | **0.766** | 0 |
+| Method A | 50,000 | 0.837 | 0.781 | — |
+
+Source: [`results/week3_table.md`](results/week3_table.md) (4 decimals), built by
+`src/06_week3_table.py` from saved outputs only.
+
+**What it shows so far.** On macro-F1 both LLMs fall between Method A at 10,000
+and at 50,000 labelled examples; no size between those two was measured, so the
+break-even is not yet pinned to a single number. On accuracy, gemini-3.8-flash is
+above Method A at 50,000, while on macro-F1 it is below — the choice of headline
+measure matters. The two LLMs agree on 90.6% of test complaints; their largest
+confusions are the same product pairs Method A confuses (debt collection → credit
+reporting, checking ↔ money transfer), which the week 5 error analysis examines.
 
 ## Repository layout
 
@@ -158,9 +186,11 @@ prices: [`notes/decisions.md`](notes/decisions.md),
 src/01_describe.py     category count table
 src/02_filter.py       load the six exports, filter, de-duplicate
 src/03_split.py        create and seal test/dev/pool  (refuses to run twice)
+src/03b_examples.py    example complaint per category (training pool only)
 src/04_method_a.py     Method A learning curve
 src/05_method_b.py     Method B LLM runner (Gemini API); refuses the test set
                        without --approve-test-run and a committed prompt
+src/06_week3_table.py  week 3 table: both methods' test scores
 prompts/               v1.txt, v2.txt (v2 frozen for the test run)
 notes/                 logbook, decisions, assumptions, prompts, sources, checksums
 results/               every figure quoted above; results/method_b/ holds raw
@@ -191,9 +221,8 @@ Package versions: [`requirements.txt`](requirements.txt) (pinned) and
 
 ## Remaining work
 
-- Week 3 — run the frozen v2 prompt once on the 2,000 test complaints with both models
 - Week 4 — token costs at published prices on the run day, labelling cost measured
-  by timing 50 complaints, decision chart
+  by timing 50 complaints, confusion matrix per method, decision chart
 - Week 5 — hand-audit 150–200 model/label disagreements
 - Week 6 — report, one-page memo with the decision rule, reproducible code
 
