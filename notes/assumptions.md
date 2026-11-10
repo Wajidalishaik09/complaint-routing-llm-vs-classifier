@@ -5,7 +5,7 @@ Every number assumed rather than measured. The brief marks on honest cost assump
 |---|---|---|---|---|
 | 1 | Analyst hourly wage | TBD | TBD — must be a cited salary survey or job-board aggregate, not a guess | |
 | 2 | Seconds to label one complaint | TBD | To be MEASURED by timing myself on 50 complaints (Day 23) | |
-| 3 | LLM input token price | **FINAL — test-run day 10 Nov 2026:** gemini-3.5-flash-lite $0.30/1M; gemini-3.8-flash $0.75/1M (the price in force through 31 Dec 2026; $1.50 from 1 Jan 2027) | aistudio.google.com/docs/pricing (paid tier, Standard), read 10 Nov 2026 — the day both test runs were made; screenshot of the page to be saved (pending) | 2026-11-10 |
+| 3 | LLM input token price | **FINAL — test-run day 10 Nov 2026:** gemini-3.5-flash-lite $0.30/1M; gemini-3.8-flash $0.75/1M (the price in force through 31 Dec 2026; $1.50 from 1 Jan 2027) | aistudio.google.com/docs/pricing (paid tier, Standard), read 10 Nov 2026 — the day both test runs were made; page text recorded in notes/evidence/pricing_2026-11-10.md; manual screenshot still to be added | 2026-11-10 |
 | 4 | LLM output token price (thinking tokens billed as output) | **FINAL — test-run day 10 Nov 2026:** gemini-3.5-flash-lite $2.50/1M; gemini-3.8-flash $3.75/1M (through 31 Dec 2026; $7.50 from 1 Jan 2027) | Same page; thinking billing per aistudio.google.com/docs/thinking | 2026-11-10 |
 | 5 | Annual complaint volume for amortising labelling cost | TBD | Stated assumption; sensitivity analysis required | |
 
