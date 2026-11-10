@@ -7,7 +7,8 @@ import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
-from sklearn.metrics import accuracy_score, f1_score, confusion_matrix
+from sklearn.metrics import (accuracy_score, f1_score, confusion_matrix,
+                             precision_recall_fscore_support)
 
 test = pd.read_parquet("data/splits/test_set.parquet")
 pool = pd.read_parquet("data/splits/train_pool.parquet")
@@ -47,7 +48,10 @@ for n in SIZES:
                      "sec_per_1000_predict": round(pred_s * 1000 / len(test), 3)})
         print(f"n={n:>6,} rep={rep}  acc={acc:.4f}  macroF1={mf1:.4f}  "
               f"fit={fit_s:.0f}s")
-        if mf1 > best[1]:
+        # Confusion matrix and per-category scores come from the largest
+        # training size (fixed in advance), not from whichever run scored best
+        # on the test set - choosing by test score would be a test-set peek.
+        if n == max(SIZES):
             best = (pipe, mf1, pred)
 
 raw = pd.DataFrame(rows)
@@ -67,7 +71,16 @@ labels = sorted(test["product"].unique())
 cm = confusion_matrix(test["product"], best[2], labels=labels)
 pd.DataFrame(cm, index=labels, columns=labels).to_csv(
     "results/method_a_confusion.csv")
-print("\nSaved results/learning_curve.csv and method_a_confusion.csv")
+p, r, f, s = precision_recall_fscore_support(test["product"], best[2],
+                                             labels=labels, zero_division=0)
+per_cat = pd.DataFrame({"test_n": s, "precision": p.round(3),
+                        "recall": r.round(3), "f1": f.round(3)}, index=labels)
+per_cat.sort_values("test_n", ascending=False).to_csv(
+    "results/method_a_per_category.csv")
+print(f"\nPer-category scores at n={max(SIZES):,}:")
+print(per_cat.sort_values("test_n", ascending=False).to_string())
+print("\nSaved results/learning_curve.csv, method_a_raw.csv, "
+      "method_a_confusion.csv, method_a_per_category.csv")
 print("\nTop confusions:")
 cmdf = pd.DataFrame(cm, index=labels, columns=labels)
 pairs = [(cmdf.loc[a, b], a, b) for a in labels for b in labels if a != b]

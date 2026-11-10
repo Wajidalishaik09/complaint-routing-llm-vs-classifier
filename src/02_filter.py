@@ -63,17 +63,13 @@ for path in files:
                              low_memory=False):
         rows_in += len(chunk)
 
-        # Filter 1 — narrative present and non-trivial
+        # Filter 1 — narrative present
         chunk = chunk[chunk[NARR].notna()]
         if chunk.empty:
             continue
-        # Deliberate deviation from the brief, which says only "keep complaints
-        # that have a narrative": narratives of 20 characters or fewer are
-        # dropped as stubs ("see attached", ".") that carry no routing signal.
-        # Recorded in notes/decisions.md.
-        chunk = chunk[chunk[NARR].astype(str).str.strip().str.len() > 20]
-        if chunk.empty:
-            continue
+        # The brief says "keep only complaints that have a narrative" and
+        # nothing more, so no minimum-length filter is applied. (An earlier
+        # 20-character filter was removed on 10 Nov 2026; it removed 0 rows.)
 
         # Filter 2 — received after August 2023
         chunk[DATE] = pd.to_datetime(chunk[DATE], dayfirst=dayfirst,

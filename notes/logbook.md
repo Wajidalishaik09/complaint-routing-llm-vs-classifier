@@ -271,3 +271,83 @@ with evidence in Week 2. Read a sample of these 94 before Week 5.
   deliverable (running in Anaconda base, not an isolated venv).
 - Plot the learning curve.
 - API account, spending cap, and prompt v1 on the 200-complaint dev set.
+
+---
+
+## 2026-11-05 — Re-read the brief against the code; two corrections
+
+**Found:** the 3 Nov run deviated from the brief in two ways.
+1. Data window: ten monthly exports (Jul 2025 – Aug 2026) instead of the
+   brief's "March to August 2026". Narrowed to the six Mar–Aug 2026 exports.
+2. Test set: drawn stratified on product; the brief says "drawn at random".
+   Re-drawn at random (seed 42).
+
+**Result:** 87,043 complaints, 11 categories (src/02_filter.py log in
+results/filter_log.txt). Debt collection is now the largest category (32.7%);
+credit reporting is 4.1%. New sealed checksums in notes/checksums.txt.
+The 3 Nov splits are kept in archive_v1_stratified/ for the audit trail.
+
+---
+
+## 2026-11-10 — Filter fix, API setup, prompt v1 → v2, Method A re-run
+
+**Filter.** Removed the 20-character minimum-narrative filter so the code
+matches the brief ("keep only complaints that have a narrative"). Checked on
+all six exports: 0 of 87,043 narratives were ≤20 characters, so the data and
+the sealed sets are unchanged.
+
+**API and spending cap (week 1 item).** Google Gemini API via AI Studio.
+₹1,000 prepaid balance (2 × ₹500 UPI), auto-reload off; ₹1,000/month budget
+alert with credits excluded. Account moved from the Free tier to Paid Tier 1
+during the day. Credits on the billing account: ₹28,569 free trial (to 9 Feb
+2027) + 4 × ₹952.30 Developer Program credits. Details in notes/assumptions.md.
+
+**Models.** gemini-3.5-flash-lite (inexpensive, thinking minimal) and
+gemini-3.8-flash (higher-priced, thinking low); temperature 0. Reasons and
+rejected alternatives in notes/decisions.md. Prices read from
+aistudio.google.com/docs/pricing on 10 Nov 2026.
+
+**Pipeline trial (brief: 20 before 2,000).** First 20 dev complaints on both
+models (Free tier). 0 invalid answers. Found and fixed: macro-F1 label set,
+no per-call timeout (a stalled call hung the run), 504 not retried.
+
+**Prompt design on the dev set only (200).**
+| | Flash-Lite acc / macro-F1 | Flash acc / macro-F1 |
+|---|---|---|
+| v1 | 0.760 / 0.625 | 0.770 / 0.640 |
+| v2 | 0.835 / 0.670 | 0.845 / 0.682 |
+v2 adds one routing rule for Debt collection vs Credit reporting, the main
+dev error (16–17 of ~47 errors under v1). The adoption rule (macro-F1 +0.02 on
+both models, no accuracy drop) was written down before v2 was run; it was met.
+Stopped at v2 to avoid fitting the 200 dev complaints. Disclosure for the
+report: the Debt collection ↔ Credit reporting confusion had also appeared in
+the superseded 3 Nov Method A test results. Total dev API cost at published
+prices: $0.46 (≈ ₹44).
+
+**Method A re-run on the corrected split.** The 3 Nov learning curve was
+scored on the superseded test set; re-run on the sealed 5 Nov split (after v2
+was adopted). Confusion matrix now taken from the n=50,000 run rather than the
+best-scoring run.
+| n | accuracy | macro-F1 (mean) |
+|---|---|---|
+| 100 | 0.576 | 0.375 |
+| 500 | 0.703 | 0.523 |
+| 2,000 | 0.762 | 0.626 |
+| 10,000 | 0.809 | 0.741 |
+| 50,000 | 0.837 | 0.781 |
+Majority-class baseline (always "Debt collection"): 636/2,000 = 0.318.
+Curve still rising at 50,000; if the LLMs score above ~0.78 macro-F1 the
+break-even lies beyond the measured range (pool has 84,843, so it can be
+extended). Top confusions: Checking ↔ Money transfer, Debt collection →
+Credit reporting, Credit card → Checking.
+
+**Note:** README.md and the 3 Nov logbook entries still quote the superseded
+v1 figures (61.9% credit reporting, 0.7018 macro-F1, 0.619 baseline). They are
+historical; the figures above are current.
+
+### Next
+- Freeze prompt v2 (git commit).
+- Step C: run frozen v2 once on the 2,000 test complaints, both models
+  (needs approval; save pricing-page screenshot that day).
+- Friday: one-to-one with Dr. Guha — category table, sealed test set, open
+  questions (six files for Mar–Aug, macro-F1 headline, extending the curve).

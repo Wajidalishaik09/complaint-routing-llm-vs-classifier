@@ -1,28 +1,42 @@
-n=   100 rep=0  acc=0.7425  macroF1=0.2476  fit=2s
-n=   100 rep=1  acc=0.7465  macroF1=0.2618  fit=1s
-n=   100 rep=2  acc=0.7250  macroF1=0.2132  fit=1s
-n=   500 rep=0  acc=0.8175  macroF1=0.4384  fit=2s
-n=   500 rep=1  acc=0.7910  macroF1=0.3355  fit=2s
-n=   500 rep=2  acc=0.8055  macroF1=0.4003  fit=0s
-n= 2,000 rep=0  acc=0.8430  macroF1=0.5274  fit=3s
-n= 2,000 rep=1  acc=0.8350  macroF1=0.5180  fit=3s
-n= 2,000 rep=2  acc=0.8360  macroF1=0.5148  fit=3s
-n=10,000 rep=0  acc=0.8665  macroF1=0.6652  fit=10s
-n=50,000 rep=0  acc=0.8695  macroF1=0.7018  fit=50s
+n=   100 rep=0  acc=0.5785  macroF1=0.3529  fit=1s
+n=   100 rep=1  acc=0.5740  macroF1=0.4015  fit=1s
+n=   100 rep=2  acc=0.5745  macroF1=0.3689  fit=1s
+n=   500 rep=0  acc=0.7110  macroF1=0.5255  fit=0s
+n=   500 rep=1  acc=0.7110  macroF1=0.5221  fit=1s
+n=   500 rep=2  acc=0.6875  macroF1=0.5204  fit=1s
+n= 2,000 rep=0  acc=0.7570  macroF1=0.5983  fit=2s
+n= 2,000 rep=1  acc=0.7685  macroF1=0.6682  fit=2s
+n= 2,000 rep=2  acc=0.7600  macroF1=0.6103  fit=2s
+n=10,000 rep=0  acc=0.8085  macroF1=0.7405  fit=7s
+n=50,000 rep=0  acc=0.8370  macroF1=0.7809  fit=35s
 
        accuracy_mean  macro_f1_mean  macro_f1_min  macro_f1_max  sec_per_1000
 n                                                                            
-100           0.7380         0.2409        0.2132        0.2618        0.1307
-500           0.8047         0.3914        0.3355        0.4384        0.1423
-2000          0.8380         0.5201        0.5148        0.5274        0.1600
-10000         0.8665         0.6652        0.6652        0.6652        0.1760
-50000         0.8695         0.7018        0.7018        0.7018        0.1970
+100           0.5757         0.3745        0.3529        0.4015        0.0810
+500           0.7032         0.5227        0.5204        0.5255        0.0880
+2000          0.7618         0.6256        0.5983        0.6682        0.0997
+10000         0.8085         0.7405        0.7405        0.7405        0.1210
+50000         0.8370         0.7809        0.7809        0.7809        0.1180
 
-Saved results/learning_curve.csv and method_a_confusion.csv
+Per-category scores at n=50,000:
+                                                         test_n  precision  recall     f1
+Debt collection                                             636      0.958   0.857  0.905
+Credit card                                                 351      0.866   0.809  0.837
+Checking or savings account                                 343      0.792   0.822  0.807
+Money transfer, virtual currency, or money service          175      0.749   0.766  0.757
+Mortgage                                                    128      0.901   0.922  0.911
+Vehicle loan or lease                                        90      0.765   0.867  0.812
+Credit reporting or other personal consumer reports          87      0.655   0.897  0.757
+Student loan                                                 76      0.935   0.947  0.941
+Payday loan, title loan, personal loan, or advance loan      71      0.606   0.845  0.706
+Prepaid card                                                 26      0.481   0.500  0.491
+Debt or credit management                                    17      0.769   0.588  0.667
+
+Saved results/learning_curve.csv, method_a_raw.csv, method_a_confusion.csv, method_a_per_category.csv
 
 Top confusions:
-    76  true=Credit reporting or other personal consumer reports  ->  predicted=Debt collection
-    20  true=Credit reporting or other personal consumer reports  ->  predicted=Credit card
-    18  true=Debt collection  ->  predicted=Credit reporting or other personal consumer reports
-    12  true=Checking or savings account  ->  predicted=Credit card
-    10  true=Money transfer, virtual currency, or money service  ->  predicted=Checking or savings account
+    33  true=Checking or savings account  ->  predicted=Money transfer, virtual currency, or money service
+    29  true=Money transfer, virtual currency, or money service  ->  predicted=Checking or savings account
+    27  true=Debt collection  ->  predicted=Credit reporting or other personal consumer reports
+    26  true=Credit card  ->  predicted=Checking or savings account
+    19  true=Checking or savings account  ->  predicted=Credit card

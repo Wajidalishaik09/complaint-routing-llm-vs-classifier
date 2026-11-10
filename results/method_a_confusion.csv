@@ -1,12 +1,12 @@
 ,Checking or savings account,Credit card,Credit reporting or other personal consumer reports,Debt collection,Debt or credit management,"Money transfer, virtual currency, or money service",Mortgage,"Payday loan, title loan, personal loan, or advance loan",Prepaid card,Student loan,Vehicle loan or lease
-Checking or savings account,106,12,0,1,0,10,0,3,1,0,0
-Credit card,5,110,4,3,0,5,1,1,0,0,1
-Credit reporting or other personal consumer reports,2,20,1113,76,0,0,6,5,0,9,7
-Debt collection,1,5,18,246,0,0,3,3,0,1,4
-Debt or credit management,1,0,1,1,2,0,0,2,0,0,0
-"Money transfer, virtual currency, or money service",10,0,0,0,0,53,0,2,0,0,0
-Mortgage,0,1,1,0,0,1,42,1,0,0,0
-"Payday loan, title loan, personal loan, or advance loan",4,2,0,2,0,1,1,17,0,0,0
-Prepaid card,2,3,0,0,0,1,0,0,3,0,1
-Student loan,0,2,1,0,0,0,1,2,0,19,0
-Vehicle loan or lease,3,0,0,3,0,1,0,3,0,0,28
+Checking or savings account,282,19,1,1,0,33,1,0,5,0,1
+Credit card,26,284,9,8,1,6,1,11,2,1,2
+Credit reporting or other personal consumer reports,0,2,78,4,0,0,1,1,0,1,0
+Debt collection,8,11,27,545,2,1,6,18,0,2,16
+Debt or credit management,0,4,0,1,10,0,2,0,0,0,0
+"Money transfer, virtual currency, or money service",29,3,0,0,0,134,1,1,5,0,2
+Mortgage,2,3,0,2,0,0,118,2,0,0,1
+"Payday loan, title loan, personal loan, or advance loan",0,2,2,3,0,0,1,60,1,0,2
+Prepaid card,7,0,0,0,0,5,0,1,13,0,0
+Student loan,0,0,1,1,0,0,0,2,0,72,0
+Vehicle loan or lease,2,0,1,4,0,0,0,3,1,1,78
