@@ -1,0 +1,35 @@
+                                                               n    pct  median_words  p90_words
+product                                                                                         
+Credit reporting or other personal consumer reports      1665304  71.67         107.0      336.0
+Debt collection                                           222885   9.59         103.0      346.0
+Checking or savings account                               110963   4.78         154.0      432.0
+Credit card                                               109519   4.71         161.0      432.0
+Money transfer, virtual currency, or money service         87880   3.78         103.0      303.0
+Mortgage                                                   38031   1.64         220.0      599.0
+Vehicle loan or lease                                      27387   1.18         184.0      479.0
+Student loan                                               26804   1.15         169.0      440.0
+Payday loan, title loan, personal loan, or advance loan    18797   0.81         157.0      414.0
+Prepaid card                                               10286   0.44         135.0      362.0
+Debt or credit management                                   5584   0.24         108.0      373.0
+
+TOTAL 2,323,440 complaints across 11 categories
+Largest category is 71.7% of the data
+  -> macro-F1 is reported alongside accuracy because a model that
+     always predicted this one category would score well on accuracy.
+
+Expected test-set examples per category (2,000 drawn at random; actual counts vary):
+   1433  Credit reporting or other personal consumer reports
+    192  Debt collection
+     96  Checking or savings account
+     94  Credit card
+     76  Money transfer, virtual currency, or money service
+     33  Mortgage
+     24  Vehicle loan or lease  << thin
+     23  Student loan  << thin
+     16  Payday loan, title loan, personal loan, or advance loan  << thin
+      9  Prepaid card  << thin
+      5  Debt or credit management  << thin
+
+Narrative length: median 114 words, 90th pct 357, max 6,617
+
+Saved results/category_counts.csv and results/narrative_lengths.png

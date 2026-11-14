@@ -1,5 +1,16 @@
-6 files
+17 files
 
+CCDB_Export_5_September_2023_through_March_2024.csv ISO           945,532 ->  318,804
+CCDB_Export_6_April_2024_through_July_2024.csv ISO           839,903 ->  276,332
+CCDB_Export_7_August_2024_through_October_2024.csv ISO           824,514 ->  229,944
+CCDB_Export_8_November_2024_through_December_2024.csv ISO           591,058 ->  154,916
+CCDB_Export_9_January_2025_through_February_2025.csv ISO           811,019 ->  265,405
+CCDB_Export_10_March_2025_through_April_2025.csv ISO           803,073 ->  210,147
+CCDB_Export_11_May_2025_through_June_2025.csv ISO           827,343 ->  219,632
+CCDB_Export_12_July_2025_through_August_2025.csv ISO           968,761 ->  234,404
+CCDB_Export_13_September_2025_through_October_2025.csv ISO         1,023,636 ->  157,821
+CCDB_Export_14_November_2025_through_December_2025.csv ISO         1,009,132 ->  134,641
+CCDB_Export_15_January_2026_through_February_2026.csv ISO         1,038,383 ->   34,351
 CCDB_Export_16_March_2026.csv            ISO           614,945 ->   21,640
 CCDB_Export_17_April_2026.csv            ISO           618,293 ->   21,052
 CCDB_Export_18_May_2026.csv              ISO           619,940 ->   17,528
@@ -7,14 +18,14 @@ CCDB_Export_19_June_2026.csv             ISO           620,794 ->   16,820
 CCDB_Export_20_July_2026.csv             ISO           672,036 ->   10,002
 CCDB_Export_21_August_2026.csv           DD/MM/YYYY    667,140 ->        1
 
-combined                                             3,813,148 ->   87,043
-after dedupe on Complaint ID                            87,043 ->   87,043   (0 removed)
+combined                                             13,495,502 -> 2,323,440
+after dedupe on Complaint ID                         2,323,440 -> 2,323,440   (0 removed)
 
 SAVED data/interim/filtered.parquet
-  87,043 complaints · 11 categories
-  dates 2026-03-01 to 2026-08-11
+  2,323,440 complaints · 11 categories
+  dates 2023-09-01 to 2026-08-11
 
 FUNNEL FOR YOUR LOGBOOK AND REPORT:
-  raw rows across 6 monthly exports : 3,813,148
-  with a usable narrative + post-Aug-2023 : 87,043
-  after de-duplicating Complaint ID : 87,043
+  raw rows across all monthly exports : 13,495,502
+  with a usable narrative + post-Aug-2023 : 2,323,440
+  after de-duplicating Complaint ID : 2,323,440

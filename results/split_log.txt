@@ -1,0 +1,26 @@
+excluded from test/dev draws: 211 (old dev 200, examples 11)
+test     2,000   SEALED
+dev        200   prompt design only
+pool  2,321,240   training draws come from here
+
+seed = 42
+
+Test-set category counts (a random draw will not match the full
+data exactly - that is expected, and is the cost of following the brief):
+                                                         test_n  test_pct  full_pct  expected_n
+product                                                                                        
+Checking or savings account                                 101      5.05      4.78          96
+Credit card                                                  92      4.60      4.71          94
+Credit reporting or other personal consumer reports        1437     71.85     71.67        1433
+Debt collection                                             183      9.15      9.59         192
+Debt or credit management                                     7      0.35      0.24           5
+Money transfer, virtual currency, or money service           70      3.50      3.78          76
+Mortgage                                                     31      1.55      1.64          33
+Payday loan, title loan, personal loan, or advance loan      18      0.90      0.81          16
+Prepaid card                                                 11      0.55      0.44           9
+Student loan                                                 25      1.25      1.15          23
+Vehicle loan or lease                                        25      1.25      1.18          24
+
+NOW RUN:
+  shasum -a 256 data/splits/test_set.parquet >> notes/checksums.txt
+  git add -A && git commit -m "Seal test and dev sets (seed 42)"

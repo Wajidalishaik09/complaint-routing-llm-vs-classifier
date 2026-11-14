@@ -1,60 +1,61 @@
 # Example complaints per category
 
 One complaint per product category, drawn at random (seed 42) from the
-training pool only — never from the test or dev sets. Narratives are
-shown as published, XXXX masks included, cut to the first 80 words.
+filtered data before the test and dev sets were drawn. These complaints
+are excluded from the test and dev sets. Narratives are shown as
+published, XXXX masks included, cut to the first 80 words.
 
 ## Checking or savings account
-Complaint ID 20098531 · received 2026-03-09 · 224 words
+Complaint ID 8846100 · received 2024-04-24 · 236 words
 
-> In XX/XX/year>, I opened a checking account at a Chase branch. At that time, the banker told us that I would receive a {$300.00} bonus if I received a direct deposit antomatically from my employer. I did receive the direct deposit as required. However, I later learned that a coupon code needed to be entered in order to qualify for the promotion. Unfortunately, the banker never informed us about this requirement when I opened the account. Because of this, I …
+> In XX/XX/year> I purchased a XXXX XXXX from XXXX. The XXXX XXXX was never sent by the company. They have not refunded me as they advised they would either. I disputed with my bank. I have sent all communications with XXXX XXXX to show I do not have the product, they have not refunded me and they are not communicating. As of now their website is non working! Only their social media pages are up. I did not use XXXX …
 
 ## Credit card
-Complaint ID 23693521 · received 2026-06-30 · 214 words
+Complaint ID 14844572 · received 2025-07-23 · 97 words
 
-> I am filing a formal dispute against Synchrony Bank regarding an unfair and deceptive billing practice involving deferred promotional interest. I purchased a couch under an interest-free promotional period. To ensure the account was handled responsibly, I enrolled in Synchronys automated payment ( Auto-Pay ) feature.I was under the clear impression that enrolling in Auto-Pay on a promotional account would structure the monthly payments to successfully clear the principal balance before the promotional expiration date. Instead, Synchrony 's system defaulted …
+> They reported my account as being 30 days late in XX/XX/year>. The account was only past due by 3 days. I contacted them to get this removed from the credit reporting agencies. They told me to file a dispute which I did. They have refused to remove the inaccuracy from my report. I also asked for the credit card statement so that I could attach to my dispute and they said that they couldnt send me that information. As of …
 
 ## Credit reporting or other personal consumer reports
-Complaint ID 23783599 · received 2026-07-02 · 29 words
+Complaint ID 14913957 · received 2025-07-29 · 126 words
 
-> Address are attached to my credit report that I was under the age of XXXX. I have provided my current address and the old ones need to be removed.
+> I recently reviewed my consumer report and identified several inaccuracies that must be corrected immediately. These errors have caused me significant distress, and I demand swift resolution to ensure my consumer rights under the Fair Credit Reporting Act ( FCRA ) are upheld. I demand that the accounts, inquiries and personal information should be removed because creditors are not taking further compliance with my request in line with the FCRA. Failure to comply with these demands will result in further …
 
 ## Debt collection
-Complaint ID 23650223 · received 2026-06-28 · 272 words
+Complaint ID 15749246 · received 2025-09-05 · 53 words
 
-> I am submitting this complaint regarding the balance being reported on my automobile account and the collection practices used by the creditor. Following a serious automobile accident that resulted in significant damage to my vehicle, I attempted to address my account. Instead of receiving reasonable assistance, I began receiving repeated and threatening phone calls from the creditor and/or its representatives regarding the outstanding balance. The tone and nature of these calls caused me significant distress during an already difficult time. …
+> My credit report includes collection accounts that I believe contain inaccurate information. Under 15 U.S.C. 1681e ( b ) and 1681i, I am entitled to an accurate and verifiable credit report. I request a review of these entries, and if they can not be confirmed as accurate, I ask that they be removed.
 
 ## Debt or credit management
-Complaint ID 20582106 · received 2026-03-25 · 195 words
+Complaint ID 16088151 · received 2025-09-20 · 359 words
 
-> I had an account in collections for a XXXX XXXX credit card. When I contacted the number given on my credit report for Jefferson capital I was informed that another debt collector by the name of XXXX XXXX was now handling this collection. I contacted XXXX and settled on an amount of {$1100.00} which was paid on XX/XX/year>. An email verification was sent to me stating that the debt had been paid and this matter was considered closed. I then …
+> I was solicited for credit boosting services via email. I finally reached back out asking about how to purchase and was sent the info on how to go about doing so. After I went inside and made a deposit to XXXX XXXX via BOA, I then emailed them the deposit confirmation. After the deposit was confirmed, I was sent another email stating that the process had began and I should see the credit boosting via my reports within XXXX of …
 
 ## Money transfer, virtual currency, or money service
-Complaint ID 20798350 · received 2026-03-31 · 51 words
+Complaint ID 11640330 · received 2025-01-18 · 102 words
 
-> If a bank refuses to provide documentation regarding a debit card dispute denial, they may be violating the Electronic Fund Transfer Act ( EFTA/Reg E ). You have the right to request all documentation, including evidence used to make the decision. If denied, you can file a complaint with the CFPB.
+> I am filing a complaint against Cash App ( Block , Inc. ) due to inadequate customer service and unfair practices, which violate the Consumer Financial Protection Act ( CFPA ). Specifically, Cash App failed to take timely and effective measures to prevent and address fraud on their platform, leaving my account vulnerable and unprotected. Furthermore, their dispute resolution process was unfair and deceptive, as they did not comply with error resolution requirements under the Electronic Fund Transfer Act ( …
 
 ## Mortgage
-Complaint ID 21751269 · received 2026-04-30 · 169 words
+Complaint ID 12093040 · received 2025-02-15 · 351 words
 
-> They r refuse to close keep on changeing the rates sending me coutless commitment letters for iterest rate changes.they refuse to do what they r suppose to do in a timely manner.they get everything the request and still no closeing just more commitment letters for higher rates XXXX in less the XXXX am XXXX old handicapped and XXXX. Im trying to get my equity to finish my work theese people dont want me to get my equity i being discrinated …
+> XXXX XXXX XXXX was hired to process my loan on XX/XX/year>. After providing XXXX, the owner of XXXX XXXX XXXX, with the correct paperwork he requested, I assumed he would complete the paperwork correctly. Apparently, he did not. I did not learn of this until XXXX XXXX XXXX attempted to sell my mortgage to another broker. This broker then conducted their own evaluation of my information and discovered that the original paperwork completed by XXXX was incorrect. It seems that …
 
 ## Payday loan, title loan, personal loan, or advance loan
-Complaint ID 22208273 · received 2026-05-14 · 127 words
+Complaint ID 12427753 · received 2025-03-11 · 63 words
 
-> We leased solar panels from Sunnova on XX/XX/XXXX with a contract. The payoff amount was {$36000.00}. It came with a ten-year roof warranty. We pay the lease every month by autopay out of our checking account ( never late ). Sunnova filed for Bankruptcy in XXXX of XXXX. We wanted to payoff the lease and the new company XXXX increased the payoff amount to {$48.00}, XXXX and voided the XXXX-year warranty ( see payoff letter ). We demanded to know …
+> I have asked this company to not call my work due to not being able to accept personal calls at work. I have sent emails and verbally told them and they are still calling me at work. I have been pulled into my manager 's office due to this. If I lose my job it will be much harder to pay this off.
 
 ## Prepaid card
-Complaint ID 22521544 · received 2026-05-24 · 104 words
+Complaint ID 13108414 · received 2025-04-23 · 53 words
 
-> I have previously submitted a request through CFPB regarding an American Express eGift Card that I received from my company. I have now tried to use this card as XXXX, XXXX XXXX, and XXXX in person and it has not work. I tried using it online at XXXX, XXXX, and now XXXX and it has not worked. The company replied and said it would not work at XXXX because it is an international website and the card does not support …
+> Received an AMEX giftcard and attempted to use on today XX/XX/year> at XXXX, XXXX, XXXX, and XXXX to purchase items. Card declined everytime. Tried adding card to XXXX XXXX to use at same retailers and payment still declined. Had over 20 % more left on card for purchase and it continued to decline.
 
 ## Student loan
-Complaint ID 22234303 · received 2026-05-15 · 71 words
+Complaint ID 8070921 · received 2023-12-28 · 237 words
 
-> Mohela was paid over {$28000.00} in lump sum this month. I contacted them to clarify I wanted it to be applied in a paid ahead status over the next 12 months. PDF mail email correspondence as of yesterday told me that I still owe them over {$570.00} a month - both this month and going forward - despite making that payment earlier in the month before they updated my account information.
+> I am a new VA employee enrolling in the federal education debt repayment plan ( EDRP ) for my medical school loans. To enroll, I need my loan servicer ( EdFinancial ) to complete form VA XXXX in a 120 day deadline. This type of request is not an option for uploading documents to their portal. I sent multiple portal requests at the end of XXXX for how to complete this and they did not respond for over two months. …
 
 ## Vehicle loan or lease
-Complaint ID 19922327 · received 2026-03-03 · 137 words
+Complaint ID 9164768 · received 2024-06-03 · 102 words
 
-> This is a formal follow-up to my prior communication. I am demanding a full explanation of what occurred, why it occurred, and who authorized the retention or reporting of any data connected to my name. Your failure to provide a transparent account of your actions is unacceptable and directly conflicts with your legal obligations. Let me be absolutely clear : I am demanding immediate deletion of any and all data, records, or reported information that can not be verified with …
+> I have asked several Times during the course of the loan before repossession during covid for a break down that showed the payments and how much was going to interest verses principle as the balance didnt seem to work out. I was told they only had to provide the information in my website portal and that was just a balance that dropped with no breakdown. After repossession during COVID even though I filed as having difficulty due to covid I …

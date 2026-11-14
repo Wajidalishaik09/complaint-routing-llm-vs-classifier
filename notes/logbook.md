@@ -412,3 +412,78 @@ retrieved 10 Nov 2026); a manual screenshot is still to be added.
 - Confusion matrix per LLM; cost and time per 1,000 from recorded tokens.
 - Time myself labelling 50 complaints; find a cited analyst wage.
 - Decision chart.
+
+## 2026-11-14 — Rebuild on the longer window: download and filter (step 2)
+
+**Why.** At the 13 Nov one-to-one Dr. Guha said six months (Mar–Aug 2026) is
+not enough and asked for a much longer window (about six years). The brief
+keeps only complaints received after August 2023, so the longest usable window
+is Sep 2023 – Aug 2026 (17 exports). Decision logged in notes/decisions.md.
+The completed six-month version is kept as a baseline: git tag
+`six-month-baseline` (commit 0f34af1), plus copies of its non-git data files
+(`data/interim/filtered_6month_MarAug2026.parquet`,
+`data/splits/train_pool_6month_MarAug2026.parquet`).
+
+**Download.** Exports 5–11 (Sep 2023 – Jun 2025) from files.consumerfinance.gov,
+≈521 MB zipped; zip integrity tested, one CSV each, SHA-256 in
+data/raw/SHA256SUMS_exports_5_to_11.txt. All 17 files share one column layout;
+only the August 2026 file uses DD/MM/YYYY dates.
+
+**Filter (src/02_filter.py, same rules as before).**
+- raw rows across 17 exports: 13,495,502
+- with a narrative + received after Aug 2023: 2,323,440
+- after de-duplicating Complaint ID: 2,323,440 (0 removed)
+- dates 2023-09-01 to 2026-08-11 · 11 categories · runtime 29 s, peak memory 6.6 GB
+Full per-file funnel: results/filter_log.txt.
+
+**Category mix changes a lot.** Credit reporting is now 71.7% (1,665,304) —
+the "large share" the brief expects — and Debt collection 9.6%. The smallest
+categories are Prepaid card 0.44% and Debt or credit management 0.24%, so a
+random 2,000 test set is expected to hold only about 9 and 5 of them: their
+per-category F1 will be very noisy. To raise with Dr. Guha before sealing.
+
+**Overlap with the old sets.** All 200 old dev complaints and all 2,000 old
+test complaints fall inside the new window. The old dev complaints were used
+for prompt design, so they must be excluded from the new test set (step 4).
+
+## 2026-11-14 — Describe the new data (step 3)
+
+`src/01_describe.py` on 2,323,440 complaints → results/category_counts.csv,
+results/narrative_lengths.png, log in results/describe_log.txt.
+- Credit reporting 71.67% · Debt collection 9.59% · Checking 4.78% · Credit
+  card 4.71% · Money transfer 3.78% · Mortgage 1.64% · Vehicle 1.18% · Student
+  loan 1.15% · Payday/personal loan 0.81% · Prepaid card 0.44% · Debt or
+  credit management 0.24%.
+- Majority-class baseline (always "Credit reporting") ≈ 0.717 expected
+  accuracy — far higher than the six-month window's 0.318, so accuracy alone
+  says even less here; macro-F1 matters more.
+- Five categories are expected below 30 complaints in a random 2,000 test set
+  (Vehicle ~24, Student ~23, Payday ~16, Prepaid ~9, Debt mgmt ~5).
+- Narrative length: median 114 words, 90th percentile 357, max 6,617.
+
+Examples: `src/03b_examples.py` now draws one example per category from the
+filtered data (seed 42) BEFORE the split and saves their 11 IDs to
+results/category_examples_ids.txt; the split must exclude them from test and
+dev, so nothing read during description is ever scored.
+
+## 2026-11-14 — New test and dev sets sealed (step 4)
+
+`src/03_split.py`, seed 42, drawn at random as the brief specifies, from the
+2,323,440 complaints in the Sep 2023 – Aug 2026 window.
+- test 2,000 · dev 200 · training pool 2,321,240 (sum = filtered total)
+- zero Complaint ID overlap between the three sets; their union equals the
+  filtered data exactly
+- 211 complaints were kept out of the test and dev draws and placed in the
+  pool: the 200 six-month dev complaints (used to design prompts v1/v2) and
+  the 11 category examples. Verified: 0 of them in test or dev.
+- 2 of the 2,000 six-month test complaints fall in the new test set by chance;
+  allowed, since they were only ever scored, never used for tuning.
+- All 11 categories appear in every set. Test counts: Credit reporting 1,437,
+  Debt collection 183, Checking 101, Credit card 92, Money transfer 70,
+  Mortgage 31, Student loan 25, Vehicle 25, Payday 18, Prepaid 11, Debt or
+  credit management 7. Dev has only 1 complaint each of Prepaid card and Debt
+  or credit management.
+- Log: results/split_log.txt. SHA-256 in notes/checksums.txt:
+  test 0f5fe312…, dev 059c06cc…
+- The six-month sets are archived in archive_6month/ with their checksums
+  (verified identical).

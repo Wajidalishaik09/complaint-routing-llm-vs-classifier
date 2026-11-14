@@ -1,7 +1,7 @@
-"""Day 1 — Load all six monthly exports, filter, dedupe, save.
+"""Load the 17 exports (Sep 2023 - Aug 2026), filter, dedupe, save.
 
 Handles two quirks found in the real data:
-  1. August 2026 uses DD/MM/YYYY dates; the other five use ISO YYYY-MM-DD.
+  1. August 2026 uses DD/MM/YYYY dates; the other sixteen use ISO YYYY-MM-DD.
      Parsed per-file by sniffing row 2, so no date is silently lost.
   2. Complaint IDs are de-duplicated across files as a safety net against
      any overlap between exports (leakage guard).
@@ -20,14 +20,26 @@ USE = [DATE, PROD, "Sub-product", "Issue", "Sub-issue", NARR, "Company", CID]
 CUTOFF = pd.Timestamp("2023-08-31")
 CHUNK = 200_000
 
-# The brief specifies "one or two recent export files, for example those
-# covering March to August 2026". Those six months are six separate monthly
-# exports in the current archive, so "one or two files" cannot be taken
-# literally: two files yield 10,003 complaints, and the brief's own Method A
-# requires a 50,000-example training draw plus a 2,000 test and 200 dev set.
-# March-August 2026 is the range the brief names and the smallest window that
-# satisfies its own method. Recorded in notes/decisions.md.
+# Window: every export from September 2023 to August 2026 (17 files).
+# At the 13 Nov 2026 one-to-one Dr. Guha said six months (Mar-Aug 2026, the
+# brief's example) is not enough and asked for a much longer window. The
+# brief keeps only complaints received after August 2023, when the CFPB
+# changed its product categories, so September 2023 is the earliest usable
+# month and this is the longest window the brief allows. The completed
+# six-month version is kept as a baseline (git tag six-month-baseline).
+# Recorded in notes/decisions.md.
 WINDOW = [
+    "CCDB_Export_5_September_2023_through_March_2024.csv",
+    "CCDB_Export_6_April_2024_through_July_2024.csv",
+    "CCDB_Export_7_August_2024_through_October_2024.csv",
+    "CCDB_Export_8_November_2024_through_December_2024.csv",
+    "CCDB_Export_9_January_2025_through_February_2025.csv",
+    "CCDB_Export_10_March_2025_through_April_2025.csv",
+    "CCDB_Export_11_May_2025_through_June_2025.csv",
+    "CCDB_Export_12_July_2025_through_August_2025.csv",
+    "CCDB_Export_13_September_2025_through_October_2025.csv",
+    "CCDB_Export_14_November_2025_through_December_2025.csv",
+    "CCDB_Export_15_January_2026_through_February_2026.csv",
     "CCDB_Export_16_March_2026.csv",
     "CCDB_Export_17_April_2026.csv",
     "CCDB_Export_18_May_2026.csv",
