@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blind Error Review</title>
+<style>
+:root{--bg:#f7f6f2;--paper:#ffffff;--ink:#1d232b;--muted:#5f6b78;--rule:#dfe3e8;--accent:#0f766e;--accent-soft:#e0f2ef;--warn:#b45309;--warn-soft:#fdf2e3;--shadow:0 1px 2px rgba(0,0,0,.05),0 4px 16px rgba(0,0,0,.05)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1419;--paper:#171e26;--ink:#e6e9ed;--muted:#9aa5b1;--rule:#2a333e;--accent:#2dd4bf;--accent-soft:#12302d;--warn:#fbbf24;--warn-soft:#33270f;--shadow:none}}
+:root[data-theme="dark"]{--bg:#0f1419;--paper:#171e26;--ink:#e6e9ed;--muted:#9aa5b1;--rule:#2a333e;--accent:#2dd4bf;--accent-soft:#12302d;--warn:#fbbf24;--warn-soft:#33270f;--shadow:none}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 0 14px;border-bottom:1px solid var(--rule)}
+header h1{font-size:18px;margin:0;flex:1 1 auto}
+.pill{font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace;padding:4px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.bar{height:6px;background:var(--rule);border-radius:3px;margin:12px 0 0;overflow:hidden;position:relative}.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.bar b{position:absolute;top:0;bottom:0;width:2px;background:var(--warn)}
+button{font:inherit;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:8px;padding:8px 14px}
+button:hover{border-color:var(--accent)}button.primary{background:var(--accent);color:var(--paper);border-color:var(--accent);font-weight:600}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.card{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:20px 22px;box-shadow:var(--shadow)}
+.grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;margin-top:16px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.meta{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);margin-bottom:10px}
+.text{white-space:pre-wrap;overflow-wrap:anywhere;max-height:64vh;overflow:auto;padding-right:6px}
+#cmpCard{position:sticky;top:12px}
+.labels{display:grid;gap:8px;margin-bottom:14px}
+.lab{border:1px solid var(--rule);border-radius:10px;padding:10px 12px;background:var(--paper)}
+.lab small{display:block;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.lab b{font-size:15px}
+.verdicts{display:grid;gap:8px}
+.v{text-align:left;padding:10px 12px;display:grid;grid-template-columns:26px minmax(0,1fr);gap:2px 8px;width:100%}
+.v .k{grid-column:1;grid-row:1 / span 2;font:600 13px ui-monospace,monospace;color:var(--accent);padding-top:2px}
+.v b{grid-column:2;font-size:15px}.v .d{grid-column:2;font-size:13px;color:var(--muted);line-height:1.4}
+textarea{width:100%;font:inherit;font-size:14px;border:1px solid var(--rule);border-radius:8px;padding:8px 10px;background:var(--paper);color:var(--ink);min-height:58px;margin-top:10px}
+.hidden{display:none!important}
+.center{max-width:760px;margin:40px auto}.center h2{margin-top:0}
+.note{background:var(--warn-soft);border-left:3px solid var(--warn);padding:10px 14px;border-radius:6px;margin:14px 0}
+details{margin-top:14px;font-size:14px}details summary{cursor:pointer;color:var(--accent);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:13.5px;margin-top:8px}td,th{border-top:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.paused .text{filter:blur(7px);user-select:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.stats div{background:var(--bg);border-radius:8px;padding:12px}.stats b{display:block;font-size:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Blind error review · __N__ items</h1>
+  <span class="pill" id="prog">0 / __N__</span>
+  <span class="pill" id="clock" title="Active time on this item">0.0 s</span>
+  <button type="button" id="pauseBtn" class="hidden">Pause</button>
+  <button type="button" id="themeBtn">Light / dark</button>
+</header>
+<div class="bar"><i id="barFill"></i><b id="floorMark" title="Floor: everything the brief asks for"></b></div>
+
+<section id="intro" class="center card">
+  <h2>How this works</h2>
+  <ol>
+    <li>Each item is one test complaint where a model's label differs from the consumer's label. <b>You are not told which model.</b> Answers from all methods are shuffled together, so the same standard applies to every one.</li>
+    <li>Read the complaint, compare the two labels, and choose one verdict using the rubric below.</li>
+    <li>Work down the queue in order. Item __FLOOR__ is the <b>floor</b>: by then the sample holds everything the brief asks for. Anything past it is improvement, and you can stop at any point; every prefix is still a fair random sample.</li>
+    <li>Pause with <b>Pause</b> or by leaving the tab. Progress is saved in this browser after every answer. <b>Undo last</b> takes back the previous verdict.</li>
+    <li>When you stop, press <b>Download results</b> and tell Claude the file is in Downloads.</li>
+  </ol>
+  <div class="note">Do not open <code>errors/key/queue_key.csv</code> until you have finished: it says which model gave each label.</div>
+  __RUBRIC__
+  <p class="row"><button type="button" class="primary" id="startBtn">Start review</button> <button type="button" id="restartBtn" class="hidden">Start over</button></p>
+</section>
+
+<section id="work" class="grid hidden">
+  <div class="card" id="cmpCard">
+    <div class="meta" id="cmpMeta"></div>
+    <div class="text" id="cmpText"></div>
+  </div>
+  <div>
+    <div class="labels">
+      <div class="lab"><small>Consumer's label</small><b id="labC"></b></div>
+      <div class="lab"><small>Model's label</small><b id="labM"></b></div>
+    </div>
+    <div class="verdicts" id="verdicts" role="group" aria-label="Verdict"></div>
+    <textarea id="noteBox" placeholder="Note (required for 'Doesn't fit'; optional otherwise, e.g. a quote worth using as an example)"></textarea>
+    <div class="row"><button type="button" id="undoBtn">Undo last</button><button type="button" id="stopBtn">Stop here and download</button></div>
+    <details><summary>Rubric</summary>__RUBRIC_SHORT__</details>
+  </div>
+</section>
+
+<section id="done" class="center card hidden">
+  <h2 id="doneTitle">Review saved</h2>
+  <div class="stats">
+    <div><b id="sDone">–</b>items reviewed</div>
+    <div><b id="sMed">–</b>median seconds per item</div>
+    <div><b id="sFit">–</b>flagged "doesn't fit"</div>
+  </div>
+  <p id="fitWarn" class="note hidden">More than 5% of items are flagged "doesn't fit": per the rubric check, the rubric needs revising before the results are used.</p>
+  <p class="row"><button type="button" class="primary" id="dlBtn">Download results (CSV)</button> <button type="button" id="resumeBtn">Back to the queue</button></p>
+  <p style="color:var(--muted);font-size:14px">The file is called <code>error_review_results.csv</code>. It holds, for each reviewed item, the item ID, your verdict, your note and the active seconds. Nothing is sent anywhere.</p>
+</section>
+</div>
+
+<script>
+(function(){
+const ITEMS=__ITEMS__;
+const FLOOR=__FLOOR__;
+const V=[
+ {code:"model_wrong",name:"1. The model was wrong",desc:"The consumer's label is a defensible main product; the model's is not."},
+ {code:"consumer_wrong",name:"2. The consumer's label was wrong",desc:"The model's label is the main product; the consumer's is not defensible."},
+ {code:"two_products",name:"3. Genuinely two products",desc:"A substantial, separate request about each product; both labels defensible."},
+ {code:"doesnt_fit",name:"Doesn't fit the rubric",desc:"Neither label defensible, or too little content to decide. Note required."}];
+const KEY='error-review-blind-v1';
+const $=id=>document.getElementById(id);
+const root=document.documentElement;
+try{const t=localStorage.getItem(KEY+'-theme');if(t)root.setAttribute('data-theme',t);}catch(e){}
+$('themeBtn').onclick=()=>{const cur=root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const n=cur==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem(KEY+'-theme',n);}catch(e){}};
+
+let st={i:0,answers:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.answers))st=s;}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+
+let active=0,since=null,paused=false,tick=null;
+const now=()=>performance.now();
+function runClock(){since=now();clearInterval(tick);tick=setInterval(()=>{$('clock').textContent=((active+(since?now()-since:0))/1000).toFixed(1)+' s';},100);}
+function stopClock(){if(since!=null){active+=now()-since;since=null;}clearInterval(tick);}
+
+$('verdicts').innerHTML=V.map((v,k)=>`<button type="button" class="v" data-k="${k}"><span class="k">${k<3?k+1:'?'}</span><b>${v.name}</b><span class="d">${v.desc}</span></button>`).join('');
+$('verdicts').querySelectorAll('.v').forEach(b=>b.onclick=()=>choose(+b.dataset.k));
+$('floorMark').style.left=(FLOOR/ITEMS.length*100)+'%';
+
+function progress(){$('prog').textContent=st.answers.length+' / '+ITEMS.length+(st.answers.length>=FLOOR?' · floor reached':'');$('barFill').style.width=(st.answers.length/ITEMS.length*100)+'%';}
+function show(){progress();if(st.i>=ITEMS.length){finish(true);return;}
+  const it=ITEMS[st.i];
+  $('cmpMeta').textContent='Item '+(st.i+1)+' of '+ITEMS.length+' · '+it.item+' · '+it.text.split(/\s+/).length+' words'+(st.i+1===FLOOR?' · this item is the floor':'');
+  $('cmpText').textContent=it.text;$('cmpText').scrollTop=0;$('labC').textContent=it.consumer_label;$('labM').textContent=it.model_label;
+  $('noteBox').value='';active=0;paused=false;$('cmpCard').classList.remove('paused');$('pauseBtn').textContent='Pause';$('undoBtn').disabled=!st.answers.length;runClock();}
+function choose(k){if(paused)return;const note=$('noteBox').value.trim();
+  if(V[k].code==='doesnt_fit'&&!note){$('noteBox').focus();$('noteBox').placeholder='Please say why it does not fit (required).';return;}
+  stopClock();const it=ITEMS[st.i];
+  st.answers.push({order:st.i+1,item:it.item,complaint_id:it.complaint_id,verdict:V[k].code,note:note,seconds:+(active/1000).toFixed(2),answered_at:new Date().toISOString()});
+  st.i++;save();show();}
+$('undoBtn').onclick=()=>{if(!st.answers.length)return;if(!confirm('Take back the verdict on the previous item?'))return;stopClock();st.answers.pop();st.i--;save();show();};
+function setPause(p){if(st.i>=ITEMS.length||$('work').classList.contains('hidden'))return;paused=p;
+  if(p){stopClock();$('cmpCard').classList.add('paused');$('pauseBtn').textContent='Resume';}
+  else{$('cmpCard').classList.remove('paused');$('pauseBtn').textContent='Pause';runClock();}}
+$('pauseBtn').onclick=()=>setPause(!paused);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!paused)setPause(true);});
+
+function start(){$('intro').classList.add('hidden');$('done').classList.add('hidden');$('work').classList.remove('hidden');$('pauseBtn').classList.remove('hidden');show();}
+$('startBtn').onclick=start;$('resumeBtn').onclick=start;
+if(st.answers.length){$('startBtn').textContent='Continue ('+st.answers.length+' done)';$('restartBtn').classList.remove('hidden');}
+$('restartBtn').onclick=()=>{if(confirm('Discard ALL saved verdicts and start again from item 1?')){st={i:0,answers:[]};save();$('startBtn').textContent='Start review';$('restartBtn').classList.add('hidden');progress();}};
+$('stopBtn').onclick=()=>finish(false);
+
+function finish(all){stopClock();$('work').classList.add('hidden');$('pauseBtn').classList.add('hidden');$('done').classList.remove('hidden');
+  $('resumeBtn').classList.toggle('hidden',all);$('doneTitle').textContent=all?'All '+ITEMS.length+' items reviewed':'Stopped after '+st.answers.length+' items'+(st.answers.length>=FLOOR?' (floor reached)':' (floor is item '+FLOOR+')');
+  const s=st.answers.map(a=>a.seconds).sort((a,b)=>a-b),n=s.length,m=n?(n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2):0,fit=st.answers.filter(a=>a.verdict==='doesnt_fit').length;
+  $('sDone').textContent=n;$('sMed').textContent=m.toFixed(0);$('sFit').textContent=fit+(n?' ('+(fit/n*100).toFixed(1)+'%)':'');
+  $('fitWarn').classList.toggle('hidden',!(n>=20&&fit/n>0.05));$('clock').textContent='stopped';progress();}
+$('dlBtn').onclick=()=>{const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  const csv='order,item,complaint_id,verdict,note,seconds,answered_at\n'+st.answers.map(a=>[a.order,a.item,a.complaint_id,a.verdict,q(a.note),a.seconds,a.answered_at].join(',')).join('\n')+'\n';
+  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));const a=document.createElement('a');a.href=url;a.download='error_review_results.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+progress();
+})();
+</script>
+</body>
+</html>

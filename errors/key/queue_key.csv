@@ -1,0 +1,204 @@
+item,complaint_id,model_label,methods
+E001,13865041,Checking or savings account,gemini-3.5-flash-lite
+E002,18111432,Credit reporting or other personal consumer reports,gemini-3.8-flash
+E003,12567138,Credit reporting or other personal consumer reports,gemini-3.5-flash-lite
+E004,14662619,Credit reporting or other personal consumer reports,gemini-3.8-flash
+E005,12403344,Debt collection,gemini-3.8-flash
+E006,16876704,"Money transfer, virtual currency, or money service",gemini-3.8-flash
+E007,11972188,Debt collection,gemini-3.5-flash-lite+gemini-3.8-flash+method_a_100k
+E008,16660493,"Money transfer, virtual currency, or money service",gemini-3.8-flash
+E009,9685225,Credit card,method_a_100k
+E010,10702549,Debt collection,gemini-3.8-flash
+E011,12068899,Debt collection,gemini-3.5-flash-lite
+E012,13479963,Mortgage,method_a_100k
+E013,9738212,Debt collection,gemini-3.5-flash-lite
+E014,13113390,Debt collection,gemini-3.5-flash-lite
+E015,13245685,Credit card,method_a_100k
+E016,12766673,Debt collection,method_a_100k
+E017,7892014,Student loan,gemini-3.5-flash-lite
+E018,9634775,Vehicle loan or lease,gemini-3.5-flash-lite
+E019,9926441,Debt collection,method_a_100k
+E020,18261958,Debt collection,gemini-3.8-flash
+E021,11532670,Debt collection,method_a_100k
+E022,23458518,Checking or savings account,method_a_100k
+E023,9125219,Credit reporting or other personal consumer reports,gemini-3.8-flash
+E024,8812760,Debt collection,gemini-3.5-flash-lite+gemini-3.8-flash
+E025,13683382,Debt collection,method_a_100k
+E026,9894192,Credit card,gemini-3.5-flash-lite+method_a_100k
+E027,15306814,Mortgage,gemini-3.5-flash-lite
+E028,9433128,Credit card,method_a_100k
+E029,10692159,Credit reporting or other personal consumer reports,gemini-3.8-flash
+E030,9162112,Debt collection,gemini-3.5-flash-lite
+E031,12893406,Debt collection,gemini-3.5-flash-lite
+E032,12630093,Debt collection,gemini-3.5-flash-lite+gemini-3.8-flash
+E033,9207387,Debt collection,gemini-3.5-flash-lite
+E034,10859789,Debt collection,gemini-3.5-flash-lite
+E035,12713665,Vehicle loan or lease,method_a_100k
+E036,8250232,Debt collection,method_a_100k
+E037,13793094,Debt collection,gemini-3.5-flash-lite
+E038,8775513,Mortgage,gemini-3.5-flash-lite
+E039,8972699,Debt collection,gemini-3.8-flash
+E040,16250269,Vehicle loan or lease,gemini-3.8-flash
+E041,9736987,Vehicle loan or lease,gemini-3.5-flash-lite
+E042,23563439,Checking or savings account,method_a_100k
+E043,17902232,Credit card,gemini-3.5-flash-lite
+E044,14979262,Debt collection,gemini-3.8-flash
+E045,9455017,"Payday loan, title loan, personal loan, or advance loan",gemini-3.8-flash
+E046,15027413,Checking or savings account,gemini-3.8-flash+method_a_100k
+E047,12958839,Checking or savings account,gemini-3.5-flash-lite
+E048,21529553,Credit card,gemini-3.5-flash-lite+method_a_100k
+E049,11245852,Credit card,gemini-3.8-flash
+E050,14683914,Debt collection,gemini-3.5-flash-lite+gemini-3.8-flash
+E051,7643721,Credit reporting or other personal consumer reports,gemini-3.5-flash-lite
+E052,14241249,Debt collection,gemini-3.8-flash
+E053,12988607,Debt collection,gemini-3.5-flash-lite
+E054,8272542,Debt collection,gemini-3.5-flash-lite
+E055,8139828,Credit reporting or other personal consumer reports,gemini-3.8-flash
+E056,9253697,Credit reporting or other personal consumer reports,gemini-3.5-flash-lite+gemini-3.8-flash
+E057,11860275,Debt collection,gemini-3.8-flash
+E058,13439746,Debt collection,gemini-3.5-flash-lite+gemini-3.8-flash
+E059,8981347,Credit reporting or other personal consumer reports,gemini-3.8-flash
+E060,17143740,Credit card,gemini-3.5-flash-lite
+E061,10145908,Credit card,method_a_100k
+E062,11590838,Debt collection,gemini-3.5-flash-lite
+E063,17390782,Debt collection,gemini-3.5-flash-lite+gemini-3.8-flash
+E064,10941805,Credit reporting or other personal consumer reports,gemini-3.8-flash
+E065,18236389,Debt collection,gemini-3.5-flash-lite+method_a_100k
+E066,15434689,Credit reporting or other personal consumer reports,gemini-3.8-flash
+E067,9851663,Credit reporting or other personal consumer reports,gemini-3.5-flash-lite+method_a_100k
+E068,8373467,Debt collection,gemini-3.5-flash-lite
+E069,8032774,Credit reporting or other personal consumer reports,gemini-3.8-flash
+E070,7784976,Student loan,method_a_100k
+E071,10949461,Credit reporting or other personal consumer reports,gemini-3.5-flash-lite+gemini-3.8-flash
+E072,13700448,Debt collection,gemini-3.8-flash
+E073,13317177,Credit reporting or other personal consumer reports,gemini-3.8-flash+method_a_100k
+E074,13330733,Student loan,method_a_100k
+E075,14535500,Debt collection,gemini-3.5-flash-lite+gemini-3.8-flash
+E076,23427638,"Money transfer, virtual currency, or money service",gemini-3.8-flash
+E077,14549279,Credit reporting or other personal consumer reports,gemini-3.8-flash
+E078,23316421,"Money transfer, virtual currency, or money service",gemini-3.8-flash
+E079,20336400,Credit card,gemini-3.5-flash-lite+gemini-3.8-flash
+E080,13116912,Debt collection,gemini-3.8-flash
+E081,11413018,Credit card,gemini-3.5-flash-lite
+E082,11598872,"Money transfer, virtual currency, or money service",method_a_100k
+E083,8705076,Credit reporting or other personal consumer reports,gemini-3.5-flash-lite
+E084,22612337,Credit card,gemini-3.5-flash-lite
+E085,11841629,Debt collection,gemini-3.8-flash
+E086,13274206,Debt collection,gemini-3.8-flash
+E087,14408220,Debt collection,gemini-3.8-flash
+E088,7917476,Credit card,gemini-3.8-flash+method_a_100k
+E089,7923588,Debt collection,gemini-3.8-flash
+E090,13129013,Vehicle loan or lease,method_a_100k
+E091,8038520,Vehicle loan or lease,gemini-3.5-flash-lite
+E092,17535202,"Money transfer, virtual currency, or money service",gemini-3.8-flash+method_a_100k
+E093,13757653,"Money transfer, virtual currency, or money service",method_a_100k
+E094,21386527,Credit reporting or other personal consumer reports,gemini-3.8-flash
+E095,8519505,Credit reporting or other personal consumer reports,gemini-3.5-flash-lite
+E096,16120853,Vehicle loan or lease,method_a_100k
+E097,7526877,Credit reporting or other personal consumer reports,gemini-3.5-flash-lite+gemini-3.8-flash+method_a_100k
+E098,8610525,Credit card,gemini-3.8-flash
+E099,12260773,Debt collection,method_a_100k
+E100,7720055,Vehicle loan or lease,method_a_100k
+E101,9375804,Credit card,gemini-3.5-flash-lite
+E102,11641963,Credit reporting or other personal consumer reports,method_a_100k
+E103,13131761,Debt collection,gemini-3.5-flash-lite+gemini-3.8-flash
+E104,12682570,Debt collection,gemini-3.5-flash-lite
+E105,13138561,Debt collection,gemini-3.5-flash-lite+gemini-3.8-flash
+E106,13521107,Debt collection,gemini-3.8-flash
+E107,8496597,Student loan,method_a_100k
+E108,11842227,Debt collection,gemini-3.5-flash-lite
+E109,9293829,Vehicle loan or lease,gemini-3.8-flash
+E110,22199708,Checking or savings account,gemini-3.5-flash-lite+gemini-3.8-flash+method_a_100k
+E111,9039958,Debt collection,method_a_100k
+E112,16170225,Vehicle loan or lease,method_a_100k
+E113,11266271,Credit reporting or other personal consumer reports,gemini-3.5-flash-lite+gemini-3.8-flash
+E114,11331991,Debt collection,gemini-3.5-flash-lite
+E115,12244830,Debt or credit management,gemini-3.5-flash-lite
+E116,8574773,Debt collection,gemini-3.5-flash-lite
+E117,7686096,Debt collection,gemini-3.8-flash
+E118,7912135,Credit card,method_a_100k
+E119,19578936,Checking or savings account,gemini-3.8-flash
+E120,8606727,Credit card,gemini-3.5-flash-lite
+E121,14116829,Debt collection,gemini-3.5-flash-lite
+E122,7933954,Credit reporting or other personal consumer reports,gemini-3.5-flash-lite
+E123,10455491,Debt collection,gemini-3.5-flash-lite
+E124,7933640,"Payday loan, title loan, personal loan, or advance loan",gemini-3.8-flash
+E125,13284349,Debt collection,gemini-3.8-flash
+E126,16647860,"Payday loan, title loan, personal loan, or advance loan",gemini-3.5-flash-lite
+E127,8990083,Debt collection,gemini-3.8-flash
+E128,8512495,Debt collection,gemini-3.8-flash
+E129,15002807,Debt collection,gemini-3.5-flash-lite
+E130,12327243,Debt collection,gemini-3.8-flash+method_a_100k
+E131,13869143,Debt collection,gemini-3.5-flash-lite+gemini-3.8-flash+method_a_100k
+E132,13784424,Debt collection,gemini-3.5-flash-lite
+E133,17844523,Checking or savings account,gemini-3.5-flash-lite
+E134,10860030,Credit card,method_a_100k
+E135,12575472,Debt collection,gemini-3.5-flash-lite
+E136,9206796,Debt collection,gemini-3.5-flash-lite
+E137,9685804,Credit reporting or other personal consumer reports,gemini-3.8-flash+method_a_100k
+E138,14386892,Debt collection,gemini-3.5-flash-lite
+E139,9857231,Credit card,gemini-3.8-flash+method_a_100k
+E140,11336650,Credit reporting or other personal consumer reports,method_a_100k
+E141,10701602,"Money transfer, virtual currency, or money service",gemini-3.5-flash-lite
+E142,10260143,Debt collection,method_a_100k
+E143,13484526,Debt collection,gemini-3.8-flash
+E144,13060310,Credit card,method_a_100k
+E145,10473450,Debt collection,gemini-3.8-flash
+E146,10170269,"Money transfer, virtual currency, or money service",gemini-3.5-flash-lite
+E147,21153293,Credit reporting or other personal consumer reports,gemini-3.8-flash
+E148,12222921,Debt collection,gemini-3.8-flash
+E149,11982271,Debt collection,gemini-3.5-flash-lite
+E150,12051379,Credit reporting or other personal consumer reports,gemini-3.8-flash
+E151,17845715,Credit card,gemini-3.8-flash
+E152,8967880,Debt collection,gemini-3.5-flash-lite+gemini-3.8-flash
+E153,8110933,Debt collection,gemini-3.5-flash-lite
+E154,12693245,Debt collection,gemini-3.8-flash
+E155,13052764,"Money transfer, virtual currency, or money service",gemini-3.8-flash
+E156,18299270,Checking or savings account,gemini-3.5-flash-lite
+E157,9647123,"Payday loan, title loan, personal loan, or advance loan",method_a_100k
+E158,12946618,Debt collection,gemini-3.5-flash-lite
+E159,14596433,Credit card,method_a_100k
+E160,8427080,Debt collection,gemini-3.8-flash
+E161,10859689,Debt collection,gemini-3.8-flash
+E162,16546583,Debt collection,gemini-3.5-flash-lite
+E163,17967133,Credit card,gemini-3.8-flash
+E164,11515056,Credit card,gemini-3.5-flash-lite+gemini-3.8-flash
+E165,10801709,"Payday loan, title loan, personal loan, or advance loan",method_a_100k
+E166,9547919,Debt collection,gemini-3.5-flash-lite
+E167,15402755,Credit reporting or other personal consumer reports,gemini-3.8-flash
+E168,17876567,Debt collection,gemini-3.5-flash-lite
+E169,15036430,Debt collection,gemini-3.5-flash-lite
+E170,24002498,Debt collection,gemini-3.8-flash
+E171,18625566,Prepaid card,gemini-3.5-flash-lite
+E172,7620675,Debt collection,gemini-3.5-flash-lite
+E173,13158769,Student loan,gemini-3.5-flash-lite+gemini-3.8-flash
+E174,11252896,Credit card,method_a_100k
+E175,9061543,Debt collection,gemini-3.5-flash-lite
+E176,13816836,Checking or savings account,gemini-3.5-flash-lite
+E177,11101766,Debt collection,gemini-3.5-flash-lite
+E178,9225405,Debt collection,method_a_100k
+E179,13321657,"Payday loan, title loan, personal loan, or advance loan",gemini-3.5-flash-lite
+E180,7917175,Credit card,method_a_100k
+E181,17362380,Vehicle loan or lease,gemini-3.5-flash-lite
+E182,10653430,Checking or savings account,gemini-3.8-flash
+E183,9060649,Credit reporting or other personal consumer reports,gemini-3.8-flash+method_a_100k
+E184,8882207,Debt collection,gemini-3.8-flash
+E185,8357455,Debt collection,gemini-3.8-flash+method_a_100k
+E186,10473450,Student loan,method_a_100k
+E187,22306628,Credit reporting or other personal consumer reports,gemini-3.8-flash+method_a_100k
+E188,12002160,Debt collection,method_a_100k
+E189,13997182,Debt collection,gemini-3.8-flash
+E190,8256234,Debt collection,gemini-3.5-flash-lite
+E191,10801709,Debt collection,gemini-3.5-flash-lite
+E192,10272291,Credit card,method_a_100k
+E193,13830599,Debt collection,gemini-3.5-flash-lite
+E194,14042761,Mortgage,gemini-3.8-flash
+E195,10891558,Debt collection,gemini-3.5-flash-lite
+E196,10911918,Credit card,method_a_100k
+E197,15683174,Checking or savings account,gemini-3.5-flash-lite
+E198,8224591,Debt collection,method_a_100k
+E199,10636848,Debt collection,method_a_100k
+E200,13360026,Debt collection,gemini-3.8-flash
+E201,15695579,Debt collection,gemini-3.8-flash
+E202,15888122,Debt collection,gemini-3.8-flash
+E203,7903394,Debt collection,gemini-3.8-flash

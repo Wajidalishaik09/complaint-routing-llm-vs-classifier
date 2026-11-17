@@ -664,3 +664,24 @@ gap labelled directly. Companion accuracy chart added
 (results/accuracy_chart.{png,svg}), same layout and LLM lines: Flash-Lite
 overtaken just above 100 labels (no point estimate), Flash around 2,000, not
 by 2,000 (one of three draws at 2,000 below Flash, visible in its bar).
+
+## Step 12 — accuracy chart baseline; blind error-analysis queue (17 Nov 2026)
+Accuracy chart: majority-class baseline (always "Credit reporting", 0.7185)
+added as a grey dotted line; Flash-Lite's 0.760 is 4.15 points above it.
+Not added to the macro-F1 chart (far below its plotted range).
+
+Error analysis set up blind, before any test complaint was read. Rubric with
+dev-set worked examples written into notes/decisions.md first.
+`src/10_error_sample.py`: Method A test predictions at n=100,000 regenerated
+with the original recipe (seed 1000) and checked to reproduce
+results/method_a_confusion.csv exactly (saved as
+results/method_a_test_predictions.csv). Disagreement pools: Flash 337,
+Flash-Lite 479 (its INVALID answer excluded), Method A 263. Drawn at random
+within each method (seed 42): 90 + 90 + 60 = 240; identical (complaint, model
+label) pairs merged → 203 items on 201 complaints, in one random queue.
+Floor (≥150 LLM and ≥50 Method A disagreements) at item 178.
+`src/10_review_page.py` → errors/review_page.html (copy in the main folder's
+"Error review/" for opening by double-click): complaint, consumer's label and
+model's label only; verdict buttons for the three groups plus "doesn't fit"
+(note required); active-time clock; undo; saved in the browser. The method
+key is in errors/key/queue_key.csv, not to be opened until adjudication ends.

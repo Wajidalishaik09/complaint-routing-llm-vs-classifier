@@ -7,7 +7,8 @@ Method A reaches each LLM's score."
 
 results/decision_chart.{png,svg}  - the brief's chart, macro-F1.
 results/accuracy_chart.{png,svg}  - companion with the same layout and the
-    same two LLM lines, accuracy on the y-axis. The macro-F1 chart alone reads
+    same two LLM lines, accuracy on the y-axis, plus the majority-class
+    baseline (always "Credit reporting", 0.7185) as a grey dotted line. The macro-F1 chart alone reads
     as "the LLM wins"; the accuracy chart shows the opposite. Together they are
     the two-part decision rule.
 
@@ -166,7 +167,7 @@ save(fig, "decision_chart")
 
 # --- 2. Companion: accuracy --------------------------------------------------------
 fig, ax, be, stats = base_chart(
-    "accuracy", (0.70, 0.89), "Test accuracy (share routed correctly)",
+    "accuracy", (0.65, 0.89), "Test accuracy (share routed correctly)",
     "Companion chart: on accuracy, Method A overtakes both LLMs with few labels")
 lite, flash = be.loc[LITE], be.loc[FLASH]
 assert bool(lite["crosses"]) and bool(flash["crosses"])
@@ -175,6 +176,13 @@ llm_label(ax, flash, "gemini-3.8-flash (capable)", 225_000, flash["llm_score"] +
 llm_label(ax, lite, "gemini-3.5-flash-lite (cheap)", 225_000, lite["llm_score"] + 0.0035, "right")
 ax.text(8_000, 0.877, "Method A: TF-IDF + logistic regression (bars: lowest–highest of 3 draws)",
         ha="center", **TXT)
+
+# Majority-class baseline (accuracy only: on macro-F1 it is far below the plotted range)
+base = pd.read_csv("results/results_table.csv")
+base = base.loc[base["method"].str.startswith("Majority baseline"), "accuracy"].iloc[0]
+ax.axhline(base, color=MUTED, lw=1.2, ls=(0, (1.5, 2)), zorder=2)
+ax.text(225_000, base + 0.0025, f"majority-class baseline {base:.4f} "
+        "(always \u201cCredit reporting\u201d, reads nothing)", ha="right", fontsize=9.5, color=INK2)
 
 # Flash-Lite: just above 100, inside the noise at 100 - bracket shaded, no point estimate
 ax.axvspan(lite["n_low"], lite["n_high"], color=C_LITE, alpha=0.12, lw=0, zorder=1)
@@ -186,7 +194,7 @@ ax.annotate(f"Overtakes Flash-Lite just above {lite['n_low']:,.0f} labels: all 3
             f"{usd(lite['cost_main_high_n'])}, the cost of routing ≈ "
             f"{sig3(lite['volume_main_low']) / 1e3:,.0f}k–{sig3(lite['volume_main_high_n']) / 1e3:,.0f}k "
             "complaints through Flash-Lite",
-            xy=(lite["n_low"] * 1.08, lite["llm_score"] - 0.002), xytext=(150, 0.716), ha="left",
+            xy=(lite["n_low"] * 1.08, lite["llm_score"] - 0.002), xytext=(150, 0.668), ha="left",
             arrowprops=dict(LEADER, shrinkB=2), **TXT)
 
 # Flash: around 2,000, not by 2,000

@@ -6,6 +6,8 @@ data/splits/train_pool.parquet
 *.csv
 !results/*.csv
 !labelling/*.csv
+!errors/key/*.csv
+!errors/*.csv
 __pycache__/
 .DS_Store
 .ipynb_checkpoints/
