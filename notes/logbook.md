@@ -487,3 +487,77 @@ dev, so nothing read during description is ever scored.
   test 0f5fe312…, dev 059c06cc…
 - The six-month sets are archived in archive_6month/ with their checksums
   (verified identical).
+
+## 2026-11-14 — Method A on the new data (step 5)
+
+`src/04_method_a.py` on the new pool (2,321,240) and sealed test set (2,000),
+sizes 100, 500, 2,000, 10,000, 20,000, 30,000, 50,000, 100,000 (three draws at
+the three smallest). Runtime 2 min. Outputs: results/learning_curve.csv,
+method_a_raw.csv, method_a_confusion.csv, method_a_per_category.csv,
+method_a_log.txt.
+
+| n | accuracy | macro-F1 (mean) | macro-F1 range |
+|---|---|---|---|
+| 100 | 0.754 | 0.210 | 0.187–0.248 |
+| 500 | 0.818 | 0.372 | 0.353–0.404 |
+| 2,000 | 0.837 | 0.501 | 0.444–0.537 |
+| 10,000 | 0.865 | 0.658 | — |
+| 20,000 | 0.864 | 0.661 | — |
+| 30,000 | 0.867 | 0.690 | — |
+| 50,000 | 0.869 | 0.691 | — |
+| 100,000 | 0.869 | 0.698 | — |
+
+- Majority baseline (always Credit reporting): 1,437/2,000 = 0.7185. Accuracy
+  at 100 labels (0.754) is barely above it; macro-F1 shows the real learning.
+- The curve flattens: macro-F1 +0.007 from 50,000 to 100,000 (it was still
+  rising in the six-month version).
+- Per category at n=100,000 (largest size, fixed in advance): Credit reporting
+  F1 0.930, Money transfer 0.832, Mortgage 0.824, Checking 0.804, Student
+  0.793, Debt collection 0.736, Prepaid 0.737 (11 test), Credit card 0.658,
+  Vehicle 0.588, Payday 0.550, Debt or credit management 0.222 (7 test).
+  Macro-F1 over the 6 categories with ≥30 test complaints: 0.797.
+- Top confusions at 100,000: Credit reporting → Debt collection 75,
+  Credit reporting → Credit card 41, Debt collection → Credit reporting 19.
+- Single draws at 10,000+ mean small differences (e.g. 20,000 vs 10,000) are
+  within draw-to-draw noise.
+
+## Step 7 — single test run of frozen v2, both models (16–17 Nov 2026)
+Prompt v2 (sha256 1bf48dfa8c2a, frozen in e5f2d53), test set checksum-verified
+before the run. Prices: notes/evidence/pricing_2026-11-16.md.
+
+| Model | accuracy | macro-F1 (11) | invalid | mean in / out / thinking tok | s/call | cost |
+|---|---|---|---|---|---|---|
+| gemini-3.5-flash-lite (minimal) | 0.760 | 0.668 | 1 | 715 / 5.4 / 0 | 0.86 | ≈ $0.46 |
+| gemini-3.8-flash (low) | 0.832 | 0.742 | 0 | 715 / 5.7 / 94 | 2.86 | ≈ $1.82 |
+
+Flash-Lite's invalid answer: "Debt reporting or other personal consumer
+reports" — counted as wrong, not corrected. The models agree on 88.1% of test
+complaints. Largest error for both: Credit reporting → Debt collection (250
+Lite, 161 Flash), the v2 routing rule over-firing as seen on dev.
+
+Interruption (disclosed): the Flash run stopped at 1,961 answers on 16 Nov
+22:33 (+04) when the AI Studio project hit its monthly spending cap (429
+RESOURCE_EXHAUSTED; 5 failed calls kept in the JSONL as error rows). The user
+raised the cap and on 17 Nov the same command resumed, skipping the 1,961
+saved answers and sending only the 39 missing complaints with identical
+prompt and settings. No complaint was scored twice; nothing was changed after
+seeing results.
+
+## Step 8 — results table with the brief's four measures (17 Nov 2026)
+`src/06_week3_table.py` renamed to `src/06_results_table.py` (deadlines and
+week numbering dropped; the table now holds more than the week 3 measures).
+The old six-month `results/week3_table.*` were removed; they remain in tag
+`six-month-baseline`. Outputs: results/results_table.{csv,md},
+results/method_b_confusion_<model>.csv, results/confusion_matrices.png.
+
+Checked: each confusion matrix sums to 2,000; diagonals 1,737 / 1,520 / 1,663
+give accuracy 0.8685 / 0.760 / 0.8315, matching the runs. LLM cost per 1,000:
+Flash-Lite $0.228, Flash $0.910 (recorded tokens × 16 Nov prices). Time per
+1,000: Method A 0.06–0.10 s (prediction), Flash-Lite 857 s, Flash 2,858 s
+(mean call time, one call at a time). Method A labelling cost pending
+(50-complaint timing + cited wage).
+
+Reading: on macro-F1 Flash-Lite (0.668) sits between Method A at 20k (0.661)
+and 30k (0.690); Flash (0.742) is above Method A at every measured size up to
+100k (0.698). On accuracy Method A is ahead of both LLMs from 2,000 examples.
+README rewritten for the Sep 2023 – Aug 2026 data.

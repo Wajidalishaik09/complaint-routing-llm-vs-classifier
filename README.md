@@ -6,10 +6,14 @@ untrained large language model at routing bank complaints — and at what cost?*
 MAIB research project · S P Jain School of Global Management, Dubai
 Shaik Wajid Ali (AM25DXB013) · Supervisor: Dr. Debashis Guha
 
-> **Status: in progress (updated 10 Nov 2026).** The work for weeks 1–3 is
-> complete: both methods are scored on the same sealed test set
-> ([week 3 table](results/week3_table.md)). Costs, timings and the decision chart
-> (week 4) are not done yet, so there is no break-even figure or decision rule yet.
+> **Status: in progress (updated 17 Nov 2026).** The data window was widened to
+> Sep 2023 – Aug 2026 at Dr. Guha's request (14 Nov). Both methods have been
+> re-run and scored on a new sealed test set, with accuracy, macro-F1, LLM cost,
+> time and a confusion matrix for every method
+> ([results table](results/results_table.md)). Still to do: Method A's labelling
+> cost (needs the 50-complaint timing), the decision chart, the error analysis
+> and the report. The completed six-month version is kept as a baseline
+> (local git tag `six-month-baseline`, files in [`archive_6month/`](archive_6month/)).
 
 ---
 
@@ -31,23 +35,26 @@ technical comparison into a decision an operations manager can act on.
 ## Data
 
 [CFPB Consumer Complaint Database narratives archive](https://www.consumerfinance.gov/foia-requests/foia-electronic-reading-room/cfpb-consumer-complaint-database-narratives-archive/)
-— the six monthly exports covering **March to August 2026**, the range the brief
-names. The archive now publishes one file per month, so "March to August" is six
-files (see [`notes/decisions.md`](notes/decisions.md)). The CFPB stopped publishing
-complaint narratives on 14 August 2026.
+— the 17 exports covering **September 2023 to August 2026**. The brief keeps only
+complaints received after August 2023, because the CFPB changed its product
+categories then; this is the longest window that rule allows. Dr. Guha asked for a
+much longer window than six months, and Sep 2023 – Aug 2026 (about three years) is
+the most the brief permits (see [`notes/decisions.md`](notes/decisions.md)). The CFPB
+stopped publishing complaint narratives on 14 August 2026.
 
 | Stage | Rows |
 |---|---|
-| Raw across 6 exports | 3,813,148 |
-| With a narrative, received after Aug 2023 | 87,043 |
-| After de-duplicating Complaint ID | 87,043 |
+| Raw across 17 exports | 13,495,502 |
+| With a narrative, received after Aug 2023 | 2,323,440 |
+| After de-duplicating Complaint ID | 2,323,440 (0 duplicates) |
 
-Filters follow the brief exactly: keep complaints with a narrative, received after
-August 2023, product as the label, `XXXX` masks left in place. No other filter is
-applied.
+Received dates run from 1 Sep 2023 to 11 Aug 2026. Filters follow the brief
+exactly: keep complaints with a narrative, received after August 2023, product as
+the label, `XXXX` masks left in place. No other filter is applied
+([`results/filter_log.txt`](results/filter_log.txt)).
 
-11 product categories. Imbalanced: the largest (debt collection) is 32.7% of
-complaints, the smallest (debt or credit management) 0.90%. Full table:
+11 product categories, heavily imbalanced: credit reporting is 71.7% of
+complaints, the smallest (debt or credit management) 0.24%. Full table:
 [`results/category_counts.csv`](results/category_counts.csv).
 
 ### Data-quality findings
@@ -65,11 +72,10 @@ rather than raising an error:
    Removed, with a `Complaint ID` de-duplication as a second line of defence.
 3. **Narrative publication wound down before the cut-off.** Complaints with a
    usable narrative fall from 21,640 in the March 2026 export to 10,002 in July
-   and a single one in August ([`results/filter_log.txt`](results/filter_log.txt)).
-4. **Category mix depends on the window chosen.** On Mar–Aug 2026, credit
-   reporting is 4.1% of complaints; across the wider Jul 2025 – Aug 2026 window
-   used in a superseded first run it was 61.9%. Two researchers using different
-   windows would reach different conclusions.
+   and a single one in August.
+4. **Category mix depends on the window chosen.** Credit reporting is 4.1% of
+   complaints on Mar–Aug 2026 but 71.7% on Sep 2023 – Aug 2026. Two researchers
+   using different windows would reach different conclusions.
 
 ## Experimental design
 
@@ -80,140 +86,151 @@ it**, so no result can have been tuned against it.
 |---|---|---|
 | test | 2,000 | sealed; every method is scored on exactly these |
 | dev | 200 | LLM prompt design only |
-| train pool | 84,843 | all Method A training draws |
+| train pool | 2,321,240 | all Method A training draws |
 
 Test and dev are **drawn at random** (seed 42), as the brief specifies, with zero
-`Complaint ID` overlap between the three sets (verified). SHA-256 fingerprints are
-in [`notes/checksums.txt`](notes/checksums.txt), committed in `3193c66`.
+`Complaint ID` overlap between the three sets (verified). The 200 six-month dev
+complaints and the 11 example complaints read during data description were
+excluded from the new test and dev sets (placed in the pool), so nothing seen
+during development is scored. SHA-256 fingerprints are in
+[`notes/checksums.txt`](notes/checksums.txt), committed in `e2397eb`.
+
+Because the draw is random, small categories are thin in the test set: debt or
+credit management has 7 test complaints, prepaid card 11, payday loan 18.
 
 **Correction history.** A first run on 3 Nov used a ten-export window and a test
-set stratified on product. Both deviated from the brief and were corrected on
-5 Nov; those outputs are kept, clearly marked, in
-[`archive_v1_stratified/`](archive_v1_stratified/) and must not be cited as results.
+set stratified on product ([`archive_v1_stratified/`](archive_v1_stratified/)).
+The six-month Mar–Aug 2026 version (5–13 Nov) is in
+[`archive_6month/`](archive_6month/). Neither is cited as a result.
 
 ## Method A — TF-IDF + logistic regression
 
 `TfidfVectorizer(min_df=2, ngram_range=(1,2), sublinear_tf=True, max_features=200_000)`
-into `LogisticRegression(max_iter=1000, class_weight="balanced")`. Trained at five
-sizes drawn from the pool, three repeats at the smaller sizes, scored on the sealed
-test set.
+into `LogisticRegression(max_iter=1000, class_weight="balanced")`. Trained at the
+brief's five sizes plus 20,000, 30,000 and 100,000, drawn from the pool, three
+repeats at the three smallest sizes, scored on the sealed test set.
 
 | Training examples | Accuracy | Macro-F1 (mean) | Macro-F1 range |
 |---|---|---|---|
-| 100 (3 draws) | 0.5757 | 0.3745 | 0.3529 – 0.4015 |
-| 500 (3 draws) | 0.7032 | 0.5227 | 0.5204 – 0.5255 |
-| 2,000 (3 draws) | 0.7618 | 0.6256 | 0.5983 – 0.6682 |
-| 10,000 | 0.8085 | 0.7405 | — |
-| 50,000 | 0.8370 | 0.7809 | — |
+| 100 (3 draws) | 0.7543 | 0.2099 | 0.1870 – 0.2475 |
+| 500 (3 draws) | 0.8180 | 0.3719 | 0.3526 – 0.4043 |
+| 2,000 (3 draws) | 0.8370 | 0.5011 | 0.4438 – 0.5366 |
+| 10,000 | 0.8650 | 0.6577 | — |
+| 20,000 | 0.8635 | 0.6610 | — |
+| 30,000 | 0.8665 | 0.6899 | — |
+| 50,000 | 0.8690 | 0.6913 | — |
+| 100,000 | 0.8685 | 0.6976 | — |
 
 Source: [`results/learning_curve.csv`](results/learning_curve.csv).
 
-**Majority-class baseline accuracy: 0.318** — a model that reads nothing and always
-predicts "Debt collection". Prediction cost: about 0.12 seconds per 1,000
-complaints at n=50,000 (Apple M4, CPU only).
+**Majority-class baseline accuracy: 0.7185** — a model that reads nothing and
+always predicts "Credit reporting". This is why accuracy is a weak measure here and
+macro-F1 is the primary one.
 
-### What the numbers show
-
-**The curve has not plateaued.** Macro-F1 is still rising between 10,000 and
-50,000 examples (+0.040). If Method B scores above about 0.78 macro-F1, the crossing
-point lies beyond the measured range; the pool (84,843) allows one more size.
-
-**Small categories pull macro-F1 down.** At n=50,000, macro-F1 over all 11
-categories is 0.781; over the 9 categories with at least 30 test complaints it is
-0.826. Prepaid card (26 test complaints, F1 0.49) and debt or credit management
-(17, F1 0.67) are measured on few examples, so per-category F1 is reported with its
-test count ([`results/method_a_per_category.csv`](results/method_a_per_category.csv)).
-
-**Most errors sit between related products.** Of 326 errors at n=50,000, checking
-or savings ↔ money transfer accounts for 62 and debt collection ↔ credit reporting
-for 31. Some of these complaints genuinely involve two products; this is examined
-in the week 5 error analysis.
+**Small categories pull macro-F1 down.** At n=100,000, macro-F1 over the 6
+categories with at least 30 test complaints is 0.797; debt or credit management
+(7 test complaints) scores F1 0.222. Per-category scores are reported with their
+test counts ([`results/method_a_per_category.csv`](results/method_a_per_category.csv)).
 
 ## Method B — LLM with no training
 
 Google Gemini API, two models from one provider: **`gemini-3.5-flash-lite`**
-(low-cost, thinking `minimal`) and **`gemini-3.8-flash`** (higher-priced, thinking
-`low`), temperature 0. The prompt lists the 11 category names exactly as in the
-data, each with a one-line description, and asks for one category name only.
-Answers must match a name exactly; anything else is counted as invalid, never
-corrected. Every response is saved as it arrives with its token counts.
+(inexpensive, thinking `minimal`) and **`gemini-3.8-flash`** (more capable,
+thinking `low`), temperature 0. The prompt lists the 11 category names exactly as
+in the data, each with a one-line description, and asks for one category name
+only. Answers must match a name exactly; anything else is counted as invalid,
+never corrected. Every response is saved as it arrives with its token counts.
 
-The prompt was designed on the **200-complaint dev set only**:
+The prompt was redesigned on the **new 200-complaint dev set only**, with a
+decision rule written down before any run (adopt a revision only if dev macro-F1
+rises by ≥0.02 on both models with no accuracy drop; at most one revision):
 
 | Prompt | Flash-Lite accuracy / macro-F1 | Flash accuracy / macro-F1 |
 |---|---|---|
-| v1 | 0.760 / 0.625 | 0.770 / 0.640 |
-| v2 (adds a debt-collection routing rule) | 0.835 / 0.670 | 0.845 / 0.682 |
+| v2 (unchanged from the six-month study) | 0.845 / 0.732 | 0.930 / 0.824 |
+| v3 (rewritten credit-reporting rule) | 0.900 / 0.753 | 0.900 / 0.759 |
 
-v2 was adopted by a rule written down before it was run (macro-F1 +0.02 on both
-models, no accuracy drop) and frozen in `e5f2d53`. These are **dev-set** scores, not
-results. Full history: [`notes/prompts.md`](notes/prompts.md); model choice and
-prices: [`notes/decisions.md`](notes/decisions.md),
-[`notes/assumptions.md`](notes/assumptions.md),
-[`notes/evidence/pricing_2026-11-10.md`](notes/evidence/pricing_2026-11-10.md).
+v3 failed the rule on Flash, so **v2 was kept** (frozen in `e5f2d53`). These are
+**dev-set** scores, not results. Full history: [`notes/prompts.md`](notes/prompts.md).
 
-## Week 3 — both methods on the same test set
+## Results — every method on the same test set
 
-The frozen v2 prompt was run **once** on the 2,000 test complaints on 10 Nov 2026,
-after the freeze commit; nothing was changed after seeing the results. Raw
-responses: `results/method_b/test_*_v2.jsonl`.
+The frozen v2 prompt was run **once** on the 2,000 test complaints on 16–17 Nov
+2026; nothing was changed after seeing the results. (The Flash run paused at 1,961
+answers when the API account reached its monthly spending cap; after the cap was
+raised, the same command sent only the 39 missing complaints — see
+[`notes/logbook.md`](notes/logbook.md).) Raw responses:
+`results/method_b/test_*_v2.jsonl`.
 
-| Method | Labelled examples | Accuracy | Macro-F1 | Invalid answers |
-|---|---|---|---|---|
-| Majority baseline | 0 | 0.318 | — | — |
-| Method A | 100 (mean of 3) | 0.576 | 0.375 | — |
-| Method A | 500 (mean of 3) | 0.703 | 0.523 | — |
-| Method A | 2,000 (mean of 3) | 0.762 | 0.626 | — |
-| Method A | 10,000 | 0.809 | 0.741 | — |
-| **Method B: gemini-3.5-flash-lite** | **0** | **0.828** | **0.753** | 0 |
-| **Method B: gemini-3.8-flash** | **0** | **0.843** | **0.766** | 0 |
-| Method A | 50,000 | 0.837 | 0.781 | — |
+| Method | Labelled examples | Accuracy | Macro-F1 | Invalid | Cost per 1,000 | Seconds per 1,000 |
+|---|---|---|---|---|---|---|
+| Majority baseline | 0 | 0.719 | — | — | — | — |
+| Method A | 100 (mean of 3) | 0.754 | 0.210 | — | ≈ $0 + labelling | 0.06 |
+| Method A | 2,000 (mean of 3) | 0.837 | 0.501 | — | ≈ $0 + labelling | 0.08 |
+| Method A | 10,000 | 0.865 | 0.658 | — | ≈ $0 + labelling | 0.08 |
+| Method A | 20,000 | 0.864 | 0.661 | — | ≈ $0 + labelling | 0.09 |
+| **Method B: gemini-3.5-flash-lite** | **0** | **0.760** | **0.668** | 1 | **$0.23** | **857** |
+| Method A | 30,000 | 0.867 | 0.690 | — | ≈ $0 + labelling | 0.10 |
+| Method A | 100,000 | 0.869 | 0.698 | — | ≈ $0 + labelling | 0.09 |
+| **Method B: gemini-3.8-flash** | **0** | **0.832** | **0.742** | 0 | **$0.91** | **2,858** |
 
-Source: [`results/week3_table.md`](results/week3_table.md) (4 decimals), built by
-`src/06_week3_table.py` from saved outputs only.
+LLM cost = recorded tokens × Google's published prices on 16 Nov 2026
+([`notes/evidence/pricing_2026-11-16.md`](notes/evidence/pricing_2026-11-16.md)).
+Method A's labelling cost is pending. LLM time is the mean API call time with one
+call at a time. Full table with every size, and the five largest confusions per
+method: [`results/results_table.md`](results/results_table.md), built by
+`src/06_results_table.py` from saved outputs only. Confusion matrices:
+[`results/confusion_matrices.png`](results/confusion_matrices.png) and the CSVs in
+`results/`.
 
-**What it shows so far.** On macro-F1 both LLMs fall between Method A at 10,000
-and at 50,000 labelled examples; no size between those two was measured, so the
-break-even is not yet pinned to a single number. On accuracy, gemini-3.8-flash is
-above Method A at 50,000, while on macro-F1 it is below — the choice of headline
-measure matters. The two LLMs agree on 90.6% of test complaints; their largest
-confusions are the same product pairs Method A confuses (debt collection → credit
-reporting, checking ↔ money transfer), which the week 5 error analysis examines.
+**What it shows so far.**
+- On **macro-F1**, Flash-Lite (0.668) falls between Method A at 20,000 (0.661) and
+  30,000 (0.690) labelled examples. Flash (0.742) is above Method A at every size
+  measured, including 100,000 (0.698), so its crossing point, if there is one, lies
+  beyond the measured range.
+- On **accuracy**, Method A beats both LLMs from 2,000 examples upward. The choice
+  of headline measure changes the answer.
+- The largest error for every method is credit reporting → debt collection (75
+  for Method A at 100,000; 250 for Flash-Lite; 161 for Flash). The two products
+  overlap in this data, which the error analysis will examine.
 
 ## Repository layout
 
 ```
-src/01_describe.py     category count table
-src/02_filter.py       load the six exports, filter, de-duplicate
-src/03_split.py        create and seal test/dev/pool  (refuses to run twice)
-src/03b_examples.py    example complaint per category (training pool only)
-src/04_method_a.py     Method A learning curve
-src/05_method_b.py     Method B LLM runner (Gemini API); refuses the test set
-                       without --approve-test-run and a committed prompt
-src/06_week3_table.py  week 3 table: both methods' test scores
-prompts/               v1.txt, v2.txt (v2 frozen for the test run)
-notes/                 logbook, decisions, assumptions, prompts, sources, checksums
-results/               every figure quoted above; results/method_b/ holds raw
-                       LLM responses (one JSON line per complaint)
-archive_v1_stratified/ superseded 3 Nov outputs, kept for the audit trail
-data/splits/           test_set.parquet, dev_set.parquet  (train pool not tracked)
+src/01_describe.py       category count table
+src/02_filter.py         load the 17 exports, filter, de-duplicate
+src/03_split.py          create and seal test/dev/pool (run once per data window)
+src/03b_examples.py      example complaint per category
+src/04_method_a.py       Method A learning curve
+src/05_method_b.py       Method B LLM runner (Gemini API); refuses the test set
+                         without --approve-test-run and a committed prompt
+src/06_results_table.py  four measures + confusion matrix for every method
+prompts/                 v1.txt, v2.txt (frozen for the test run), v3.txt (rejected)
+notes/                   logbook, decisions, assumptions, prompts, sources, checksums
+results/                 every figure quoted above; results/method_b/ holds raw
+                         LLM responses (one JSON line per complaint)
+archive_6month/          the completed Mar–Aug 2026 version (baseline)
+archive_v1_stratified/   superseded 3 Nov outputs, kept for the audit trail
+data/splits/             test_set.parquet, dev_set.parquet (train pool not tracked)
 ```
 
-Raw exports (about 1.2 GB) and the training pool (63 MB) are not tracked.
+Raw exports (about 6.1 GB) and the training pool (1.1 GB) are not tracked.
 `src/02_filter.py` and `src/03_split.py` regenerate them from the public archive.
 
 ## Reproducing
 
 ```bash
-# download the six Mar–Aug 2026 monthly exports into data/raw/, then:
+# download the 17 exports (Sep 2023 - Aug 2026) into data/raw/, then:
 python src/02_filter.py
 python src/01_describe.py
-python src/03_split.py      # will refuse if splits already exist
+python src/03b_examples.py
+python src/03_split.py
 python src/04_method_a.py
 
 # Method B needs a Gemini API key in the environment variable GEMINI_API_KEY
 python src/05_method_b.py --model gemini-3.5-flash-lite --prompt prompts/v2.txt --split dev --thinking minimal
 python src/05_method_b.py --model gemini-3.8-flash      --prompt prompts/v2.txt --split dev --thinking low
+python src/06_results_table.py
 ```
 
 Package versions: [`requirements.txt`](requirements.txt) (pinned) and
@@ -221,16 +238,16 @@ Package versions: [`requirements.txt`](requirements.txt) (pinned) and
 
 ## Remaining work
 
-- Week 4 — token costs at published prices on the run day, labelling cost measured
-  by timing 50 complaints, confusion matrix per method, decision chart
-- Week 5 — hand-audit 150–200 model/label disagreements
-- Week 6 — report, one-page memo with the decision rule, reproducible code
+- Labelling cost for Method A: time 50 complaints by hand and cite an analyst wage
+- Decision chart: macro-F1 against labelled examples, LLMs as horizontal lines
+- Error analysis: hand-audit 150–200 model/label disagreements
+- Report and one-page memo with the decision rule
 
 ## Sources
 
 - [CFPB Consumer Complaint Database Narratives Archive](https://www.consumerfinance.gov/foia-requests/foia-electronic-reading-room/cfpb-consumer-complaint-database-narratives-archive/)
 - [CFPB Consumer Complaint Database field reference](https://cfpb.github.io/api/ccdb/fields.html)
-- [Gemini API pricing](https://aistudio.google.com/docs/pricing) (read 10 Nov 2026)
+- [Gemini API pricing](https://aistudio.google.com/docs/pricing) (read 16 Nov 2026)
 
 ## Running in Docker
 

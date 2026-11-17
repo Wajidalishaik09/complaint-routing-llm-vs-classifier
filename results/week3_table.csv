@@ -1,9 +1,0 @@
-method,labelled_examples,runs,accuracy,macro_f1,invalid_answers
-"Majority baseline (always ""Debt collection"")",0,-,0.318,,
-Method A: TF-IDF + logistic regression,100,mean of 3,0.5757,0.3745,
-Method A: TF-IDF + logistic regression,500,mean of 3,0.7032,0.5227,
-Method A: TF-IDF + logistic regression,2000,mean of 3,0.7618,0.6256,
-Method A: TF-IDF + logistic regression,10000,1,0.8085,0.7405,
-Method A: TF-IDF + logistic regression,50000,1,0.837,0.7809,
-"Method B: gemini-3.5-flash-lite (no training, prompt v2)",0,1,0.8275,0.7532,0
-"Method B: gemini-3.8-flash (no training, prompt v2)",0,1,0.8425,0.7659,0

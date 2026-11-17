@@ -1,12 +1,12 @@
 ,test_n,precision,recall,f1
-Debt collection,636,0.958,0.857,0.905
-Credit card,351,0.866,0.809,0.837
-Checking or savings account,343,0.792,0.822,0.807
-"Money transfer, virtual currency, or money service",175,0.749,0.766,0.757
-Mortgage,128,0.901,0.922,0.911
-Vehicle loan or lease,90,0.765,0.867,0.812
-Credit reporting or other personal consumer reports,87,0.655,0.897,0.757
-Student loan,76,0.935,0.947,0.941
-"Payday loan, title loan, personal loan, or advance loan",71,0.606,0.845,0.706
-Prepaid card,26,0.481,0.5,0.491
-Debt or credit management,17,0.769,0.588,0.667
+Credit reporting or other personal consumer reports,1437,0.976,0.888,0.93
+Debt collection,183,0.651,0.847,0.736
+Checking or savings account,101,0.761,0.851,0.804
+Credit card,92,0.562,0.793,0.658
+"Money transfer, virtual currency, or money service",70,0.851,0.814,0.832
+Mortgage,31,0.757,0.903,0.824
+Student loan,25,0.697,0.92,0.793
+Vehicle loan or lease,25,0.465,0.8,0.588
+"Payday loan, title loan, personal loan, or advance loan",18,0.5,0.611,0.55
+Prepaid card,11,0.875,0.636,0.737
+Debt or credit management,7,0.5,0.143,0.222

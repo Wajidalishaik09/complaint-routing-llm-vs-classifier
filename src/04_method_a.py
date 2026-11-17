@@ -1,4 +1,4 @@
-"""Day 2 — Method A: TF-IDF + logistic regression learning curve.
+"""Method A: TF-IDF + logistic regression learning curve.
 
 Output: results/method_a_raw.csv, results/learning_curve.csv
 """
@@ -13,8 +13,13 @@ from sklearn.metrics import (accuracy_score, f1_score, confusion_matrix,
 test = pd.read_parquet("data/splits/test_set.parquet")
 pool = pd.read_parquet("data/splits/train_pool.parquet")
 
-SIZES = [100, 500, 2000, 10000, 50000]
-REPEATS = {100: 3, 500: 3, 2000: 3, 10000: 1, 50000: 1}
+# The brief's five sizes, plus 20,000 and 30,000 to locate the break-even
+# between 10,000 and 50,000, and 100,000 to see whether the curve flattens
+# (agreed 14 Nov 2026, see notes/decisions.md). The three small sizes are
+# drawn three times and averaged, as the brief asks.
+SIZES = [100, 500, 2000, 10000, 20000, 30000, 50000, 100000]
+REPEATS = {100: 3, 500: 3, 2000: 3, 10000: 1, 20000: 1, 30000: 1,
+           50000: 1, 100000: 1}
 
 
 def build():

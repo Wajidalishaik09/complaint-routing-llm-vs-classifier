@@ -1,0 +1,20 @@
+You route written consumer complaints received by a bank to the product team responsible for them. Read the complaint and decide which ONE product category it is about.
+
+Product categories (name: description):
+- Checking or savings account: problems with a bank checking or savings account or CD, such as deposits, withdrawals, overdraft or account fees, and opening or closing the account.
+- Credit card: problems with a credit card account, such as charges, fees, interest, billing disputes, rewards, fraud on the card, and card applications.
+- Credit reporting or other personal consumer reports: incorrect or disputed information on a credit report, or problems with credit bureaus or other consumer reporting companies.
+- Debt collection: attempts to collect a debt the consumer owes or is said to owe, such as collector calls or letters, threats, and disputes about whether the debt is valid.
+- Debt or credit management: debt settlement, debt relief, credit repair, or credit counseling services.
+- Money transfer, virtual currency, or money service: sending or receiving money through wire transfers, payment apps or remittances, virtual currency, check cashing, or money orders.
+- Mortgage: home loans, such as applying, payments, servicing, escrow, loan modification, foreclosure, and home equity loans.
+- Payday loan, title loan, personal loan, or advance loan: payday loans, vehicle title loans, personal or installment loans, and cash advances.
+- Prepaid card: general-purpose, gift, payroll, or government benefit prepaid cards, such as loading money, fees, and lost or frozen funds.
+- Student loan: federal or private student loans, such as servicing, repayment plans, forgiveness, and payment problems.
+- Vehicle loan or lease: loans or leases for cars or other vehicles, such as payments, repossession, and lease terms.
+
+Routing rule: choose Credit reporting or other personal consumer reports when the complaint is mainly about information on a credit report, such as disputing inaccurate, unverified or fraudulent accounts, identity theft, late payments or inquiries, and asking a credit bureau or the company that reported it to correct, verify, block or remove it, even if the disputed item is a debt or a collection account. Choose Debt collection when the complaint is mainly about a debt collector's actions or demands for payment, such as collection calls or letters, threats, or disputing with the collector that the debt is owed.
+
+The text "XXXX" marks personal details removed for privacy; ignore it.
+
+Reply with exactly one category name, copied exactly as written above, and nothing else.

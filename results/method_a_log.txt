@@ -1,42 +1,48 @@
-n=   100 rep=0  acc=0.5785  macroF1=0.3529  fit=1s
-n=   100 rep=1  acc=0.5740  macroF1=0.4015  fit=1s
-n=   100 rep=2  acc=0.5745  macroF1=0.3689  fit=1s
-n=   500 rep=0  acc=0.7110  macroF1=0.5255  fit=0s
-n=   500 rep=1  acc=0.7110  macroF1=0.5221  fit=1s
-n=   500 rep=2  acc=0.6875  macroF1=0.5204  fit=1s
-n= 2,000 rep=0  acc=0.7570  macroF1=0.5983  fit=2s
-n= 2,000 rep=1  acc=0.7685  macroF1=0.6682  fit=2s
-n= 2,000 rep=2  acc=0.7600  macroF1=0.6103  fit=2s
-n=10,000 rep=0  acc=0.8085  macroF1=0.7405  fit=7s
-n=50,000 rep=0  acc=0.8370  macroF1=0.7809  fit=35s
+n=   100 rep=0  acc=0.7575  macroF1=0.2475  fit=1s
+n=   100 rep=1  acc=0.7590  macroF1=0.1952  fit=1s
+n=   100 rep=2  acc=0.7465  macroF1=0.1870  fit=1s
+n=   500 rep=0  acc=0.8210  macroF1=0.4043  fit=0s
+n=   500 rep=1  acc=0.8075  macroF1=0.3526  fit=1s
+n=   500 rep=2  acc=0.8255  macroF1=0.3587  fit=1s
+n= 2,000 rep=0  acc=0.8335  macroF1=0.5366  fit=2s
+n= 2,000 rep=1  acc=0.8295  macroF1=0.4438  fit=2s
+n= 2,000 rep=2  acc=0.8480  macroF1=0.5229  fit=2s
+n=10,000 rep=0  acc=0.8650  macroF1=0.6577  fit=6s
+n=20,000 rep=0  acc=0.8635  macroF1=0.6610  fit=10s
+n=30,000 rep=0  acc=0.8665  macroF1=0.6899  fit=17s
+n=50,000 rep=0  acc=0.8690  macroF1=0.6913  fit=23s
+n=100,000 rep=0  acc=0.8685  macroF1=0.6976  fit=44s
 
-       accuracy_mean  macro_f1_mean  macro_f1_min  macro_f1_max  sec_per_1000
-n                                                                            
-100           0.5757         0.3745        0.3529        0.4015        0.0810
-500           0.7032         0.5227        0.5204        0.5255        0.0880
-2000          0.7618         0.6256        0.5983        0.6682        0.0997
-10000         0.8085         0.7405        0.7405        0.7405        0.1210
-50000         0.8370         0.7809        0.7809        0.7809        0.1180
+        accuracy_mean  macro_f1_mean  macro_f1_min  macro_f1_max  sec_per_1000
+n                                                                             
+100            0.7543         0.2099        0.1870        0.2475        0.0613
+500            0.8180         0.3719        0.3526        0.4043        0.0653
+2000           0.8370         0.5011        0.4438        0.5366        0.0757
+10000          0.8650         0.6577        0.6577        0.6577        0.0790
+20000          0.8635         0.6610        0.6610        0.6610        0.0900
+30000          0.8665         0.6899        0.6899        0.6899        0.1010
+50000          0.8690         0.6913        0.6913        0.6913        0.0970
+100000         0.8685         0.6976        0.6976        0.6976        0.0940
 
-Per-category scores at n=50,000:
+Per-category scores at n=100,000:
                                                          test_n  precision  recall     f1
-Debt collection                                             636      0.958   0.857  0.905
-Credit card                                                 351      0.866   0.809  0.837
-Checking or savings account                                 343      0.792   0.822  0.807
-Money transfer, virtual currency, or money service          175      0.749   0.766  0.757
-Mortgage                                                    128      0.901   0.922  0.911
-Vehicle loan or lease                                        90      0.765   0.867  0.812
-Credit reporting or other personal consumer reports          87      0.655   0.897  0.757
-Student loan                                                 76      0.935   0.947  0.941
-Payday loan, title loan, personal loan, or advance loan      71      0.606   0.845  0.706
-Prepaid card                                                 26      0.481   0.500  0.491
-Debt or credit management                                    17      0.769   0.588  0.667
+Credit reporting or other personal consumer reports        1437      0.976   0.888  0.930
+Debt collection                                             183      0.651   0.847  0.736
+Checking or savings account                                 101      0.761   0.851  0.804
+Credit card                                                  92      0.562   0.793  0.658
+Money transfer, virtual currency, or money service           70      0.851   0.814  0.832
+Mortgage                                                     31      0.757   0.903  0.824
+Student loan                                                 25      0.697   0.920  0.793
+Vehicle loan or lease                                        25      0.465   0.800  0.588
+Payday loan, title loan, personal loan, or advance loan      18      0.500   0.611  0.550
+Prepaid card                                                 11      0.875   0.636  0.737
+Debt or credit management                                     7      0.500   0.143  0.222
 
 Saved results/learning_curve.csv, method_a_raw.csv, method_a_confusion.csv, method_a_per_category.csv
 
 Top confusions:
-    33  true=Checking or savings account  ->  predicted=Money transfer, virtual currency, or money service
-    29  true=Money transfer, virtual currency, or money service  ->  predicted=Checking or savings account
-    27  true=Debt collection  ->  predicted=Credit reporting or other personal consumer reports
-    26  true=Credit card  ->  predicted=Checking or savings account
-    19  true=Checking or savings account  ->  predicted=Credit card
+    75  true=Credit reporting or other personal consumer reports  ->  predicted=Debt collection
+    41  true=Credit reporting or other personal consumer reports  ->  predicted=Credit card
+    19  true=Debt collection  ->  predicted=Credit reporting or other personal consumer reports
+    18  true=Credit reporting or other personal consumer reports  ->  predicted=Vehicle loan or lease
+    11  true=Money transfer, virtual currency, or money service  ->  predicted=Checking or savings account
