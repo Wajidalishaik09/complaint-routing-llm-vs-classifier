@@ -13,14 +13,18 @@ Four measures (brief, "Measurements"):
 LLM cost = recorded input tokens x input price + recorded (output + thinking)
 tokens x output price, at the published prices on the run day (16 Nov 2026,
 notes/evidence/pricing_2026-11-16.md). Method A's running cost is close to
-zero; its labelling cost needs the 50-complaint timing and a cited wage and is
-left as pending, not estimated.
+zero; its one-off labelling cost = labels x 46.0 s (mean of 50 timed
+complaints, labelling/round2_timing_results.csv) x wage / 3,600, at $24.01/hour
+(main) and $46.79/hour (high), BLS OEWS May 2025 for banks
+(notes/evidence/bls_wages_2026-11-17.md). Reported to three significant
+figures.
 
 Output: results/results_table.csv, results/results_table.md,
         results/method_b_confusion_<model>.csv,
         results/confusion_matrices.png
 """
 import json
+import math
 import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
@@ -33,6 +37,23 @@ PRICES = {  # USD per 1M tokens: (input, output incl. thinking), run-day prices
     "gemini-3.8-flash": (0.75, 3.75),
 }
 INVALID = "INVALID"
+WAGES = (24.01, 46.79)  # USD/hour: main, high (BLS OEWS May 2025, NAICS 5220A1)
+SEC_PER_LABEL = pd.read_csv("labelling/round2_timing_results.csv")["seconds"].mean()
+
+
+def sig3(x):
+    return round(x, 2 - int(math.floor(math.log10(abs(x)))))
+
+
+def usd3(x):
+    v = sig3(x)
+    d = max(0, 2 - int(math.floor(math.log10(abs(v)))))
+    return f"${v:,.{d}f}"
+
+
+def labelling_cell(n):
+    main, high = (n * SEC_PER_LABEL * w / 3600 for w in WAGES)
+    return f"≈0 running + one-off labelling ≈{usd3(main)} ({usd3(high)} at high wage)"
 
 test = pd.read_parquet("data/splits/test_set.parquet")
 label = dict(zip(test["complaint_id"].astype(str), test["product"]))
@@ -47,8 +68,8 @@ rows.append({"method": f"Majority baseline (always \"{majority.index[0]}\")",
              "invalid_answers": None, "cost_per_1000_usd": None,
              "seconds_per_1000": None})
 
-# Method A: running cost is local computing (close to zero); labelling cost
-# is pending. Time = prediction time on the 2,000 test complaints, per 1,000.
+# Method A: running cost is local computing (close to zero), plus the one-off
+# cost of labelling the n training examples. Time = prediction time on the 2,000 test complaints, per 1,000.
 curve = pd.read_csv("results/learning_curve.csv")
 raw = pd.read_csv("results/method_a_raw.csv")
 for _, r in curve.iterrows():
@@ -59,7 +80,7 @@ for _, r in curve.iterrows():
                  "runs": f"mean of {reps}" if reps > 1 else "1",
                  "accuracy": r["accuracy_mean"], "macro_f1": r["macro_f1_mean"],
                  "invalid_answers": None,
-                 "cost_per_1000_usd": "≈0 running + labelling (pending)",
+                 "cost_per_1000_usd": labelling_cell(n),
                  "seconds_per_1000": r["sec_per_1000"]})
 
 cms = {"Method A (n=100,000)":
@@ -112,8 +133,11 @@ md = ["# Results — four measures for every method",
       f"Cost: LLM rows = recorded tokens × published prices on {RUN_DATE}",
       "(Flash-Lite $0.30 in / $2.50 out per 1M tokens; Flash $0.75 / $3.75;",
       "thinking billed as output). Method A computing cost is close to zero;",
-      "its labelling cost needs the 50-complaint timing and a cited analyst",
-      "wage and is pending.",
+      "its cell shows the one-off cost of labelling that many training",
+      f"complaints: labels × {SEC_PER_LABEL:.1f} s (mean of 50 timed complaints) ×",
+      "wage ÷ 3,600, at $24.01/hour (main) and $46.79/hour (high), BLS OEWS",
+      "May 2025 for banks. Three significant figures: the timing rests on 50",
+      "complaints. Break-evens: results/break_even.md.",
       "Time: Method A = prediction time on the test set; Method B = mean API",
       "call time with one call at a time (retry waits excluded). Method A's",
       "one-off training time is in results/method_a_raw.csv.",

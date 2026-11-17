@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Labelling Timer</title>
+<style>
+:root{--bg:#f7f6f2;--paper:#ffffff;--ink:#1d232b;--muted:#5f6b78;--rule:#dfe3e8;--accent:#0f766e;--accent-soft:#e0f2ef;--warn:#b45309;--warn-soft:#fdf2e3;--shadow:0 1px 2px rgba(0,0,0,.05),0 4px 16px rgba(0,0,0,.05)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1419;--paper:#171e26;--ink:#e6e9ed;--muted:#9aa5b1;--rule:#2a333e;--accent:#2dd4bf;--accent-soft:#12302d;--warn:#fbbf24;--warn-soft:#33270f;--shadow:none}}
+:root[data-theme="dark"]{--bg:#0f1419;--paper:#171e26;--ink:#e6e9ed;--muted:#9aa5b1;--rule:#2a333e;--accent:#2dd4bf;--accent-soft:#12302d;--warn:#fbbf24;--warn-soft:#33270f;--shadow:none}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 0 14px;border-bottom:1px solid var(--rule)}
+header h1{font-size:18px;margin:0;flex:1 1 auto}
+.pill{font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace;padding:4px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.bar{height:6px;background:var(--rule);border-radius:3px;margin:12px 0 0;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+button{font:inherit;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:8px;padding:8px 14px}
+button:hover{border-color:var(--accent)}button.primary{background:var(--accent);color:var(--paper);border-color:var(--accent);font-weight:600}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:20px 22px;box-shadow:var(--shadow)}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;margin-top:16px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.meta{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);margin-bottom:10px}
+.text{white-space:pre-wrap;overflow-wrap:anywhere;max-height:62vh;overflow:auto;padding-right:6px}
+.cats{display:grid;gap:8px}
+.cat{text-align:left;padding:9px 12px;display:grid;grid-template-columns:26px minmax(0,1fr);gap:2px 8px;width:100%}
+.cat .k{grid-column:1;grid-row:1 / span 2;font:600 13px ui-monospace,monospace;color:var(--accent);padding-top:2px}
+.cat b{grid-column:2;font-size:15px}
+.cat .d{grid-column:2;font-size:13px;color:var(--muted);line-height:1.4}
+#cmpCard{position:sticky;top:12px}
+.hidden{display:none!important}
+.center{max-width:720px;margin:40px auto}
+.center h2{margin-top:0}
+.note{background:var(--warn-soft);border-left:3px solid var(--warn);padding:10px 14px;border-radius:6px;margin:14px 0}
+ol li{margin:4px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.stats div{background:var(--bg);border-radius:8px;padding:12px}.stats b{display:block;font-size:24px}
+.paused .text{filter:blur(7px);user-select:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Labelling timer · round __ROUND__ · 50 complaints</h1>
+  <span class="pill" id="prog">0 / 50</span>
+  <span class="pill" id="clock" title="Active time on this complaint">0.0 s</span>
+  <button type="button" id="pauseBtn" class="hidden">Pause</button>
+  <button type="button" id="themeBtn">Light / dark</button>
+</header>
+<div class="bar"><i id="barFill"></i></div>
+
+<section id="intro" class="center card">
+  <h2>How this works</h2>
+  <ol>
+    <li>You will see 50 real complaints, one at a time, drawn at random from the training pool (never the test or dev sets).</li>
+    <li><b>Read the whole complaint</b>, at the pace a bank analyst would, then click the <b>one product</b> it is about. Long complaints take longer; that is the point of the timing. The timer runs only while a complaint is on screen and stops on your click.</li>
+    <li>The consumer's own label is hidden. There is no right answer to chase: work the way a bank analyst would.</li>
+    <li>Need a break? Press <b>Pause</b>. The text is blurred and the clock stops. Leaving this tab also pauses it.</li>
+    <li>At the end, press <b>Download results</b> and tell Claude the file is in your Downloads folder.</li>
+  </ol>
+  <div class="note">Your progress is saved in this browser after every answer, so you can close the page and come back. Use the same browser to continue.</div>
+  <p><button type="button" class="primary" id="startBtn">Start labelling</button> <button type="button" id="restartBtn" class="hidden">Start over</button></p>
+</section>
+
+<section id="work" class="grid hidden">
+  <div class="card" id="cmpCard">
+    <div class="meta" id="cmpMeta"></div>
+    <div class="text" id="cmpText"></div>
+  </div>
+  <div class="cats" id="cats" role="group" aria-label="Product categories"></div>
+</section>
+
+<section id="done" class="center card hidden">
+  <h2>All 50 labelled</h2>
+  <div class="stats">
+    <div><b id="sMean">–</b>mean seconds per complaint</div>
+    <div><b id="sMed">–</b>median seconds</div>
+    <div><b id="sTot">–</b>total active minutes</div>
+  </div>
+  <p><button type="button" class="primary" id="dlBtn">Download results (CSV)</button></p>
+  <p style="color:var(--muted);font-size:14px">The file is called <code>labelling_round__ROUND___results.csv</code> and goes to your Downloads folder. It holds, for each complaint, the ID, your answer and the active seconds. Nothing is sent anywhere.</p>
+</section>
+</div>
+
+<script>
+(function(){
+const ITEMS=__ITEMS__;
+const CATS=__CATS__;
+const KEY='labelling50-round__ROUND__';
+const $=id=>document.getElementById(id);
+const root=document.documentElement;
+try{const t=localStorage.getItem(KEY+'-theme');if(t)root.setAttribute('data-theme',t);}catch(e){}
+$('themeBtn').onclick=()=>{const cur=root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const n=cur==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem(KEY+'-theme',n);}catch(e){}};
+
+let st={i:0,answers:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.answers))st=s;}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+
+let active=0,since=null,paused=false,tick=null;
+const now=()=>performance.now();
+function runClock(){since=now();clearInterval(tick);tick=setInterval(()=>{$('clock').textContent=((active+(since?now()-since:0))/1000).toFixed(1)+' s';},100);}
+function stopClock(){if(since!=null){active+=now()-since;since=null;}clearInterval(tick);}
+
+$('cats').innerHTML=CATS.map((c,k)=>`<button type="button" class="cat" data-k="${k}"><span class="k">${k+1}</span><b>${c.name}</b><span class="d">${c.desc}</span></button>`).join('');
+$('cats').querySelectorAll('.cat').forEach(b=>b.onclick=()=>choose(+b.dataset.k));
+
+function progress(){$('prog').textContent=st.answers.length+' / '+ITEMS.length;$('barFill').style.width=(st.answers.length/ITEMS.length*100)+'%';}
+function show(){progress();if(st.i>=ITEMS.length){finish();return;}
+  const it=ITEMS[st.i];$('cmpMeta').textContent='Complaint '+(st.i+1)+' of '+ITEMS.length+' · ID '+it.id+' · '+it.text.split(/\s+/).length+' words';
+  $('cmpText').textContent=it.text;$('cmpText').scrollTop=0;active=0;paused=false;$('cmpCard').classList.remove('paused');$('pauseBtn').textContent='Pause';runClock();}
+function choose(k){if(paused)return;stopClock();const it=ITEMS[st.i];
+  st.answers.push({order:st.i+1,complaint_id:it.id,label_chosen:CATS[k].name,seconds:+(active/1000).toFixed(2),answered_at:new Date().toISOString()});
+  st.i++;save();show();}
+function setPause(p){if(st.i>=ITEMS.length||$('work').classList.contains('hidden'))return;paused=p;
+  if(p){stopClock();$('cmpCard').classList.add('paused');$('pauseBtn').textContent='Resume';}
+  else{$('cmpCard').classList.remove('paused');$('pauseBtn').textContent='Pause';runClock();}}
+$('pauseBtn').onclick=()=>setPause(!paused);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!paused)setPause(true);});
+
+function start(){$('intro').classList.add('hidden');$('work').classList.remove('hidden');$('pauseBtn').classList.remove('hidden');show();}
+$('startBtn').onclick=start;
+if(st.answers.length){$('startBtn').textContent='Continue ('+st.answers.length+' done)';$('restartBtn').classList.remove('hidden');}
+$('restartBtn').onclick=()=>{if(confirm('Discard your saved answers and start again from complaint 1?')){st={i:0,answers:[]};save();$('startBtn').textContent='Start labelling';$('restartBtn').classList.add('hidden');progress();}};
+
+function finish(){stopClock();$('work').classList.add('hidden');$('pauseBtn').classList.add('hidden');$('done').classList.remove('hidden');
+  const s=st.answers.map(a=>a.seconds).sort((a,b)=>a-b),sum=s.reduce((a,b)=>a+b,0),m=s.length%2?s[(s.length-1)/2]:(s[s.length/2-1]+s[s.length/2])/2;
+  $('sMean').textContent=(sum/s.length).toFixed(1);$('sMed').textContent=m.toFixed(1);$('sTot').textContent=(sum/60).toFixed(1);$('clock').textContent='done';}
+$('dlBtn').onclick=()=>{const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  const csv='order,complaint_id,label_chosen,seconds,answered_at\n'+st.answers.map(a=>[a.order,a.complaint_id,q(a.label_chosen),a.seconds,a.answered_at].join(',')).join('\n')+'\n';
+  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));const a=document.createElement('a');a.href=url;a.download='labelling_round__ROUND___results.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+progress();if(st.i>=ITEMS.length&&st.answers.length)finish();
+})();
+</script>
+</body>
+</html>

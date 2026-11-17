@@ -10,9 +10,9 @@ Shaik Wajid Ali (AM25DXB013) · Supervisor: Dr. Debashis Guha
 > Sep 2023 – Aug 2026 at Dr. Guha's request (14 Nov). Both methods have been
 > re-run and scored on a new sealed test set, with accuracy, macro-F1, LLM cost,
 > time and a confusion matrix for every method
-> ([results table](results/results_table.md)). Still to do: Method A's labelling
-> cost (needs the 50-complaint timing), the decision chart, the error analysis
-> and the report. The completed six-month version is kept as a baseline
+> ([results table](results/results_table.md)), Method A's labelling cost and the
+> four break-evens ([break-even](results/break_even.md)). Still to do: the
+> decision chart, the error analysis and the report. The completed six-month version is kept as a baseline
 > (local git tag `six-month-baseline`, files in [`archive_6month/`](archive_6month/)).
 
 ---
@@ -168,18 +168,19 @@ raised, the same command sent only the 39 missing complaints — see
 | Method | Labelled examples | Accuracy | Macro-F1 | Invalid | Cost per 1,000 | Seconds per 1,000 |
 |---|---|---|---|---|---|---|
 | Majority baseline | 0 | 0.719 | — | — | — | — |
-| Method A | 100 (mean of 3) | 0.754 | 0.210 | — | ≈ $0 + labelling | 0.06 |
-| Method A | 2,000 (mean of 3) | 0.837 | 0.501 | — | ≈ $0 + labelling | 0.08 |
-| Method A | 10,000 | 0.865 | 0.658 | — | ≈ $0 + labelling | 0.08 |
-| Method A | 20,000 | 0.864 | 0.661 | — | ≈ $0 + labelling | 0.09 |
+| Method A | 100 (mean of 3) | 0.754 | 0.210 | — | ≈ $0 + $30.7 labelling | 0.06 |
+| Method A | 2,000 (mean of 3) | 0.837 | 0.501 | — | ≈ $0 + $614 labelling | 0.08 |
+| Method A | 10,000 | 0.865 | 0.658 | — | ≈ $0 + $3,070 labelling | 0.08 |
+| Method A | 20,000 | 0.864 | 0.661 | — | ≈ $0 + $6,140 labelling | 0.09 |
 | **Method B: gemini-3.5-flash-lite** | **0** | **0.760** | **0.668** | 1 | **$0.23** | **857** |
-| Method A | 30,000 | 0.867 | 0.690 | — | ≈ $0 + labelling | 0.10 |
-| Method A | 100,000 | 0.869 | 0.698 | — | ≈ $0 + labelling | 0.09 |
+| Method A | 30,000 | 0.867 | 0.690 | — | ≈ $0 + $9,200 labelling | 0.10 |
+| Method A | 100,000 | 0.869 | 0.698 | — | ≈ $0 + $30,700 labelling | 0.09 |
 | **Method B: gemini-3.8-flash** | **0** | **0.832** | **0.742** | 0 | **$0.91** | **2,858** |
 
 LLM cost = recorded tokens × Google's published prices on 16 Nov 2026
 ([`notes/evidence/pricing_2026-11-16.md`](notes/evidence/pricing_2026-11-16.md)).
-Method A's labelling cost is pending. LLM time is the mean API call time with one
+Method A's cost is one-off labelling: labels × 46.0 s × $24.01/hour ÷ 3,600, about
+$307 per 1,000 labels (see below). LLM time is the mean API call time with one
 call at a time. Full table with every size, and the five largest confusions per
 method: [`results/results_table.md`](results/results_table.md), built by
 `src/06_results_table.py` from saved outputs only. Confusion matrices:
@@ -191,11 +192,82 @@ method: [`results/results_table.md`](results/results_table.md), built by
   30,000 (0.690) labelled examples. Flash (0.742) is above Method A at every size
   measured, including 100,000 (0.698), so its crossing point, if there is one, lies
   beyond the measured range.
-- On **accuracy**, Method A beats both LLMs from 2,000 examples upward. The choice
-  of headline measure changes the answer.
+- On **accuracy**, Method A passes Flash-Lite by 500 examples and Flash by 2,000.
+  The choice of headline measure changes the answer.
 - The largest error for every method is credit reporting → debt collection (75
   for Method A at 100,000; 250 for Flash-Lite; 161 for Flash). The two products
   overlap in this data, which the error analysis will examine.
+
+### Labelling cost and break-even
+
+> **Headline.** To match even the cheap LLM on macro-F1, where the rare categories
+> count as much as the common ones, Method A needs 20,000–30,000 labels. Labelling
+> 30,000 complaints costs about **$9,200**: the same money would route about
+> **40 million complaints** through Flash-Lite. Against the capable LLM (Flash),
+> Method A never gets there at any training size measured.
+
+**Labelling cost.** I timed myself labelling 50 complaints drawn at random from the
+training pool: **46.0 s** per complaint on average (median 25.9 s), reading at a
+median 192 words a minute, agreeing with the consumer's label on 42 of 50. The wage
+is the U.S. BLS hourly mean for banks and credit unions, May 2025 (NAICS 5220A1):
+**$24.01** for Customer Service Representatives (main) and **$46.79** for Compliance
+Officers (high case); wages only, without benefits
+([`notes/evidence/bls_wages_2026-11-17.md`](notes/evidence/bls_wages_2026-11-17.md)).
+Cost = seconds × wage ÷ 3,600: about **$307 per 1,000 labels** (about $598 at the
+high wage).
+
+All cost figures carry the uncertainty of a 50-complaint timing sample, so they are
+rounded to three significant figures. The band from the median time at the main
+wage to the mean time at the high wage, **$173–$598 per 1,000 labels**, is a better
+guide to the real range than any single point estimate.
+
+**Four break-evens** ([`results/break_even.md`](results/break_even.md), built by
+`src/08_break_even.py`). The measured bracket is the answer; the interpolated figure
+is a log-linear estimate between the two bracketing sizes, not a measurement, and is
+not quoted where the crossing sits inside the run-to-run noise.
+
+| Comparison | Measured bracket | Read as | Interpolated | Labelling cost at the upper bracket ($24.01 / $46.79) | Same money routes through the LLM |
+|---|---|---|---|---|---|
+| Accuracy vs Flash-Lite (0.760) | 100 – 500 labels | just above 100 | not quoted (inside noise) | about $153 / $299 | about 673,000 / 1,310,000 complaints |
+| Accuracy vs Flash (0.832) | 500 – 2,000 labels | **around 2,000, not "by 2,000"** | about 1,340 | about $614 / $1,200 | about 674,000 / 1,310,000 complaints |
+| Macro-F1 vs Flash-Lite (0.668) | 20,000 – 30,000 labels | 20,000 – 30,000 | about 22,100 | about $9,200 / $17,900 | about 40,400,000 / 78,700,000 complaints |
+| Macro-F1 vs Flash (0.742) | **no crossing up to 100,000** | never matched | — | — | — |
+
+- **Accuracy vs Flash is marginal at 2,000.** The mean of the three draws at 2,000
+  labels (0.837) exceeds Flash (0.8315), but one of the three draws did not (0.8295).
+  So the crossing should be read as "around 2,000" rather than "by 2,000": a bank
+  labelling 2,000 complaints can expect to match Flash on accuracy, not be sure of it.
+- **Accuracy vs Flash-Lite is just above 100.** Flash-Lite's 0.760 is 0.006 above
+  Method A's mean at 100 labels, less than half the spread of the three draws there
+  (0.7465–0.7590). All three are below and all three at 500 are above, so the bracket
+  holds, but a point inside it (log-linear: about 115) cannot be pinned down.
+- **Macro-F1 vs Flash is a finding, not a missing value.** Method A scores 0.691 at
+  50,000 labels and 0.698 at 100,000: twice the labels for +0.006. The curve has
+  flattened 0.044 below Flash, so this is not a case of needing more data. On
+  macro-F1 the capable LLM is not overtaken at any training size measured.
+- **The accuracy break-evens say little about rare categories.** At 500 labels a
+  random draw holds on average about 1 complaint from the rarest category (Debt or
+  credit management, 0.24% of complaints); at 2,000, about 5. Accuracy is carried by
+  the large categories. At the macro-F1 break-even with Flash-Lite (20,000–30,000)
+  the rarest category has about 48–72 examples (1,820–2,730 per category on
+  average).
+- Read in money: labelling 2,000 complaints costs about $614, the same as routing
+  about 674,000 complaints through Flash. Labelling 30,000 costs about $9,200, the
+  same as routing about 40 million complaints through Flash-Lite.
+- The two accuracy crossings land on almost the same volume (about 673,000 and
+  674,000) by coincidence: Flash costs about four times Flash-Lite per complaint and
+  its bracket ends at four times the labels (2,000 vs 500), so the two cancel. It is
+  not a finding.
+
+**Decision rule (draft for the memo).** Two rules, because the bank first has to say
+which question it is asking:
+- *For overall routing accuracy:* label about 2,000 complaints and use the
+  classifier. The labelling costs about $614, equivalent to routing about 674,000
+  complaints through the capable LLM.
+- *For rare categories (macro-F1):* use the LLM at any volume. Matching even the
+  cheap model needs 20,000–30,000 labels, about $9,200 (about 40 million complaints'
+  worth of Flash-Lite), and the capable model is never matched at any training size
+  measured.
 
 ## Two data windows, side by side
 
@@ -248,6 +320,8 @@ src/04_method_a.py       Method A learning curve
 src/05_method_b.py       Method B LLM runner (Gemini API); refuses the test set
                          without --approve-test-run and a committed prompt
 src/06_results_table.py  four measures + confusion matrix for every method
+src/07_labelling_page.py builds the 50-complaint labelling timer page
+src/08_break_even.py     four break-evens, labelling cost, equivalent LLM volume
 prompts/                 v1.txt, v2.txt (frozen for the test run), v3.txt (rejected)
 notes/                   logbook, decisions, assumptions, prompts, sources, checksums
 results/                 every figure quoted above; results/method_b/ holds raw
@@ -274,6 +348,7 @@ python src/04_method_a.py
 python src/05_method_b.py --model gemini-3.5-flash-lite --prompt prompts/v2.txt --split dev --thinking minimal
 python src/05_method_b.py --model gemini-3.8-flash      --prompt prompts/v2.txt --split dev --thinking low
 python src/06_results_table.py
+python src/08_break_even.py
 ```
 
 Package versions: [`requirements.txt`](requirements.txt) (pinned) and
@@ -281,7 +356,6 @@ Package versions: [`requirements.txt`](requirements.txt) (pinned) and
 
 ## Remaining work
 
-- Labelling cost for Method A: time 50 complaints by hand and cite an analyst wage
 - Decision chart: macro-F1 against labelled examples, LLMs as horizontal lines
 - Error analysis: hand-audit 150–200 model/label disagreements
 - Report and one-page memo with the decision rule

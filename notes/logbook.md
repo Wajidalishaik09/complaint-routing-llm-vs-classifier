@@ -561,3 +561,79 @@ Reading: on macro-F1 Flash-Lite (0.668) sits between Method A at 20k (0.661)
 and 30k (0.690); Flash (0.742) is above Method A at every measured size up to
 100k (0.698). On accuracy Method A is ahead of both LLMs from 2,000 examples.
 README rewritten for the Sep 2023 – Aug 2026 data.
+
+## Step 9 — labelling time and analyst wage for Method A's cost (17 Nov 2026)
+Timed myself labelling 50 complaints from the training pool (seed 2027; none
+from test, dev or the 11 examples) with `src/07_labelling_page.py`: active
+time only, the consumer's label hidden. Mean 46.0 s, median 25.9 s, total
+38.3 min, median reading speed 192 words/min (1 item above 500), agreement
+with the consumer's label 42/50. A first trial of 50 was discarded (too fast
+to be reading) and deleted.
+
+Wage: BLS OEWS May 2025, banks and credit unions (NAICS 5220A1), hourly
+mean — Customer Service Representatives $24.01 (main), Compliance Officers
+$46.79 (high case). Evidence: notes/evidence/bls_wages_2026-11-17.md.
+
+Labelling cost = seconds × wage ÷ 3,600:
+
+| Wage | 46.0 s (mean) | 25.9 s (median) |
+|---|---|---|
+| $24.01 | $0.307 per complaint, $306.79 per 1,000 | $0.173, $172.74 per 1,000 |
+| $46.79 | $0.598 per complaint, $597.87 per 1,000 | $0.337, $336.63 per 1,000 |
+
+## Step 10 — labelling cost in the results table; four break-evens (17 Nov 2026)
+`src/08_break_even.py` (new) computes each break-even separately: the first
+measured size at which Method A reaches the LLM's score and stays there. The
+measured bracket is the answer; a log-linear interpolation between the two
+bracketing points is reported as an estimate, labelled as interpolated.
+Output: results/break_even.{csv,md}. `src/06_results_table.py` now fills
+Method A's cost cell with the one-off labelling cost of that training size
+(46.0 s × wage ÷ 3,600; $24.01 main, $46.79 high).
+
+| Comparison | Measured bracket | Interpolated | Labelling cost, upper bracket ($24.01 / $46.79) | Same money routes |
+|---|---|---|---|---|
+| Accuracy vs Flash-Lite (0.7600) | 100–500 | ~115 | ~$153 / $299 | ~673,000 / 1,310,000 |
+| Accuracy vs Flash (0.8315) | 500–2,000 | ~1,340 | ~$614 / $1,200 | ~674,000 / 1,310,000 |
+| Macro-F1 vs Flash-Lite (0.6682) | 20,000–30,000 | ~22,100 | ~$9,200 / $17,900 | ~40,400,000 / 78,700,000 |
+| Macro-F1 vs Flash (0.7417) | no crossing up to 100,000 | — | — | — |
+
+Per-run check of the brackets: accuracy vs Flash-Lite 3/3 runs below at 100
+and 3/3 above at 500; accuracy vs Flash 3/3 below at 500 but only 2/3 above
+at 2,000 (one run 0.8295), so that crossing sits near the top of its bracket;
+the macro-F1 sizes have one run each.
+
+Macro-F1 vs Flash is a finding: Method A goes 0.6913 (50,000) → 0.6976
+(100,000), +0.0063 for twice the labels, flat 0.0441 below Flash. On macro-F1
+the capable LLM is not overtaken at any size measured; more data of the same
+kind is not closing the gap.
+
+Labels per category (labels ÷ 11, average) and in the rarest category (Debt
+or credit management, 0.24% of the pool): ~1 rarest-category example at 500
+labels, ~5 at 2,000, ~48–72 at 20,000–30,000.
+
+Rounding: three significant figures in every report (timing rests on 50
+complaints); full precision kept in results/break_even.csv. Median-to-high
+band: $173–$598 per 1,000 labels.
+
+Arithmetic checked by hand (bc): mean time = 2,299.79 s ÷ 50 = 45.9958 s;
+2,000 × 45.9958 ÷ 3,600 × 24.01 = $613.53 → "about $614", matching the
+script; ÷ Flash's $0.91014525 per 1,000 × 1,000 = 674,104 complaints →
+"about 674,000", matching the script.
+
+### Step 10, revised after review (17 Nov 2026)
+- Accuracy vs Flash-Lite: the three draws at 100 labels span 0.7465–0.7590
+  (all below 0.7600, the highest by 0.0010; they do not straddle it) and at
+  500 span 0.8075–0.8255 (all above). Flash-Lite sits 0.0057 above the mean
+  at 100, less than half the 0.0125 run-to-run range there, so the crossing
+  is inside the noise: reported as "just above 100 labels", interpolated
+  figure (~115) no longer quoted. Rule written into src/08_break_even.py.
+- Accuracy vs Flash: one of three draws at 2,000 (0.8295) is below Flash
+  (0.8315); the result now reads "around 2,000, not by 2,000" in the table
+  itself, not as a footnote.
+- break_even.md and README now open with the headline: matching even
+  Flash-Lite on macro-F1 needs 20,000–30,000 labels; 30,000 cost about
+  $9,200, the price of routing about 40 million complaints through
+  Flash-Lite; Flash is never matched.
+- The near-equal 673,000 / 674,000 volumes noted as a coincidence (cost
+  ratio 3.99 vs label ratio 4), not a finding.
+- Draft two-part decision rule added to the README for the memo.

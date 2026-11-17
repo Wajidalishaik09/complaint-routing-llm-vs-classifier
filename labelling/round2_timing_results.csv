@@ -1,0 +1,51 @@
+order,complaint_id,label_chosen,seconds,answered_at
+1,13614737,"Credit card",95.29,2026-11-17T14:28:13.389Z
+2,16286407,"Credit card",114.11,2026-11-17T14:30:11.050Z
+3,9047869,"Credit reporting or other personal consumer reports",36.36,2026-11-17T14:31:59.814Z
+4,11323770,"Credit reporting or other personal consumer reports",102.42,2026-11-17T14:33:47.217Z
+5,14780654,"Credit reporting or other personal consumer reports",12.84,2026-11-17T14:34:00.057Z
+6,8063763,"Credit reporting or other personal consumer reports",141.12,2026-11-17T14:36:21.174Z
+7,13143740,"Debt collection",85.97,2026-11-17T14:37:47.142Z
+8,8154624,"Credit reporting or other personal consumer reports",75.35,2026-11-17T14:40:33.262Z
+9,9791872,"Credit reporting or other personal consumer reports",26.29,2026-11-17T14:40:59.548Z
+10,16942137,"Credit reporting or other personal consumer reports",11.85,2026-11-17T14:41:11.398Z
+11,9670261,"Credit reporting or other personal consumer reports",85.59,2026-11-17T14:42:36.994Z
+12,11909446,"Credit reporting or other personal consumer reports",25.57,2026-11-17T14:43:02.568Z
+13,14042631,"Credit reporting or other personal consumer reports",16.45,2026-11-17T14:43:19.023Z
+14,12962388,"Credit reporting or other personal consumer reports",9.09,2026-11-17T14:43:28.112Z
+15,23252655,"Checking or savings account",125.03,2026-11-17T14:45:33.142Z
+16,11114421,"Credit reporting or other personal consumer reports",14.35,2026-11-17T14:45:47.495Z
+17,15922607,"Credit card",119.37,2026-11-17T14:47:46.862Z
+18,11921700,"Credit reporting or other personal consumer reports",29.51,2026-11-17T14:48:16.373Z
+19,7980760,"Credit reporting or other personal consumer reports",9.83,2026-11-17T14:48:26.207Z
+20,10286100,"Prepaid card",21.03,2026-11-17T14:48:47.235Z
+21,14143682,"Credit reporting or other personal consumer reports",130.31,2026-11-17T14:50:57.543Z
+22,16120873,"Credit reporting or other personal consumer reports",8.95,2026-11-17T14:51:06.497Z
+23,10756417,"Credit reporting or other personal consumer reports",9.97,2026-11-17T14:51:16.473Z
+24,12828485,"Credit reporting or other personal consumer reports",19.09,2026-11-17T14:51:35.559Z
+25,13260663,"Credit reporting or other personal consumer reports",22.33,2026-11-17T14:51:57.886Z
+26,13052078,"Credit reporting or other personal consumer reports",63.12,2026-11-17T14:53:23.006Z
+27,15286527,"Credit reporting or other personal consumer reports",63.83,2026-11-17T14:54:26.840Z
+28,11111016,"Credit reporting or other personal consumer reports",9.76,2026-11-17T14:54:36.597Z
+29,11283174,"Credit reporting or other personal consumer reports",10.11,2026-11-17T14:54:46.706Z
+30,8330696,"Credit reporting or other personal consumer reports",84.89,2026-11-17T14:56:11.596Z
+31,10904600,"Student loan",28.33,2026-11-17T14:56:39.923Z
+32,10978262,"Credit card",123.09,2026-11-17T14:58:43.016Z
+33,15092079,"Credit reporting or other personal consumer reports",50.38,2026-11-17T14:59:33.393Z
+34,13962225,"Credit reporting or other personal consumer reports",39.68,2026-11-17T15:00:13.074Z
+35,12175958,"Credit reporting or other personal consumer reports",163.72,2026-11-17T15:02:56.794Z
+36,13656687,"Credit reporting or other personal consumer reports",13.75,2026-11-17T15:03:10.545Z
+37,11390131,"Credit reporting or other personal consumer reports",7.69,2026-11-17T15:03:18.233Z
+38,16325762,"Credit reporting or other personal consumer reports",17.42,2026-11-17T15:03:35.654Z
+39,21291945,"Credit reporting or other personal consumer reports",84.14,2026-11-17T15:04:59.794Z
+40,9312774,"Credit reporting or other personal consumer reports",8.19,2026-11-17T15:05:07.983Z
+41,15379566,"Credit reporting or other personal consumer reports",7.16,2026-11-17T15:05:15.146Z
+42,14964663,"Credit reporting or other personal consumer reports",32.8,2026-11-17T15:05:47.950Z
+43,11940519,"Credit reporting or other personal consumer reports",30.07,2026-11-17T15:06:18.016Z
+44,12369082,"Credit reporting or other personal consumer reports",18.51,2026-11-17T15:06:36.526Z
+45,7538656,"Debt collection",12.55,2026-11-17T15:06:49.073Z
+46,9384904,"Credit reporting or other personal consumer reports",8.59,2026-11-17T15:06:57.668Z
+47,15280517,"Credit reporting or other personal consumer reports",13.12,2026-11-17T15:07:10.793Z
+48,14288373,"Credit reporting or other personal consumer reports",11.98,2026-11-17T15:07:22.770Z
+49,15184484,"Credit reporting or other personal consumer reports",27.4,2026-11-17T15:07:50.174Z
+50,12161599,"Money transfer, virtual currency, or money service",21.44,2026-11-17T15:08:11.615Z
