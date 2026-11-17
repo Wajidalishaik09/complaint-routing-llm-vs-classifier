@@ -102,6 +102,9 @@ credit management has 7 test complaints, prepaid card 11, payday loan 18.
 set stratified on product ([`archive_v1_stratified/`](archive_v1_stratified/)).
 The six-month Mar–Aug 2026 version (5–13 Nov) is in
 [`archive_6month/`](archive_6month/). Neither is cited as a result.
+(Update 17 Nov: the six-month version is now reported as a parallel analysis —
+see "Two data windows, side by side" below. The 3 Nov stratified run is still
+not cited.)
 
 ## Method A — TF-IDF + logistic regression
 
@@ -193,6 +196,46 @@ method: [`results/results_table.md`](results/results_table.md), built by
 - The largest error for every method is credit reporting → debt collection (75
   for Method A at 100,000; 250 for Flash-Lite; 161 for Flash). The two products
   overlap in this data, which the error analysis will examine.
+
+## Two data windows, side by side
+
+The project is reported on two windows in parallel: the **three-year** window
+above (the main analysis, at Dr. Guha's request) and the **six-month** window
+Mar–Aug 2026 (the range the brief names as its example, completed 5–10 Nov 2026).
+Each window has its own sealed test set, its own Method A learning curve and its
+own single LLM test run with the same frozen prompt v2, so each column below is a
+complete, fair comparison on its own.
+
+| | Six months (Mar–Aug 2026) | Three years (Sep 2023 – Aug 2026) |
+|---|---|---|
+| Exports | 6 | 17 |
+| Complaints after filtering | 87,043 | 2,323,440 |
+| Largest category | Debt collection 32.7% | Credit reporting 71.7% |
+| Test set (2,000, random, seed 42) | sha256 `d3181cb6…` | sha256 `0f5fe312…` |
+| Majority baseline accuracy | 0.3180 | 0.7185 |
+| Method A at 10,000 (accuracy / macro-F1) | 0.8085 / 0.7405 | 0.8650 / 0.6577 |
+| Method A at 50,000 | 0.8370 / 0.7809 | 0.8690 / 0.6913 |
+| Method A at 100,000 | not run | 0.8685 / 0.6976 |
+| gemini-3.5-flash-lite | 0.8275 / 0.7532 | 0.7600 / 0.6682 |
+| gemini-3.8-flash | 0.8425 / 0.7659 | 0.8315 / 0.7417 |
+| Invalid LLM answers | 0 / 0 | 1 / 0 |
+| LLM cost per 1,000 (Lite / Flash) | $0.24 / $0.93 (10 Nov prices) | $0.23 / $0.91 (16 Nov prices) |
+| Break-even on macro-F1 | both LLMs between 10,000 and 50,000 | Lite between 20,000 and 30,000; Flash beyond 100,000 |
+| Largest LLM test error | Lite: Checking → Money transfer (45); Flash: Debt collection → Credit reporting (47) | Both: Credit reporting → Debt collection (Lite 250, Flash 161) |
+
+**Rule for reading it:** compare methods only within a column. Rows from
+different columns come from different test sets and category mixes, so a
+Method A score from one window must not be set against an LLM score from the
+other. What the two columns show together is that **the answer depends on the
+data window**: the category mix changes, and with it the baseline, the main
+error and the break-even.
+
+Six-month sources: git tag `six-month-baseline` (results/week3_table.md,
+learning curve, per-category scores), [`archive_6month/`](archive_6month/)
+(test and dev sets, checksums, raw LLM responses), and the backup files
+`data/interim/filtered_6month_MarAug2026.parquet` and
+`data/splits/train_pool_6month_MarAug2026.parquet` (not tracked, like all data
+files). Nothing from the six-month analysis has been deleted.
 
 ## Repository layout
 

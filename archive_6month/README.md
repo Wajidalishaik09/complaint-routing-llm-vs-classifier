@@ -11,3 +11,7 @@ results can be shown and defended. Do not cite these as the current results.
 
 The 200 dev complaints here were used to design prompts v1 and v2, so they are
 excluded from the new test and dev sets.
+
+Update 17 Nov 2026: at the user's instruction the six-month analysis is kept and
+reported side by side with the three-year analysis as a parallel result (main
+README, "Two data windows, side by side"). Nothing here is to be deleted.
