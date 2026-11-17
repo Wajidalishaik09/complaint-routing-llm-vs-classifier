@@ -637,3 +637,30 @@ script; ÷ Flash's $0.91014525 per 1,000 × 1,000 = 674,104 complaints →
 - The near-equal 673,000 / 674,000 volumes noted as a coincidence (cost
   ratio 3.99 vs label ratio 4), not a finding.
 - Draft two-part decision rule added to the README for the memo.
+
+## Step 11 — main branch updated; decision chart (17 Nov 2026)
+main fast-forwarded from 3193c66 (5 Nov) to 3bcd233 with `git merge
+--ff-only` (no merge commit; tag six-month-baseline still 0f34af1) and
+pushed to GitHub. Five modified Method A files in the main checkout were
+discarded first: compared with the six-month-baseline tag, every accuracy and
+macro-F1 value was identical; only timing columns differed (re-run jitter).
+
+Decision chart (brief, "The decision chart"): `src/09_decision_chart.py` →
+results/decision_chart.{png,svg}. Macro-F1 against labelled examples (log
+scale) for Method A, min–max bars for the three draws at 100/500/2,000; the
+two LLMs as horizontal lines labelled with their cost per 1,000; top axis =
+one-off labelling cost at 46.0 s × $24.01/hour. Flash-Lite crossing: shaded
+20,000–30,000 bracket, interpolated ~22,100 shown hollow and labelled as
+interpolated. Flash: "never reaches at any size measured", gap 0.044 shown.
+Method C not run. Colours checked with the dataviz palette validator (all
+checks pass; the aqua line is below 3:1 contrast, so every line is directly
+labelled).
+
+Revision after review (17 Nov 2026): the "never reaches Flash" note moved to
+the empty upper-left area with a horizontal leader, so the two leader lines no
+longer cross; the 0.044 gap arrow kept at the 100,000 point (the gap is
+measured there; at 50,000 it would be 0.050) with the x-axis widened and the
+gap labelled directly. Companion accuracy chart added
+(results/accuracy_chart.{png,svg}), same layout and LLM lines: Flash-Lite
+overtaken just above 100 labels (no point estimate), Flash around 2,000, not
+by 2,000 (one of three draws at 2,000 below Flash, visible in its bar).

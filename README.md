@@ -11,8 +11,9 @@ Shaik Wajid Ali (AM25DXB013) · Supervisor: Dr. Debashis Guha
 > re-run and scored on a new sealed test set, with accuracy, macro-F1, LLM cost,
 > time and a confusion matrix for every method
 > ([results table](results/results_table.md)), Method A's labelling cost and the
-> four break-evens ([break-even](results/break_even.md)). Still to do: the
-> decision chart, the error analysis and the report. The completed six-month version is kept as a baseline
+> four break-evens ([break-even](results/break_even.md)) and the
+> [decision chart](results/decision_chart.png). Still to do: the error analysis
+> and the report. The completed six-month version is kept as a baseline
 > (local git tag `six-month-baseline`, files in [`archive_6month/`](archive_6month/)).
 
 ---
@@ -198,6 +199,28 @@ method: [`results/results_table.md`](results/results_table.md), built by
   for Method A at 100,000; 250 for Flash-Lite; 161 for Flash). The two products
   overlap in this data, which the error analysis will examine.
 
+### Decision chart
+
+![Decision chart: Method A's macro-F1 against labelled examples, with both LLMs as horizontal lines](results/decision_chart.png)
+
+The brief's main result: Method A's test macro-F1 against the number of labelled
+examples (log scale), the two LLMs as horizontal lines, and the top axis giving the
+one-off labelling cost of each size. Method A reaches Flash-Lite between 20,000 and
+30,000 labels (shaded; the hollow circle is the interpolated estimate) and does not
+reach Flash at any size measured; the orange arrow is the 0.044 gap that remains at
+100,000 labels.
+
+**Companion chart: the same layout with accuracy on the y-axis.**
+
+![Companion chart: Method A's accuracy against labelled examples, with both LLMs as horizontal lines](results/accuracy_chart.png)
+
+On accuracy the result is the opposite: Method A overtakes Flash-Lite just above 100
+labels (inside the draw-to-draw spread at 100, so no point estimate) and Flash around
+2,000 labels, not by 2,000 (one of the three draws at 2,000 fell short). The
+macro-F1 chart alone reads as "the LLM wins"; side by side, the two charts are the
+two-part decision rule below. Both are built by `src/09_decision_chart.py` from
+`results/break_even.csv` and saved as `.png` and `.svg`.
+
 ### Labelling cost and break-even
 
 > **Headline.** To match even the cheap LLM on macro-F1, where the rare categories
@@ -322,6 +345,7 @@ src/05_method_b.py       Method B LLM runner (Gemini API); refuses the test set
 src/06_results_table.py  four measures + confusion matrix for every method
 src/07_labelling_page.py builds the 50-complaint labelling timer page
 src/08_break_even.py     four break-evens, labelling cost, equivalent LLM volume
+src/09_decision_chart.py decision chart (macro-F1) and companion accuracy chart
 prompts/                 v1.txt, v2.txt (frozen for the test run), v3.txt (rejected)
 notes/                   logbook, decisions, assumptions, prompts, sources, checksums
 results/                 every figure quoted above; results/method_b/ holds raw
@@ -349,6 +373,7 @@ python src/05_method_b.py --model gemini-3.5-flash-lite --prompt prompts/v2.txt 
 python src/05_method_b.py --model gemini-3.8-flash      --prompt prompts/v2.txt --split dev --thinking low
 python src/06_results_table.py
 python src/08_break_even.py
+python src/09_decision_chart.py
 ```
 
 Package versions: [`requirements.txt`](requirements.txt) (pinned) and
@@ -356,7 +381,6 @@ Package versions: [`requirements.txt`](requirements.txt) (pinned) and
 
 ## Remaining work
 
-- Decision chart: macro-F1 against labelled examples, LLMs as horizontal lines
 - Error analysis: hand-audit 150–200 model/label disagreements
 - Report and one-page memo with the decision rule
 
