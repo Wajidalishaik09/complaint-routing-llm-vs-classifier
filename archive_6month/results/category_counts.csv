@@ -1,0 +1,12 @@
+product,n,pct,median_words,p90_words
+Debt collection,28453,32.69,131.0,366.0
+Checking or savings account,15564,17.88,194.0,473.0
+Credit card,14664,16.85,215.0,487.0
+"Money transfer, virtual currency, or money service",7058,8.11,192.0,443.0
+Mortgage,5664,6.51,251.0,656.0
+Vehicle loan or lease,4243,4.87,217.0,498.0
+Credit reporting or other personal consumer reports,3570,4.1,116.0,360.0
+"Payday loan, title loan, personal loan, or advance loan",3151,3.62,187.0,441.0
+Student loan,2903,3.34,210.0,480.0
+Prepaid card,993,1.14,156.0,403.60000000000014
+Debt or credit management,780,0.9,139.5,380.30000000000007

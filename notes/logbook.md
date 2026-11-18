@@ -685,3 +685,21 @@ Floor (≥150 LLM and ≥50 Method A disagreements) at item 178.
 model's label only; verdict buttons for the three groups plus "doesn't fit"
 (note required); active-time clock; undo; saved in the browser. The method
 key is in errors/key/queue_key.csv, not to be opened until adjudication ends.
+
+## Step 13 — report draft, all sections except error analysis (18 Nov 2026)
+report/report_draft.md: Question, Data, Methods, Results, Error Analysis
+(placeholder listing its contents), Limitations, and a table of the source
+file for every table and figure. New traceable tables built from saved
+outputs by src/11_report_tables.py: results/per_category_f1.csv (all three
+methods, with test counts and macro-F1 over all 11 and over the 6 with ≥30
+test complaints) and results/narrative_share_by_export.csv (from
+results/filter_log.txt). Six-month category counts copied from tag
+six-month-baseline to archive_6month/results/category_counts.csv.
+
+New observation from the per-category table: over the 6 categories with ≥30
+test complaints Method A (0.797) scores above Flash (0.782) and Flash-Lite
+(0.717); Flash's overall macro-F1 lead comes from the five thin categories.
+
+Number check: every figure in the draft was matched by script against the
+files in results/ and notes/; the 20 not found verbatim were checked by hand
+(roundings of 4-decimal values, two derived differences, section numbers).

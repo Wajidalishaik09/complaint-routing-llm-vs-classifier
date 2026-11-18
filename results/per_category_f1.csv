@@ -1,0 +1,14 @@
+category,test_n,f1_method_a_100k,f1_gemini-3.5-flash-lite,f1_gemini-3.8-flash
+Credit reporting or other personal consumer reports,1437.0,0.93,0.8469,0.8959
+Debt collection,183.0,0.7363,0.4483,0.5281
+Checking or savings account,101.0,0.8037,0.7677,0.8384
+Credit card,92.0,0.6577,0.6047,0.7351
+"Money transfer, virtual currency, or money service",70.0,0.8321,0.7972,0.8112
+Mortgage,31.0,0.8235,0.8358,0.8824
+Student loan,25.0,0.7931,0.8214,0.8519
+Vehicle loan or lease,25.0,0.5882,0.5278,0.7119
+"Payday loan, title loan, personal loan, or advance loan",18.0,0.55,0.6667,0.7222
+Prepaid card,11.0,0.7368,0.7,0.7368
+Debt or credit management,7.0,0.2222,0.3333,0.4444
+macro_f1_all_11,,0.6976,0.6682,0.7417
+macro_f1_6_with_test_n_ge_30,,0.7972,0.7168,0.7818
