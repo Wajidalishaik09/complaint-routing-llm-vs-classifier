@@ -703,3 +703,25 @@ test complaints Method A (0.797) scores above Flash (0.782) and Flash-Lite
 Number check: every figure in the draft was matched by script against the
 files in results/ and notes/; the 20 not found verbatim were checked by hand
 (roundings of 4-decimal values, two derived differences, section numbers).
+
+## Step 14 — paired bootstrap on the test set (18 Nov 2026)
+`src/12_bootstrap.py` → results/bootstrap.{csv,md}. 10,000 resamples of the
+2,000 test complaints, seed 20261118, the same resample for all three methods
+(paired). Point estimates reproduce the report exactly. Empty categories left
+out of that resample's macro average for all methods: 9 of 10,000 resamples,
+all Debt or credit management.
+
+| Paired difference | Point | 95% interval | Share first ahead |
+|---|---|---|---|
+| Flash − Method A, macro-F1 all 11 | +0.0440 | −0.0014 to +0.0936 | 97.1% |
+| Flash − Method A, macro-F1 6 large | −0.0154 | −0.0416 to +0.0117 | 12.9% |
+| Flash − Method A, accuracy | −0.0370 | −0.0540 to −0.0205 | 0.0% |
+| Method A − Flash-Lite, macro-F1 all 11 | +0.0295 | −0.0174 to +0.0750 | 89.2% |
+| Method A − Flash-Lite, macro-F1 6 large | +0.0805 | +0.0535 to +0.1087 | 100.0% |
+| Method A − Flash-Lite, accuracy | +0.1085 | +0.0905 to +0.1270 | 100.0% |
+
+Flash's macro-F1 lead over Method A is not separated at 95% (interval
+includes zero). Report updated: Section 4.2 sentence, Section 4.3 bootstrap
+subsection and Debt collection paragraph (Method A 0.736 vs Flash 0.528 and
+Flash-Lite 0.448 on 183 complaints), new limitation that the intervals cover
+test-set sampling only.

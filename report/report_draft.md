@@ -254,6 +254,8 @@ Labelling cost is a one-off at the main wage; high-wage figures are 1.95 times l
 
 So the answer to the brief's third question depends on which measure the bank cares about. The two break-evens do not differ by degree; they point in opposite directions.
 
+**The macro-F1 half is not statistically separated.** A paired bootstrap of the test set (Section 4.3) puts Flash's 0.044 lead over Method A at −0.001 to 0.094 (95% interval), with Flash ahead in 97.1% of resamples. The interval includes zero, so on macro-F1 the two methods are not separated at the 95% level. Method A's accuracy lead over both LLMs is: Flash is never ahead in any resample.
+
 | Comparison | Measured bracket | Read as | Interpolated | Labelling cost at upper bracket ($24.01 / $46.79) | Same money routes through that LLM |
 |---|---|---|---|---|---|
 | Accuracy vs Flash-Lite (0.760) | 100 – 500 | just above 100 | not quoted (inside the draw spread) | $153 / $299 | 673,000 / 1,310,000 |
@@ -296,6 +298,33 @@ So the answer to the brief's third question depends on which measure the bank ca
 | **Macro-F1, 6 categories with ≥ 30 test complaints** | | **0.797** | **0.717** | **0.782** |
 
 Flash's macro-F1 advantage comes from the five smallest categories, where it beats Method A in every one except Prepaid card (a tie). Among the six large categories Method A leads in credit reporting, debt collection and money transfer, and **over those six the ranking reverses: Method A 0.797, Flash 0.782.** The LLM's advantage is therefore concentrated in categories measured on 7–25 complaints, where measurement is weakest, which is why the choice of headline measure needs the supervisor's decision.
+
+**Debt collection.** This is the clearest well-measured gap in the table. On 183 test complaints, Method A scores an F1 of 0.736, against 0.528 for Flash and 0.448 for Flash-Lite. The cause is the credit reporting / debt collection boundary (Section 4.5). Both LLMs send many credit-reporting complaints that mention a debt or collection account to Debt collection: 250 for Flash-Lite and 161 for Flash, against 75 for Method A. Each such complaint is a false positive for Debt collection, which drives down its precision and so its F1. The classifier, trained on how consumers actually label these complaints, has learned the boundary as consumers draw it; the LLMs apply their own reading of the category names. Whether the consumers or the LLMs draw it better is a question for the error analysis (Section 5). As measured, it is the largest single gap between the methods in a category with enough complaints to trust.
+
+**Is the gap larger than noise? A paired bootstrap.** The 2,000 test complaints were resampled with replacement 10,000 times (seed 20261118). The same resample is used for all three methods on each iteration, so each difference is paired and the variance from which complaints happen to be in the test set is shared rather than counted twice. If a resample contains no complaint of a category, that category's F1 is undefined and it is left out of that resample's macro average for all three methods. This happened in 9 of 10,000 resamples, always for Debt or credit management (7 test complaints); no category of the 6-category measure was ever empty.
+
+| Measure | Method A (100,000) | Flash | Flash-Lite |
+|---|---|---|---|
+| Macro-F1, all 11 | 0.698 (0.643 to 0.746) | 0.742 (0.681 to 0.787) | 0.668 (0.613 to 0.713) |
+| Macro-F1, 6 categories with ≥ 30 | 0.797 (0.765 to 0.826) | 0.782 (0.752 to 0.809) | 0.717 (0.683 to 0.746) |
+| Accuracy | 0.869 (0.853 to 0.883) | 0.832 (0.815 to 0.848) | 0.760 (0.741 to 0.779) |
+
+| Paired difference | Point | 95% interval | Share of resamples in which the first is ahead |
+|---|---|---|---|
+| Flash − Method A, macro-F1 all 11 | +0.044 | −0.001 to +0.094 | 97.1% |
+| Flash − Method A, macro-F1 6 large | −0.015 | −0.042 to +0.012 | 12.9% |
+| Flash − Method A, accuracy | −0.037 | −0.054 to −0.021 | 0.0% |
+| Method A − Flash-Lite, macro-F1 all 11 | +0.030 | −0.017 to +0.075 | 89.2% |
+| Method A − Flash-Lite, macro-F1 6 large | +0.081 | +0.054 to +0.109 | 100.0% |
+| Method A − Flash-Lite, accuracy | +0.109 | +0.091 to +0.127 | 100.0% |
+
+What the intervals mean for the headline:
+
+- **Macro-F1 over all 11: Flash and Method A are not separated.** The interval on the difference includes zero, if only just. Flash is ahead in 97.1% of resamples, so the sign flips in 2.9%. That is suggestive but does not meet the usual 95% standard.
+- **Well-measured categories: no separation either way between Flash and Method A.** On the six large categories, Method A's 0.015 lead also includes zero (Flash ahead in 12.9% of resamples). Over those six, Method A is clearly ahead of Flash-Lite.
+- **Accuracy: Method A is ahead of both LLMs.** No resample reverses either ranking.
+- **The honest conclusion.** Method A at 100,000 labels is ahead on accuracy and at least level on the well-measured categories. Flash's macro-F1 lead rests on the five categories with 7–25 test complaints, 86 of the 2,000, and is not statistically established.
+- **What the intervals do not cover.** They reflect which complaints happen to be in the test set. They do not cover variation from which 100,000 training complaints Method A drew (one draw at that size) or from repeated LLM runs (temperature 0).
 
 ### 4.4 Sensitivity of the costs
 
@@ -374,6 +403,7 @@ This section will contain:
 - **The result depends on the window.** The category mix, the baseline, the largest error and the break-even all change between the six-month and three-year windows (Sections 2.2 and 4.7). A bank's own complaint mix may resemble neither.
 - **Thin categories.** Five of 11 categories have fewer than 30 test complaints, and the smallest has 7. Macro-F1, the primary measure, gives these the same weight as the large categories, so the macro-F1 break-even rests partly on very few complaints.
 - **Single draws at large sizes.** Sizes from 10,000 up were drawn once, so the shape of the curve between them carries draw-to-draw noise. The macro-F1 bracket against Flash-Lite (20,000–30,000) has no repeats.
+- **Uncertainty is partly quantified.** The bootstrap intervals (Section 4.3) cover test-set sampling only. Method A's large-size results come from a single training draw, so training-sample variation is not in the intervals, and the break-even brackets themselves carry no interval.
 - **The consumer's label is the reference.** All scores treat the consumer's chosen product as correct. Section 5 tests how far that holds; until then, every accuracy figure is measured against a label that is sometimes wrong.
 - **One prompt, one provider, one snapshot.** Prompt v2 was designed on 200 dev complaints, and only one revision was allowed per window. The LLM results reflect one provider's models and prices at one date, and Flash's price doubles on 1 January 2027.
 
@@ -402,6 +432,7 @@ This section will contain:
 | Section 4.2 break-evens, labels per category, volumes | `results/break_even.md` and `results/break_even.csv` (built by `src/08_break_even.py`) |
 | Draw ranges at 100, 500 and 2,000 | `results/method_a_raw.csv` |
 | Section 4.3 per-category F1 and subset macro-F1 | `results/per_category_f1.csv` (built by `src/11_report_tables.py`) |
+| Section 4.3 bootstrap intervals; Section 4.2 bootstrap sentence | `results/bootstrap.md` and `results/bootstrap.csv` (built by `src/12_bootstrap.py`) |
 | Section 4.5 confusions | `results/results_table.md`; `results/method_a_confusion.csv`; `results/method_b_confusion_*.csv` |
 | Section 4.7 six-month figures | `notes/logbook.md` (10 Nov entries) |
 | Error-analysis design | `notes/decisions.md` (17 Nov); `errors/sample_log.txt` |
