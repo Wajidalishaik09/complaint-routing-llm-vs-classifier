@@ -248,32 +248,38 @@ Labelling cost is a one-off at the main wage; high-wage figures are 1.95 times l
 
 ### 4.2 The headline finding: two break-evens pointing opposite ways
 
-**On macro-F1, Method A plateaus at 0.698 and never reaches Flash at 0.742 at any training size measured.** It does pass Flash-Lite (0.668), between 20,000 and 30,000 labels.
+**On macro-F1, Method A plateaus at 0.698 and its point estimate stays below Flash's 0.742 at every training size measured.** Flash is ahead in 97.1% of resamples, but the 95% interval marginally includes zero, so the difference is suggestive rather than established (Section 4.3). Method A does pass Flash-Lite (0.668), between 20,000 and 30,000 labels.
 
 **On accuracy, it overtakes both LLMs early:** Flash-Lite just above 100 labels, and Flash around 2,000.
 
 So the answer to the brief's third question depends on which measure the bank cares about. The two break-evens do not differ by degree; they point in opposite directions.
 
-**The macro-F1 half is not statistically separated.** A paired bootstrap of the test set (Section 4.3) puts Flash's 0.044 lead over Method A at −0.001 to 0.094 (95% interval), with Flash ahead in 97.1% of resamples. The interval includes zero, so on macro-F1 the two methods are not separated at the 95% level. Method A's accuracy lead over both LLMs is: Flash is never ahead in any resample.
+The two halves do not carry equal weight. Method A's accuracy lead over both LLMs held in every one of 10,000 paired resamples of the test set. Flash's 0.044 macro-F1 lead (95% interval −0.001 to +0.094) is suggestive rather than established: neither "Flash wins" nor "there is no difference" describes it.
 
 | Comparison | Measured bracket | Read as | Interpolated | Labelling cost at upper bracket ($24.01 / $46.79) | Same money routes through that LLM |
 |---|---|---|---|---|---|
 | Accuracy vs Flash-Lite (0.760) | 100 – 500 | just above 100 | not quoted (inside the draw spread) | $153 / $299 | 673,000 / 1,310,000 |
 | Accuracy vs Flash (0.832) | 500 – 2,000 | around 2,000, not "by 2,000" | about 1,340 | $614 / $1,200 | 674,000 / 1,310,000 |
 | Macro-F1 vs Flash-Lite (0.668) | 20,000 – 30,000 | 20,000 – 30,000 | about 22,100 | $9,200 / $17,900 | 40.4 million / 78.7 million |
-| Macro-F1 vs Flash (0.742) | **no crossing up to 100,000** | never matched | — | — | — |
+| Macro-F1 vs Flash (0.742) | **no crossing up to 100,000** | not matched (point estimate; gap suggestive, not established) | — | — | — |
 
 - **Accuracy vs Flash-Lite:** all three draws at 100 labels are below Flash-Lite (0.747–0.759) and all three at 500 above. The LLM sits 0.0057 above the mean at 100, less than half the spread of those draws, so no point inside the bracket can be pinned down.
 - **Accuracy vs Flash:** the mean at 2,000 (0.837) exceeds Flash, but one of three draws (0.8295) did not. A bank labelling 2,000 complaints can expect to match Flash, not be sure of it.
 - **Macro-F1 vs Flash-Lite:** labelling 30,000 complaints costs about $9,200, the same money that would route about 40 million complaints through Flash-Lite.
-- **Macro-F1 vs Flash is a finding, not a missing value:** doubling the labels from 50,000 to 100,000 adds 0.0063, and the curve sits 0.044 below Flash. More labels of the same kind are not closing the gap.
+- **Macro-F1 vs Flash:** the curve has flattened. Doubling the labels from 50,000 to 100,000 adds 0.0063, and the point estimate sits 0.044 below Flash, so more labels of the same kind are not closing the measured gap. The gap itself is suggestive rather than established (Section 4.3).
 - The near-equal 673,000 and 674,000 are a coincidence: Flash costs 3.99 times Flash-Lite per complaint and its bracket ends at four times the labels.
+
+**The decision rule.** In the form the memo will carry:
+
+> Label about 2,000 complaints and use the classifier. It routes more complaints correctly than either LLM — a lead that held in every one of 10,000 resamples — and costs essentially nothing to run. On rare categories the evidence does not separate the two methods, so if rare-category accuracy is critical, run both on your own complaints before committing.
+
+Labelling 2,000 complaints costs about $614 at the main wage ($1,200 at the high wage), the same as routing about 674,000 complaints through Flash. This replaces an earlier draft rule that sent rare categories to the LLM at any volume; the bootstrap does not support that advantage as established.
 
 **Labels per category.** The accuracy break-evens say little about rare categories. A random draw of 500 labels holds on average about 1 complaint from the rarest category, Debt or credit management (0.24% of the pool); a draw of 2,000 holds about 5. At the macro-F1 break-even with Flash-Lite (20,000–30,000 labels), the rarest category has about 48–72 examples, against an average of 1,820–2,730 per category.
 
 ![Decision chart: macro-F1 against labelled examples](../results/decision_chart.png)
 
-**Figure 1. Decision chart (macro-F1).** Method A's test macro-F1 against labelled examples on a log scale, with min–max bars for the three draws at the smallest sizes. The two LLMs are horizontal lines, and the top axis gives the one-off labelling cost of each size. The shaded band is the Flash-Lite bracket; the hollow circle is the interpolated estimate.
+**Figure 1. Decision chart (macro-F1).** Method A's test macro-F1 against labelled examples on a log scale, with min–max bars for the three draws at the smallest sizes. The two LLMs are horizontal lines, and the top axis gives the one-off labelling cost of each size. The shaded band is the Flash-Lite bracket; the hollow circle is the interpolated estimate. The Flash gap at 100,000 labels is drawn dashed and labelled with its 95% bootstrap interval, because it is suggestive rather than established.
 
 ![Companion chart: accuracy against labelled examples](../results/accuracy_chart.png)
 
@@ -320,10 +326,10 @@ Flash's macro-F1 advantage comes from the five smallest categories, where it bea
 
 What the intervals mean for the headline:
 
-- **Macro-F1 over all 11: Flash and Method A are not separated.** The interval on the difference includes zero, if only just. Flash is ahead in 97.1% of resamples, so the sign flips in 2.9%. That is suggestive but does not meet the usual 95% standard.
+- **Macro-F1 over all 11:** Flash is ahead in 97.1% of resamples, but the 95% interval marginally includes zero, so the difference is suggestive rather than established. The sign flips in 2.9% of resamples, and the interval misses zero by 0.001. Both "Flash wins" and "there is no difference" overstate it.
 - **Well-measured categories: no separation either way between Flash and Method A.** On the six large categories, Method A's 0.015 lead also includes zero (Flash ahead in 12.9% of resamples). Over those six, Method A is clearly ahead of Flash-Lite.
 - **Accuracy: Method A is ahead of both LLMs.** No resample reverses either ranking.
-- **The honest conclusion.** Method A at 100,000 labels is ahead on accuracy and at least level on the well-measured categories. Flash's macro-F1 lead rests on the five categories with 7–25 test complaints, 86 of the 2,000, and is not statistically established.
+- **The honest conclusion.** Method A at 100,000 labels is ahead on accuracy and at least level on the well-measured categories. Flash's macro-F1 lead rests on the five categories with 7–25 test complaints, 86 of the 2,000, and is suggestive rather than established.
 - **What the intervals do not cover.** They reflect which complaints happen to be in the test set. They do not cover variation from which 100,000 training complaints Method A drew (one draw at that size) or from repeated LLM runs (temperature 0).
 
 ### 4.4 Sensitivity of the costs
@@ -368,7 +374,7 @@ The completed six-month analysis (March – August 2026, its own sealed test set
 | Flash-Lite | 0.828 / 0.753 | 0.760 / 0.668 |
 | Flash | 0.843 / 0.766 | 0.832 / 0.742 |
 
-On six months, Method A's macro-F1 was still rising at 50,000 and had already passed both LLMs (0.781 vs 0.753 and 0.766); on three years it flattens below Flash. The same method, code and prompt give a different break-even on a different window. The main candidate cause is the category mix (Finding 4): with categories weighted equally, the mix decides which are thin, and the long window makes five of them very thin.
+On six months, Method A's macro-F1 was still rising at 50,000 and had already passed both LLMs (0.781 vs 0.753 and 0.766); on three years it flattens with its point estimate below Flash. The same method, code and prompt give a different break-even on a different window. The main candidate cause is the category mix (Finding 4): with categories weighted equally, the mix decides which are thin, and the long window makes five of them very thin.
 
 ---
 

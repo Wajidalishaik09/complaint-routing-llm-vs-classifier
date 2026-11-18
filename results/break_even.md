@@ -25,7 +25,7 @@ Inputs:
 
 ## Headline
 
-To match even the cheap LLM on macro-F1 (every category weighted equally, so the rare ones count), Method A needs 20,000–30,000 labels. Labelling 30,000 complaints costs about $9,200 at $24.01/hour: the same money would route about 40.4 million complaints through Flash-Lite. Against the capable LLM (Flash) Method A never gets there: its macro-F1 flattens at 0.6976, below Flash's 0.7417, at every size measured up to 100,000 labels.
+To match even the cheap LLM on macro-F1 (every category weighted equally, so the rare ones count), Method A needs 20,000–30,000 labels. Labelling 30,000 complaints costs about $9,200 at $24.01/hour: the same money would route about 40.4 million complaints through Flash-Lite. Against the capable LLM (Flash), Method A's point estimate stays below at every size measured up to 100,000 labels: its macro-F1 flattens at 0.6976, against Flash's 0.7417. The paired bootstrap (results/bootstrap.md) finds that gap suggestive rather than established.
 
 ## 1. The four break-evens
 
@@ -34,19 +34,20 @@ To match even the cheap LLM on macro-F1 (every category weighted equally, so the
 | Accuracy | Flash-Lite (0.7600) | between 100 (0.7543) and 500 (0.8180) labels | **just above 100 labels** | not quoted: inside run-to-run noise | 100: 0.7465–0.7590 (3 runs); 500: 0.8075–0.8255 (3 runs) |
 | Accuracy | Flash (0.8315) | between 500 (0.8180) and 2,000 (0.8370) labels | **around 2,000 labels, not 'by 2,000'** | about 1,340 labels (interpolated) | 500: 0.8075–0.8255 (3 runs); 2,000: 0.8295–0.8480 (3 runs) |
 | Macro-F1 | Flash-Lite (0.6682) | between 20,000 (0.6610) and 30,000 (0.6899) labels | **between 20,000 and 30,000 labels** | about 22,100 labels (interpolated) | 20,000: 1 run; 30,000: 1 run |
-| Macro-F1 | Flash (0.7417) | **no crossing up to 100,000 labels** (Method A best 0.6976) | never matched | none | — |
+| Macro-F1 | Flash (0.7417) | **no crossing up to 100,000 labels** (Method A best 0.6976) | not matched (point estimate; see bootstrap) | none | — |
 
 **Accuracy vs Flash-Lite: just above 100.** Flash-Lite's 0.7600 is 0.0057 above Method A's mean at 100, less than half the spread of the 3 runs there (0.7465–0.7590). All 3 runs are below and all 3 at 500 are above, so the bracket holds, but no point inside it can be pinned down; a log-linear interpolation (about 115) would imply precision the data do not have.
 
 **Accuracy vs Flash: around 2,000, not by 2,000.** The mean at 2,000 (0.8370) exceeds Flash (0.8315), but 1 of 3 draws did not (lowest 0.8295). A bank labelling 2,000 complaints can expect to match Flash on accuracy, not to be sure of it.
 
-**Finding — Macro-F1 vs Flash.** On Macro-F1 the capable
-LLM is not overtaken at any training size measured. Method A scores 0.6913 at
+**Finding — Macro-F1 vs Flash.** On Macro-F1 Method A's point
+estimate stays below the capable LLM at every size measured. Method A scores 0.6913 at
 50,000 labels and 0.6976 at 100,000, a gain of
 +0.0063 for twice the labels, while Flash scores
 0.7417. The curve has flattened 0.0441 below the
-LLM, so this is not a case of needing more data: more labels of the same kind
-are not closing the gap.
+LLM: more labels of the same kind are not closing the measured gap. The paired
+bootstrap (results/bootstrap.md) finds the gap itself suggestive rather than
+established: the 95% interval on the difference marginally includes zero.
 
 ## 2. Break-even as labelling cost and equivalent LLM volume
 
@@ -88,4 +89,4 @@ complaints in a random draw of that size from the training pool.
 - **Accuracy vs Flash-Lite:** Method A catches up just above 100 labels. Labelling 100–500 complaints costs about $30.7–$153 at $24.01/hour, the same as routing about 135,000–673,000 complaints through Flash-Lite ($59.8–$299 and 262,000–1,310,000 at $46.79/hour).
 - **Accuracy vs Flash:** Method A catches up around 2,000 labels (bracket 500–2,000; 1 of 3 draws at 2,000 fell short). Labelling 2,000 complaints costs about $614 at $24.01/hour, the same as routing about 674,000 complaints through Flash (about $1,200 and 1,310,000 at $46.79/hour).
 - **Macro-F1 vs Flash-Lite:** Method A catches up between 20,000 and 30,000 labels (about 22,100 interpolated). Labelling 30,000 complaints costs about $9,200 at $24.01/hour, the same as routing about 40,400,000 complaints through Flash-Lite (about $17,900 and 78,700,000 at $46.79/hour).
-- **Macro-F1 vs Flash:** no break-even. Method A's curve flattens at 0.6976, below Flash's 0.7417, at every size up to 100,000 labels.
+- **Macro-F1 vs Flash:** no break-even. Method A's curve flattens at 0.6976, below Flash's 0.7417, at every size up to 100,000 labels (point estimate; the gap is suggestive rather than established, see results/bootstrap.md).

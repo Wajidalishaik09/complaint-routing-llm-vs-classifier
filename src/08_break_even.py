@@ -165,9 +165,10 @@ HEADLINE = (
     f"ones count), Method A needs {_mf_lite.n_low:,.0f}–{_mf_lite.n_high:,.0f} labels. Labelling "
     f"{_mf_lite.n_high:,.0f} complaints costs about {usd(_mf_lite.cost_main_high_n)} at $24.01/hour: "
     f"the same money would route about {num(_mf_lite.volume_main_high_n / 1e6)} million complaints "
-    f"through Flash-Lite. Against the capable LLM (Flash) Method A never gets there: its macro-F1 "
-    f"flattens at {_mf_flash.method_a_at_largest:.4f}, below Flash's {_mf_flash.llm_score:.4f}, at "
-    f"every size measured up to {_mf_flash.largest_n:,.0f} labels.")
+    f"through Flash-Lite. Against the capable LLM (Flash), Method A's point estimate stays below at "
+    f"every size measured up to {_mf_flash.largest_n:,.0f} labels: its macro-F1 flattens at "
+    f"{_mf_flash.method_a_at_largest:.4f}, against Flash's {_mf_flash.llm_score:.4f}. The paired "
+    "bootstrap (results/bootstrap.md) finds that gap suggestive rather than established.")
 M = {"accuracy": "Accuracy", "macro_f1": "Macro-F1"}
 md = ["# Break-even: labels Method A needs to match each LLM",
       "",
@@ -231,7 +232,7 @@ for r in out.itertuples():
                   f"{runs_txt(r.runs_high_min, r.runs_high_max, r.runs_high_n, r.n_high)} |")
     else:
         md.append(f"| {M[r.measure]} | {llm_txt} | **no crossing up to {r.largest_n:,.0f} labels** "
-                  f"(Method A best {r.method_a_best:.4f}) | never matched | none | — |")
+                  f"(Method A best {r.method_a_best:.4f}) | not matched (point estimate; see bootstrap) | none | — |")
 
 md.append("")
 for r in out[out["crosses"].astype(bool)].itertuples():
@@ -258,13 +259,14 @@ if md[-1] == "":
 for r in flat.itertuples():
     s50 = curve.loc[curve["n"] == 50000, curve_cols[r.measure]].iloc[0]
     md += ["",
-           f"**Finding — {M[r.measure]} vs {NAMES[r.llm]}.** On {M[r.measure]} the capable",
-           f"LLM is not overtaken at any training size measured. Method A scores {s50:.4f} at",
+           f"**Finding — {M[r.measure]} vs {NAMES[r.llm]}.** On {M[r.measure]} Method A's point",
+           f"estimate stays below the capable LLM at every size measured. Method A scores {s50:.4f} at",
            f"50,000 labels and {r.method_a_at_largest:.4f} at 100,000, a gain of",
            f"{r.method_a_at_largest - s50:+.4f} for twice the labels, while {NAMES[r.llm]} scores",
            f"{r.llm_score:.4f}. The curve has flattened {r.llm_score - r.method_a_at_largest:.4f} below the",
-           "LLM, so this is not a case of needing more data: more labels of the same kind",
-           "are not closing the gap."]
+           "LLM: more labels of the same kind are not closing the measured gap. The paired",
+           "bootstrap (results/bootstrap.md) finds the gap itself suggestive rather than",
+           "established: the 95% interval on the difference marginally includes zero."]
 
 md += ["",
        "## 2. Break-even as labelling cost and equivalent LLM volume",
@@ -328,6 +330,7 @@ for r in out.itertuples():
     else:
         md.append(f"- **{M[r.measure]} vs {NAMES[r.llm]}:** no break-even. Method A's curve flattens at "
                   f"{r.method_a_at_largest:.4f}, below {NAMES[r.llm]}'s {r.llm_score:.4f}, at every size up to "
-                  f"{r.largest_n:,.0f} labels.")
+                  f"{r.largest_n:,.0f} labels (point estimate; the gap is suggestive rather than "
+                  "established, see results/bootstrap.md).")
 open("results/break_even.md", "w").write("\n".join(md) + "\n")
 print("\n".join(md))

@@ -725,3 +725,21 @@ includes zero). Report updated: Section 4.2 sentence, Section 4.3 bootstrap
 subsection and Debt collection paragraph (Method A 0.736 vs Flash 0.528 and
 Flash-Lite 0.448 on 183 complaints), new limitation that the intervals cover
 test-set sampling only.
+
+## Step 15 — decision rule revised after the bootstrap (18 Nov 2026)
+The earlier draft rule ("for rare categories use the LLM at any volume") is
+withdrawn: on the 6 well-measured categories the methods are not separated,
+and on all 11 the interval on Flash − Method A marginally includes zero.
+New rule, now in the report (Section 4.2) and README:
+"Label about 2,000 complaints and use the classifier. It routes more
+complaints correctly than either LLM — a lead that held in every one of
+10,000 resamples — and costs essentially nothing to run. On rare categories
+the evidence does not separate the two methods, so if rare-category accuracy
+is critical, run both on your own complaints before committing."
+Wording rule for report, memo and slides: Flash is ahead in 97.1% of
+resamples, but the 95% interval marginally includes zero, so the difference
+is suggestive rather than established (neither "Flash wins" nor "no
+difference"). Decision chart: the Flash gap is now a dashed arrow labelled
+"gap 0.044 (95% CI −0.001 to +0.094)", and the note says the gap is
+suggestive rather than established. results/break_even.md wording updated
+the same way. README gains a one-line bootstrap caveat.

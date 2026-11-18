@@ -206,9 +206,9 @@ method: [`results/results_table.md`](results/results_table.md), built by
 The brief's main result: Method A's test macro-F1 against the number of labelled
 examples (log scale), the two LLMs as horizontal lines, and the top axis giving the
 one-off labelling cost of each size. Method A reaches Flash-Lite between 20,000 and
-30,000 labels (shaded; the hollow circle is the interpolated estimate) and does not
-reach Flash at any size measured; the orange arrow is the 0.044 gap that remains at
-100,000 labels.
+30,000 labels (shaded; the hollow circle is the interpolated estimate). Its point
+estimate stays below Flash at every size measured; the dashed orange arrow is the
+0.044 gap at 100,000 labels, labelled with its 95% bootstrap interval.
 
 **Companion chart: the same layout with accuracy on the y-axis.**
 
@@ -217,8 +217,8 @@ reach Flash at any size measured; the orange arrow is the 0.044 gap that remains
 On accuracy the result is the opposite: Method A overtakes Flash-Lite just above 100
 labels (inside the draw-to-draw spread at 100, so no point estimate) and Flash around
 2,000 labels, not by 2,000 (one of the three draws at 2,000 fell short). The
-macro-F1 chart alone reads as "the LLM wins"; side by side, the two charts are the
-two-part decision rule below. Both are built by `src/09_decision_chart.py` from
+macro-F1 chart alone reads as "the LLM wins"; side by side, they show why the
+decision rule below favours the classifier. Both are built by `src/09_decision_chart.py` from
 `results/break_even.csv` and saved as `.png` and `.svg`.
 
 ### Labelling cost and break-even
@@ -227,7 +227,9 @@ two-part decision rule below. Both are built by `src/09_decision_chart.py` from
 > count as much as the common ones, Method A needs 20,000–30,000 labels. Labelling
 > 30,000 complaints costs about **$9,200**: the same money would route about
 > **40 million complaints** through Flash-Lite. Against the capable LLM (Flash),
-> Method A never gets there at any training size measured.
+> Method A's point estimate stays below at every training size measured.
+
+**Bootstrap caveat** ([`results/bootstrap.md`](results/bootstrap.md), 10,000 paired resamples of the test set): on macro-F1 Flash is ahead in 97.1% of resamples, but the 95% interval marginally includes zero, so the difference is suggestive rather than established (gap 0.044, 95% CI −0.001 to +0.094); Method A's accuracy lead over both LLMs held in every resample.
 
 **Labelling cost.** I timed myself labelling 50 complaints drawn at random from the
 training pool: **46.0 s** per complaint on average (median 25.9 s), reading at a
@@ -254,7 +256,7 @@ not quoted where the crossing sits inside the run-to-run noise.
 | Accuracy vs Flash-Lite (0.760) | 100 – 500 labels | just above 100 | not quoted (inside noise) | about $153 / $299 | about 673,000 / 1,310,000 complaints |
 | Accuracy vs Flash (0.832) | 500 – 2,000 labels | **around 2,000, not "by 2,000"** | about 1,340 | about $614 / $1,200 | about 674,000 / 1,310,000 complaints |
 | Macro-F1 vs Flash-Lite (0.668) | 20,000 – 30,000 labels | 20,000 – 30,000 | about 22,100 | about $9,200 / $17,900 | about 40,400,000 / 78,700,000 complaints |
-| Macro-F1 vs Flash (0.742) | **no crossing up to 100,000** | never matched | — | — | — |
+| Macro-F1 vs Flash (0.742) | **no crossing up to 100,000** | not matched (point estimate; gap suggestive, not established) | — | — | — |
 
 - **Accuracy vs Flash is marginal at 2,000.** The mean of the three draws at 2,000
   labels (0.837) exceeds Flash (0.8315), but one of the three draws did not (0.8295).
@@ -266,8 +268,8 @@ not quoted where the crossing sits inside the run-to-run noise.
   holds, but a point inside it (log-linear: about 115) cannot be pinned down.
 - **Macro-F1 vs Flash is a finding, not a missing value.** Method A scores 0.691 at
   50,000 labels and 0.698 at 100,000: twice the labels for +0.006. The curve has
-  flattened 0.044 below Flash, so this is not a case of needing more data. On
-  macro-F1 the capable LLM is not overtaken at any training size measured.
+  flattened 0.044 below Flash, so more labels of the same kind are not closing the
+  measured gap; the gap itself is suggestive rather than established (bootstrap above).
 - **The accuracy break-evens say little about rare categories.** At 500 labels a
   random draw holds on average about 1 complaint from the rarest category (Debt or
   credit management, 0.24% of complaints); at 2,000, about 5. Accuracy is carried by
@@ -282,15 +284,10 @@ not quoted where the crossing sits inside the run-to-run noise.
   its bracket ends at four times the labels (2,000 vs 500), so the two cancel. It is
   not a finding.
 
-**Decision rule (draft for the memo).** Two rules, because the bank first has to say
-which question it is asking:
-- *For overall routing accuracy:* label about 2,000 complaints and use the
-  classifier. The labelling costs about $614, equivalent to routing about 674,000
-  complaints through the capable LLM.
-- *For rare categories (macro-F1):* use the LLM at any volume. Matching even the
-  cheap model needs 20,000–30,000 labels, about $9,200 (about 40 million complaints'
-  worth of Flash-Lite), and the capable model is never matched at any training size
-  measured.
+**Decision rule (draft for the memo, revised 18 Nov 2026 after the bootstrap).**
+Label about 2,000 complaints and use the classifier. It routes more complaints correctly than either LLM — a lead that held in every one of 10,000 resamples — and costs essentially nothing to run. On rare categories the evidence does not separate the two methods, so if rare-category accuracy is critical, run both on your own complaints before committing.
+Labelling 2,000 complaints costs about $614, equivalent to routing about 674,000
+complaints through Flash.
 
 ## Two data windows, side by side
 

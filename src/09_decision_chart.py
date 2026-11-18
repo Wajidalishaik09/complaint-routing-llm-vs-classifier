@@ -8,9 +8,9 @@ Method A reaches each LLM's score."
 results/decision_chart.{png,svg}  - the brief's chart, macro-F1.
 results/accuracy_chart.{png,svg}  - companion with the same layout and the
     same two LLM lines, accuracy on the y-axis, plus the majority-class
-    baseline (always "Credit reporting", 0.7185) as a grey dotted line. The macro-F1 chart alone reads
-    as "the LLM wins"; the accuracy chart shows the opposite. Together they are
-    the two-part decision rule.
+    baseline (always "Credit reporting", 0.7185) as a grey dotted line.
+    The Flash gap on the macro-F1 chart is labelled with its paired-bootstrap
+    95% interval (results/bootstrap.csv): suggestive, not established.
 
 Both charts:
 - Method A: mean test score at each training size; the three smallest sizes
@@ -27,7 +27,8 @@ Both charts:
 Method C was not run.
 
 Reads: results/learning_curve.csv, results/method_a_raw.csv,
-       results/break_even.csv, labelling/round2_timing_results.csv
+       results/break_even.csv, results/bootstrap.csv,
+       labelling/round2_timing_results.csv
 """
 import math
 
@@ -149,20 +150,25 @@ ax.annotate(f"Reaches Flash-Lite between {lite['n_low']:,.0f} and {lite['n_high'
             xy=(lite["n_interp"], lite["llm_score"]), xytext=(1_300, 0.36), ha="left",
             arrowprops=dict(LEADER, shrinkB=7), **TXT)
 
-# Flash: never reached. Gap arrow at the largest measured size, labelled directly;
-# the explanation sits in the empty upper-left area with a horizontal leader.
+# Flash: not reached as a point estimate. The bootstrap (src/12_bootstrap.py)
+# says the gap is suggestive, not established, so the arrow is dashed and
+# labelled with its 95% interval rather than asserted as a gap.
+boot = pd.read_csv("results/bootstrap.csv")
+d = boot[(boot["measure"] == "macro_f1_all_11")
+         & (boot["quantity"] == "Flash minus Method A (100,000)")].iloc[0]
 y100 = flash["method_a_at_largest"]
 y50 = curve.loc[50_000, "macro_f1_mean"]
-gap = flash["llm_score"] - y100
 ax.annotate("", xy=(100_000, flash["llm_score"] - 0.003), xytext=(100_000, y100 + 0.005),
-            arrowprops=dict(arrowstyle="<->", color=C_FLASH, lw=1.6))
-ax.text(112_000, (flash["llm_score"] + y100) / 2, f"{gap:.3f}", va="center", ha="left",
-        fontsize=10, color=INK, fontweight="bold")
-y_note = 0.712
-ax.annotate(f"Never reaches Flash at any size measured: flat at {y100:.3f} by 100,000 labels,\n"
-            f"{gap:.3f} below Flash (50,000 → 100,000 labels adds {y100 - y50:+.3f})",
-            xy=(96_000, y_note), xytext=(115, y_note), va="center", ha="left",
-            arrowprops=dict(LEADER, shrinkB=2), **TXT)
+            arrowprops=dict(arrowstyle="<->", color=C_FLASH, lw=1.4, ls=(0, (2, 1.5))))
+ax.text(90_000, (flash["llm_score"] + y100) / 2,
+        f"gap {d['point']:.3f} (95% CI {d['ci_low']:+.3f} to {d['ci_high']:+.3f})".replace("-", "\u2212"),
+        va="center", ha="right", fontsize=9.5, color=INK)
+ax.text(115, 0.595,
+        f"Method A's point estimate stays below Flash at every size measured\n"
+        f"({y100:.3f} at 100,000 labels; 50,000 → 100,000 adds {y100 - y50:+.3f}). Flash is ahead\n"
+        f"in {d['share_positive']:.1%} of test-set resamples, but the 95% interval marginally\n"
+        "includes zero: the gap is suggestive rather than established.",
+        va="center", ha="left", **TXT)
 save(fig, "decision_chart")
 
 # --- 2. Companion: accuracy --------------------------------------------------------
