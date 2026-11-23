@@ -743,3 +743,26 @@ difference"). Decision chart: the Flash gap is now a dashed arrow labelled
 "gap 0.044 (95% CI −0.001 to +0.094)", and the note says the gap is
 suggestive rather than established. results/break_even.md wording updated
 the same way. README gains a one-line bootstrap caveat.
+
+## Step 16 — error-analysis results received; correction and audit set-up (23 Nov 2026)
+Review results (errors/error_review_results.csv, 203/203, committed in
+0e3a17a and 1fa50e0 from another session) pulled. Verdicts: model wrong 72,
+consumer label wrong 65, two products 49, doesn't fit 17.
+
+**CORRECTION.** The two commit messages call this a blind review; it is not
+one throughout. Items 1–20 (21 Nov) were adjudicated by hand. Items 21–203
+(23 Nov) were adjudicated with help from Gemini, which is Method B here: a
+disclosed conflict of interest. Found from the timing before any unblinding
+(about one answer every 10 s regardless of length; median 9.5 s per item;
+115 of 203 above 500 words/min) and confirmed by the author. Commit messages
+left as pushed; corrected in notes/decisions.md and here.
+
+Not unblinded. Audit drawn instead: src/14_audit_sample.py, 45 of the 183
+Gemini-assisted items at random (seed 20261123, key not opened) →
+errors/audit/audit_sample.csv and errors/audit/audit_page.html (copy in the
+main folder's "Error review/"). Next: hand review of the 45, then agreement
+and bias check, then unblinding and Section 5.
+
+Also: the main folder's working tree had all 34 tracked results/ files
+deleted (uncommitted) on 23 Nov; restored from git by the author
+(`git restore results/`).
