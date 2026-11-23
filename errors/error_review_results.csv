@@ -1,0 +1,151 @@
+order,item,complaint_id,verdict,note,seconds,answered_at
+1,E001,13865041,doesnt_fit,"Too many key terms are redacted with  (account status, specific product/card details, and what happened to the account), making it impossible to determine the main product with confidence.",98.9,2026-11-21T10:33:55.438Z
+2,E002,18111432,consumer_wrong,"",201.48,2026-11-21T10:37:24.553Z
+3,E003,12567138,consumer_wrong,"",15.17,2026-11-21T10:37:39.726Z
+4,E004,14662619,doesnt_fit,"Generic request asking to review",50.3,2026-11-21T10:38:30.029Z
+5,E005,12403344,model_wrong,"",51.93,2026-11-21T10:39:21.956Z
+6,E006,16876704,consumer_wrong,"",14.02,2026-11-21T10:39:35.980Z
+7,E007,11972188,two_products,"",83.15,2026-11-21T10:40:59.130Z
+8,E008,16660493,consumer_wrong,"",64.17,2026-11-21T10:42:03.299Z
+9,E009,9685225,consumer_wrong,"",107.65,2026-11-21T10:43:50.950Z
+10,E010,10702549,model_wrong,"",202.75,2026-11-21T10:47:13.699Z
+11,E011,12068899,model_wrong,"",184.37,2026-11-21T10:50:18.076Z
+12,E012,13479963,consumer_wrong,"",243.4,2026-11-21T10:54:21.473Z
+13,E013,9738212,model_wrong,"",20.28,2026-11-21T10:54:41.759Z
+14,E014,13113390,model_wrong,"",61.18,2026-11-21T10:55:42.942Z
+15,E015,13245685,consumer_wrong,"",73.68,2026-11-21T10:56:56.627Z
+16,E016,12766673,model_wrong,"",16.21,2026-11-21T10:57:12.834Z
+17,E017,7892014,consumer_wrong,"",14.09,2026-11-21T10:57:26.926Z
+18,E018,9634775,model_wrong,"",219.05,2026-11-21T11:01:05.982Z
+19,E019,9926441,consumer_wrong,"",115.35,2026-11-21T11:03:01.336Z
+20,E020,18261958,two_products,"",29.43,2026-11-21T11:10:01.734Z
+21,E021,11532670,model_wrong,"",142,2026-11-23T13:53:38.789Z
+22,E022,23458518,model_wrong,"",11.05,2026-11-23T13:53:49.843Z
+23,E023,9125219,consumer_wrong,"",8.41,2026-11-23T13:53:58.259Z
+24,E024,8812760,consumer_wrong,"",8.07,2026-11-23T13:54:06.328Z
+25,E025,13683382,model_wrong,"Disputes Equifax's reporting of a charge-off balance under 15 U.S.C. § 1681e(b) and § 1681i to verify or permanently remove the entry from the credit report; the third-party collection letter is referenced to show reporting inaccuracy rather than disputing collection activity.",39.5,2026-11-23T15:47:55.409Z
+26,E026,9894192,two_products,"",8.4,2026-11-23T15:48:03.816Z
+27,E027,15306814,consumer_wrong,"",8.47,2026-11-23T15:48:12.289Z
+28,E028,9433128,two_products,"",8.13,2026-11-23T15:48:20.419Z
+29,E029,10692159,consumer_wrong,"",8.05,2026-11-23T15:48:28.467Z
+30,E030,9162112,model_wrong,"",6.68,2026-11-23T15:48:35.148Z
+31,E031,12893406,two_products,"",9.22,2026-11-23T15:48:44.373Z
+32,E032,12630093,consumer_wrong,"",7.09,2026-11-23T15:48:51.461Z
+33,E033,9207387,model_wrong,"",9.49,2026-11-23T15:49:00.950Z
+34,E034,10859789,two_products,"",9.9,2026-11-23T15:49:10.849Z
+35,E035,12713665,consumer_wrong,"",7.82,2026-11-23T15:49:18.670Z
+36,E036,8250232,two_products,"",7.8,2026-11-23T15:49:26.470Z
+37,E037,13793094,model_wrong,"",8.19,2026-11-23T15:49:34.661Z
+38,E038,8775513,model_wrong,"",9.26,2026-11-23T15:49:49.144Z
+39,E039,8972699,model_wrong,"",16.34,2026-11-23T15:50:05.485Z
+40,E040,16250269,doesnt_fit,"Only 21 words with redacted entities and an ambiguous mix",22.51,2026-11-23T15:50:28.001Z
+41,E041,9736987,consumer_wrong,"",21.07,2026-11-23T15:50:49.072Z
+42,E042,23563439,consumer_wrong,"",14.22,2026-11-23T15:51:09.089Z
+43,E043,17902232,doesnt_fit,"Describes a wrong-style dryer return",18.23,2026-11-23T15:51:27.318Z
+44,E044,14979262,model_wrong,"",11.45,2026-11-23T15:51:38.766Z
+45,E045,9455017,doesnt_fit,"Describes a merchant's EasyPay Financing business/partner account being closed without warning and unreturned account-manager",24,2026-11-23T15:52:02.767Z
+46,E046,15027413,consumer_wrong,"",8.63,2026-11-23T15:52:11.399Z
+47,E047,12958839,consumer_wrong,"",7.93,2026-11-23T15:52:19.327Z
+48,E048,21529553,model_wrong,"",8.04,2026-11-23T15:52:27.367Z
+49,E049,11245852,consumer_wrong,"",7.23,2026-11-23T15:52:34.596Z
+50,E050,14683914,consumer_wrong,"",7.36,2026-11-23T15:52:45.348Z
+51,E051,7643721,consumer_wrong,"",9.4,2026-11-23T15:52:54.751Z
+52,E052,14241249,consumer_wrong,"",7.12,2026-11-23T15:53:01.876Z
+53,E053,12988607,model_wrong,"",10,2026-11-23T15:53:11.882Z
+54,E054,8272542,two_products,"",15.61,2026-11-23T15:53:27.495Z
+55,E055,8139828,two_products,"",4.64,2026-11-23T15:54:12.270Z
+56,E056,9253697,consumer_wrong,"",10.66,2026-11-23T15:54:22.927Z
+57,E057,11860275,model_wrong,"",6.82,2026-11-23T15:54:37.456Z
+58,E058,13439746,model_wrong,"",8.14,2026-11-23T15:54:45.599Z
+59,E059,8981347,consumer_wrong,"",7.49,2026-11-23T15:54:53.091Z
+60,E060,17143740,two_products,"",6.67,2026-11-23T15:54:59.758Z
+61,E061,10145908,two_products,"",7.84,2026-11-23T15:55:07.603Z
+62,E062,11590838,model_wrong,"",8.28,2026-11-23T15:55:15.883Z
+63,E063,17390782,model_wrong,"",8.23,2026-11-23T15:55:24.115Z
+64,E064,10941805,consumer_wrong,"",7.97,2026-11-23T15:55:32.082Z
+65,E065,18236389,two_products,"",8.82,2026-11-23T15:55:40.906Z
+66,E066,15434689,consumer_wrong,"",7.83,2026-11-23T15:55:48.732Z
+67,E067,9851663,consumer_wrong,"",10.71,2026-11-23T15:55:59.447Z
+68,E068,8373467,model_wrong,"",9.55,2026-11-23T15:56:08.997Z
+69,E069,8032774,consumer_wrong,"",10.55,2026-11-23T15:56:26.449Z
+70,E070,7784976,consumer_wrong,"",6.78,2026-11-23T15:56:33.230Z
+71,E071,10949461,consumer_wrong,"",11.41,2026-11-23T15:56:44.636Z
+72,E072,13700448,two_products,"",10.37,2026-11-23T15:56:55.006Z
+73,E073,13317177,doesnt_fit,"Only 11 words (""XXXX XXXX never complied with my request and ignored my complaint"") with no mention of money transfer/virtual currency or credit reporting, so there is too little content to determine the product.",19.97,2026-11-23T15:57:14.981Z
+74,E074,13330733,consumer_wrong,"",8.39,2026-11-23T15:57:23.372Z
+75,E075,14535500,model_wrong,"",12.1,2026-11-23T15:57:35.477Z
+76,E076,23427638,two_products,"",7.79,2026-11-23T15:57:43.269Z
+77,E077,14549279,doesnt_fit,"Only 13 words (""This is a fraudulent account. Please remove. Attached I filed a FTC report"") with no recipient, credit-report mention, or debt-collection context specified, making it too brief/ambiguous to determine the product.",20.42,2026-11-23T15:58:03.694Z
+78,E078,23316421,two_products,"",41.19,2026-11-23T15:58:44.881Z
+79,E079,20336400,consumer_wrong,"",12.82,2026-11-23T16:02:04.886Z
+80,E080,13116912,consumer_wrong,"",8.98,2026-11-23T16:02:13.864Z
+81,E081,11413018,two_products,"",8.01,2026-11-23T16:02:21.872Z
+82,E082,11598872,consumer_wrong,"",16.24,2026-11-23T16:02:38.109Z
+83,E083,8705076,consumer_wrong,"",10.79,2026-11-23T16:02:48.902Z
+84,E084,22612337,model_wrong,"",8.14,2026-11-23T16:02:57.039Z
+85,E085,11841629,two_products,"",7.6,2026-11-23T16:03:04.644Z
+86,E086,13274206,consumer_wrong,"",10.41,2026-11-23T16:03:15.053Z
+87,E087,14408220,model_wrong,"",8.62,2026-11-23T16:03:23.671Z
+88,E088,7917476,doesnt_fit,"Describes a payment marked for the next day instead of the due date and refused phone/recording review, with no mention of a student loan or credit card, so neither label is defensible from the text.",13.66,2026-11-23T16:03:42.983Z
+89,E089,7923588,model_wrong,"",9.13,2026-11-23T16:03:52.118Z
+90,E090,13129013,consumer_wrong,"",7.82,2026-11-23T16:03:59.938Z
+91,E091,8038520,consumer_wrong,"",8.3,2026-11-23T16:04:08.243Z
+92,E092,17535202,consumer_wrong,"",9.01,2026-11-23T16:04:17.250Z
+93,E093,13757653,two_products,"",7.51,2026-11-23T16:04:24.765Z
+94,E094,21386527,consumer_wrong,"",10.86,2026-11-23T16:04:55.619Z
+95,E095,8519505,consumer_wrong,"",7.94,2026-11-23T16:05:03.560Z
+96,E096,16120853,consumer_wrong,"",9.69,2026-11-23T16:05:13.251Z
+97,E097,7526877,consumer_wrong,"",8.11,2026-11-23T16:05:21.358Z
+98,E098,8610525,two_products,"",10.27,2026-11-23T16:05:31.626Z
+99,E099,12260773,two_products,"",7.07,2026-11-23T16:05:38.698Z
+100,E100,7720055,consumer_wrong,"",7.65,2026-11-23T16:05:46.348Z
+101,E101,9375804,two_products,"",7.98,2026-11-23T16:05:54.328Z
+102,E102,11641963,consumer_wrong,"",8.56,2026-11-23T16:06:02.893Z
+103,E103,13131761,consumer_wrong,"",8.88,2026-11-23T16:06:11.773Z
+104,E104,12682570,two_products,"",8.68,2026-11-23T16:06:20.458Z
+105,E105,13138561,consumer_wrong,"",10.5,2026-11-23T16:06:30.958Z
+106,E106,13521107,two_products,"",222.26,2026-11-23T16:10:25.605Z
+107,E107,8496597,doesnt_fit,"Claims a ""Report"" violates FERPA (20 U.S.C. 1232(b)) regarding student education record privacy; neither Credit reporting nor Student loan fits a FERPA student-records privacy complaint.",21.74,2026-11-23T16:10:49.873Z
+108,E108,11842227,model_wrong,"",8.72,2026-11-23T16:10:58.595Z
+109,E109,9293829,two_products,"",7.66,2026-11-23T16:11:06.259Z
+110,E110,22199708,two_products,"",8.49,2026-11-23T16:11:14.751Z
+111,E111,9039958,two_products,"",6.4,2026-11-23T16:11:21.148Z
+112,E112,16170225,model_wrong,"",9.09,2026-11-23T16:11:30.237Z
+113,E113,11266271,consumer_wrong,"",6.84,2026-11-23T16:11:40.175Z
+114,E114,11331991,model_wrong,"",9.51,2026-11-23T16:11:49.690Z
+115,E115,12244830,model_wrong,"",9.04,2026-11-23T16:11:58.729Z
+116,E116,8574773,model_wrong,"",10.47,2026-11-23T16:12:09.198Z
+117,E117,7686096,model_wrong,"",7.72,2026-11-23T16:12:16.923Z
+118,E118,7912135,model_wrong,"",7.07,2026-11-23T16:12:23.995Z
+119,E119,19578936,two_products,"",8.32,2026-11-23T16:12:32.314Z
+120,E120,8606727,two_products,"",14.1,2026-11-23T16:12:46.412Z
+121,E121,14116829,two_products,"",10.98,2026-11-23T16:12:57.393Z
+122,E122,7933954,doesnt_fit,"Too little content (13 words, no named recipient or account type; asks only to investigate attached documents on inaccurate late reporting) to decide reliably between Credit card and Credit reporting.",14.88,2026-11-23T16:13:12.272Z
+123,E123,10455491,model_wrong,"",7.87,2026-11-23T16:13:20.139Z
+124,E124,7933640,two_products,"",6.33,2026-11-23T16:14:11.896Z
+125,E125,13284349,doesnt_fit,"39-word legalistic statement invoking estoppel by silence over proof/existence of an alleged debt, with no mention of a credit report/bureau and no collector or specific product identified.",19.39,2026-11-23T16:14:31.291Z
+126,E126,16647860,doesnt_fit,"27-word medical/anesthesia billing overcharge complaint with no credit card or loan/advance product described, so neither label fits.",21.56,2026-11-23T16:14:52.852Z
+127,E127,8990083,consumer_wrong,"",18.62,2026-11-23T16:15:11.474Z
+128,E128,8512495,model_wrong,"",277.09,2026-11-23T16:19:53.455Z
+129,E129,15002807,model_wrong,"",9.15,2026-11-23T16:20:09.914Z
+130,E130,12327243,model_wrong,"",14.68,2026-11-23T16:20:33.500Z
+131,E131,13869143,consumer_wrong,"",24.04,2026-11-23T16:20:57.544Z
+132,E132,13784424,model_wrong,"",8.63,2026-11-23T16:21:06.172Z
+133,E133,17844523,doesnt_fit,"Too little content (11 words; no platform, entity, or account context) to tell reliably whether the issue is a money-transfer withdrawal to a bank account or a bank-account issue.",18.96,2026-11-23T16:21:25.136Z
+134,E134,10860030,two_products,"",8.47,2026-11-23T16:21:33.611Z
+135,E135,12575472,model_wrong,"",8.56,2026-11-23T16:21:42.168Z
+136,E136,9206796,model_wrong,"",8.89,2026-11-23T16:21:51.064Z
+137,E137,9685804,consumer_wrong,"",7.09,2026-11-23T16:21:58.158Z
+138,E138,14386892,model_wrong,"",7.98,2026-11-23T16:22:06.137Z
+139,E139,9857231,consumer_wrong,"",10.89,2026-11-23T16:22:17.027Z
+140,E140,11336650,consumer_wrong,"",8.52,2026-11-23T16:22:25.547Z
+141,E141,10701602,consumer_wrong,"",8.35,2026-11-23T16:22:33.902Z
+142,E142,10260143,two_products,"",7.49,2026-11-23T16:22:41.388Z
+143,E143,13484526,model_wrong,"",10.8,2026-11-23T16:22:52.186Z
+144,E144,13060310,doesnt_fit,"Too little content (49 words; no specific account/product type, addressee, or remedy stated) to tell reliably what mainly needs to be fixed and by whom.",18.39,2026-11-23T16:23:10.576Z
+145,E145,10473450,two_products,"",11.74,2026-11-23T16:23:22.314Z
+146,E146,10170269,model_wrong,"",7.8,2026-11-23T16:23:30.120Z
+147,E147,21153293,consumer_wrong,"",8.5,2026-11-23T16:23:38.624Z
+148,E148,12222921,model_wrong,"",8.64,2026-11-23T16:23:47.265Z
+149,E149,11982271,doesnt_fit,"Too little content (39 words with 14 redacted XXXX tokens and no named addressee, product, or requested fix) to tell reliably what mainly needs to be fixed and by whom.",15.07,2026-11-23T16:24:02.340Z
+150,E150,12051379,model_wrong,"",8.75,2026-11-23T16:24:11.092Z
