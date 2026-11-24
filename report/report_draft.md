@@ -1,6 +1,6 @@
 # Complaint Routing: LLM vs. Classical Classifier
 
-**Draft report — all sections except Error Analysis.** Shaik Wajid Ali (AM25DXB013), MAIB, SP Jain School of Global Management. Supervisor: Dr. Debashis Guha. Draft of 18 November 2026.
+**Draft report.** Shaik Wajid Ali (AM25DXB013), MAIB, SP Jain School of Global Management. Supervisor: Dr. Debashis Guha. Draft of 24 November 2026.
 
 Figures are rounded to three significant figures; counts of complaints are exact. Every figure is taken from a file in `results/` or `notes/`; the source of each table is listed at the end.
 
@@ -19,7 +19,7 @@ The brief asks three questions, all on the same set of complaints:
 2. What does each cost per 1,000 complaints, once the cost of labelling training data is included?
 3. How many labelled examples does the cheap classifier need before it matches the LLM?
 
-The third question supplies the bank's decision rule. This report answers all three, with the label-error audit (Section 5) still in progress.
+The third question supplies the bank's decision rule. This report answers all three, and audits the consumer labels themselves (Section 5).
 
 **What this project adds.** The learning-curve method, the framing of annotation as a cost to be weighed against model price, and auditing the labels that a benchmark treats as truth all have precedents elsewhere. What we did not find in the comparable work we reviewed is the combination applied to the CFPB complaint data: a break-even analysis between a trained classifier and an LLM in which the classifier's cost includes measured labelling time. That is the claim made here, and no more.
 
@@ -380,37 +380,109 @@ On six months, Method A's macro-F1 was still rising at 50,000 and had already pa
 
 ## 5. Error Analysis
 
-*Placeholder: to be written when the blind adjudication is complete (planned 21 November 2026). The design below was fixed and committed (commit `8ffba3c`) before any test complaint was read.*
+Consumers choose the product category themselves, and sometimes choose wrongly. When a model disagrees with the consumer's label, the model is sometimes the one that is right. This section estimates how often, following the brief: read a random sample of disagreements and place each in one of three groups.
 
-This section will contain:
+### 5.1 Design, and how the review was actually carried out
 
-1. **Design, as fixed in advance.**
-   - **Blind adjudication:** the reviewer sees the complaint, the consumer's label and a model's label, never which model.
-   - **Sample:** 90 Flash, 90 Flash-Lite and 60 Method A disagreements, each drawn at random within its method (seed 42), merged into 203 items in one random queue. The floor is at item 178 (≥ 150 LLM and ≥ 50 Method A disagreements).
-   - **Rubric:** three groups with worked examples, plus a "doesn't fit" flag.
-   - **Rubric check:** if more than 5% of items don't fit, the rubric is revised and the items already done are re-reviewed.
-2. **How many items were reviewed,** and whether the floor was reached.
-3. **The share in each group** (model wrong / consumer label wrong / genuinely two products) for Flash, Flash-Lite and Method A separately, with confidence intervals.
-4. **Three or four short examples,** quoted from the complaints.
-5. **Whether Flash-Lite fails the same way as Flash or differently,** in particular on the credit reporting / debt collection boundary.
-6. **An estimate of how far measured accuracy understates each method's real accuracy,** if a meaningful share of disagreements are consumer-label errors.
-7. **Whether that changes any break-even** in Section 4.2.
-8. **The share flagged "doesn't fit"** and any rubric revision.
+**Fixed in advance (17 November, committed before any test complaint was read).**
+- **Sample:** 90 Flash, 90 Flash-Lite and 60 Method A (100,000 labels) disagreements, each drawn at random within that method (seed 42; not stratified by error type). Where two methods gave the same wrong label for the same complaint, the pair was shown once: 240 draws became 203 items on 201 complaints.
+- **Blind queue:** all 203 items in one random order. Each showed the complaint, the consumer's label and a model's label, never which model.
+- **Rubric:** three groups (the model was wrong; the consumer's label was wrong; the complaint genuinely concerns two products), each with a worked example from the development set, plus a "doesn't fit" flag that required a note. If more than 5% of items were flagged, the rubric was to be revised and the items re-reviewed.
 
----
+**What actually happened.** This is not the review that was planned, and the difference is disclosed in full (`notes/decisions.md`, 23 November):
+
+- **Items 1–20** were adjudicated by hand on 21 November.
+- **Items 21–203 (183 items)** were adjudicated on 23 November **with help from Gemini. This is not a pure human blind review.** The timing showed it before any unblinding: about one answer every 10 seconds regardless of complaint length.
+- **Conflict of interest.** Gemini is Method B in this project. A Gemini-assisted judgement of whether "the model" or "the consumer" was wrong risks leaning towards readings that favour its own model family. The method key was not opened, so the adjudication was still blind to which method produced each label; the risk is a general lean, not knowledge of the source.
+- **Human audit.** A random sample of 45 of the 183 Gemini-assisted items (seed 20261123, drawn without opening the key) was re-adjudicated by hand on 24 November, at a reading pace consistent with careful review (median 54 seconds per item), on a blind page that did not show the earlier verdicts.
+
+**Audit result.**
+
+| Audit measure | Value |
+|---|---|
+| Agreement, hand vs Gemini-assisted | 37 of 45 (82.2%) |
+| Cohen's kappa | 0.74 |
+| "Model was wrong", Gemini-assisted vs hand, all 45 | 19 vs 15 |
+| "Model was wrong", Gemini-assisted vs hand, 37 LLM-sourced items | 16 vs 13 |
+
+The self-favouring risk would show as Gemini-assisted verdicts choosing "the model was wrong" *less* often than a human. They chose it *more* often, including on the items where the label came from an LLM. That does not support the self-favouring concern, though 45 items cannot rule out other biases. Five of the eight disagreements were items the human judged "genuinely two products" and the Gemini-assisted review assigned to one side, so the Gemini-assisted verdicts appear less willing to call a complaint ambiguous. The main figures below use the verdicts as recorded; Section 5.4 shows that replacing the 45 audited verdicts with the hand verdicts changes no conclusion.
+
+### 5.2 Overall result
+
+| Verdict | Items | Share (95% interval) |
+|---|---|---|
+| The model was wrong | 72 | 35.5% (29.2–42.3%) |
+| The consumer's label was wrong | 65 | 32.0% (26.0–38.7%) |
+| Genuinely two products | 49 | 24.1% (18.8–30.5%) |
+| Doesn't fit: insufficient information to judge | 17 | 8.4% (5.3–13.0%) |
+| **Total** | **203** | |
+
+**"Doesn't fit", a departure from the pre-written rule.** At 8.4%, the flagged share exceeds the 5% trigger set before the review. The rule said to revise the rubric and re-review; instead, "doesn't fit" is reported as a fourth category, *insufficient information to judge*. The notes on these items describe very short or heavily redacted complaints that name neither candidate product, or complaints about something neither label covers (one cites the student-records privacy law FERPA). A revised three-group rubric could not resolve these, because the information is not in the text. The departure is recorded in `notes/decisions.md` (23 November). Fifteen of the 17 fall in the Gemini-assisted range. In the 45-item audit, one item was marked "doesn't fit" by both reviewers, and two others by only one of them.
+
+**Four short examples** (all human-checked: hand-reviewed items, or audit items where the hand and Gemini-assisted verdicts agree):
+
+- *The model was wrong.* "I am formally requesting that this inaccurate account be removed from my credit report…" Consumer: Credit reporting. Model: Debt collection. A request to remove an item from a credit report, with no collector involved.
+- *The consumer's label was wrong.* "…I would like these accounts completely removed from all three credit bureaus on my credit report." Consumer: Credit card. Model: Credit reporting.
+- *Genuinely two products.* "…accounts on my consumer report that should not be on there. This agency is in violation of 15 USC 1692g…" Consumer: Credit reporting. Model: Debt collection. A credit-report dispute that also invokes the debt-collection validation rule.
+- *Insufficient information.* "Could you please take a moment to review and examine the attached documents?" (44 words, no product named). Consumer: Debt collection. Model: Credit reporting.
+
+### 5.3 By method
+
+| Source of the disagreement | n | Model was wrong | Consumer's label was wrong | Two products | Doesn't fit |
+|---|---|---|---|---|---|
+| Classifier (Method A, 100,000 labels) | 60 | 23.3% (14.4–35.4%) | 40.0% (28.6–52.6%) | 28.3% | 8.3% |
+| LLM (Flash or Flash-Lite, unique items) | 161 | 37.3% (30.2–45.0%) | 30.4% (23.9–37.9%) | 23.6% | 8.7% |
+| Flash | 90 | 26.7% (18.6–36.6%) | 40.0% (30.5–50.3%) | 25.6% | 7.8% |
+| Flash-Lite | 90 | 43.3% (33.6–53.6%) | 27.8% (19.6–37.8%) | 21.1% | 7.8% |
+
+An item whose label came from two methods counts once for each, so each row is over that method's own sampled disagreements.
+
+- **LLM-sourced disagreements skew more towards "the model was wrong" than classifier-sourced ones:** 37.3% against 23.3%. The intervals overlap, so the difference is indicative, not established.
+- **That skew comes from Flash-Lite.** Flash-Lite is the model at fault in 43.3% of its disagreements. Flash, at 26.7%, is close to Method A's 23.3%. For both Flash and Method A, the consumer's label is the wrong one in 40% of disagreements.
+- **The cheap model fails differently, not just more often.** Flash-Lite's extra errors are mostly real model errors, while a large share of Flash's and Method A's "errors" are disagreements with a label that was itself wrong or debatable.
+
+### 5.4 What this means for the measured accuracy
+
+If a meaningful share of disagreements are consumer errors, measured accuracy understates real accuracy. Applying each method's sampled shares to all its test disagreements gives a range. The lower end counts only "consumer's label was wrong" as correct; the upper end also counts "genuinely two products".
+
+| Method | Measured accuracy | Test disagreements | Adjusted accuracy (range) |
+|---|---|---|---|
+| Method A (100,000 labels) | 0.869 | 263 | 0.921 – 0.958 |
+| Flash | 0.832 | 337 | 0.899 – 0.942 |
+| Flash-Lite | 0.760 | 479 | 0.827 – 0.877 |
+
+- **Every method is better than its measured accuracy suggests,** by roughly 5 to 12 points.
+- **The ranking does not change.** Method A stays ahead of Flash, and Flash ahead of Flash-Lite, so the accuracy break-evens in Section 4.2 do not move. The ranges for Method A and Flash overlap, so the adjustment does not widen or narrow their gap in any established way.
+- **The estimate is rough.** It adjusts only disagreements, and assumes a consumer label the model agreed with is correct. Each share rests on 60–90 sampled items.
+- **Sensitivity.** Replacing the 45 audited verdicts with the hand verdicts moves any share by at most 3.4 points: Flash's "model was wrong" falls from 26.7% to 23.3%, and Method A's from 23.3% to 21.7%. No conclusion above changes.
+
+### 5.5 How far to trust the consumer label
+
+The consumer's label is the reference for every score in this report. On this evidence it is a noisy reference:
+
+- Of the disagreements reviewed, about a third were the consumer's error.
+- Another quarter concerned two products, where no single label is right.
+- So in only about a third of the cases where a model disagreed with the consumer was the model clearly wrong.
+- The noise is concentrated on the credit reporting / debt collection boundary, the largest confusion for every method (Section 4.5). Three of the four examples above sit on it.
+
+Three consequences for reading the rest of the report:
+
+1. **Absolute scores are conservative** for every method, by roughly 5–12 points of accuracy.
+2. **Comparisons between methods are less affected,** because all methods are scored against the same labels, and the adjustment does not change the ranking.
+3. **Macro-F1 and the per-category results inherit the same noise,** and most on the categories where consumers most often choose between two plausible products. The Debt collection gap in Section 4.3 should be read with this in mind: some of the LLMs' "errors" there are complaints whose consumer label is itself debatable.
 
 ## 6. Limitations
 
 - **The dataset is closed.** The CFPB stopped publishing narratives on 14 August 2026, and publication had already fallen to under 4% of complaints from January 2026. The results cannot be refreshed with newer complaints, and the latest months are thinly represented.
 - **US data and US wages, applied to a bank outside the US.** The complaints, categories and wages (BLS, May 2025) are American. A Gulf bank would have different products, complaint language and labour costs: the break-even in labels may transfer roughly, the break-even in dollars will not.
-- **Single rater.** The labelling timing and the error-analysis adjudication are one person's work; the adjudication is blind to the model, but there is no second rater to measure agreement.
+- **The error analysis is mostly model-assisted.** 183 of the 203 adjudications were made with help from Gemini, which is Method B: a disclosed conflict of interest. A 45-item human audit agreed on 82.2% (kappa 0.74) and showed no self-favouring pattern, but it cannot rule out other bias. Only 20 items plus the 45 audited ones are human judgements, and there is no second human rater. The labelling timing is also one person's work.
 - **Costs rest on a 50-complaint timing sample.** The plausible range is $173–$598 per 1,000 labels across median and mean time and the two wages. The wage excludes benefits and overhead. The sample is 84% credit-reporting complaints, so it mostly measures that kind of complaint.
 - **Method C was not run.** The brief offers it as an extension; it was not attempted.
 - **The result depends on the window.** The category mix, the baseline, the largest error and the break-even all change between the six-month and three-year windows (Sections 2.2 and 4.7). A bank's own complaint mix may resemble neither.
 - **Thin categories.** Five of 11 categories have fewer than 30 test complaints, and the smallest has 7. Macro-F1, the primary measure, gives these the same weight as the large categories, so the macro-F1 break-even rests partly on very few complaints.
 - **Single draws at large sizes.** Sizes from 10,000 up were drawn once, so the shape of the curve between them carries draw-to-draw noise. The macro-F1 bracket against Flash-Lite (20,000–30,000) has no repeats.
 - **Uncertainty is partly quantified.** The bootstrap intervals (Section 4.3) cover test-set sampling only. Method A's large-size results come from a single training draw, so training-sample variation is not in the intervals, and the break-even brackets themselves carry no interval.
-- **The consumer's label is the reference.** All scores treat the consumer's chosen product as correct. Section 5 tests how far that holds; until then, every accuracy figure is measured against a label that is sometimes wrong.
+- **The consumer's label is the reference.** All scores treat the consumer's chosen product as correct. Section 5 finds it wrong in about a third of reviewed disagreements, so absolute scores understate every method; the adjustment is rough and rests on 60–90 items per method.
 - **One prompt, one provider, one snapshot.** Prompt v2 was designed on 200 dev complaints, and only one revision was allowed per window. The LLM results reflect one provider's models and prices at one date, and Flash's price doubles on 1 January 2027.
 
 ---
@@ -441,6 +513,9 @@ This section will contain:
 | Section 4.3 bootstrap intervals; Section 4.2 bootstrap sentence | `results/bootstrap.md` and `results/bootstrap.csv` (built by `src/12_bootstrap.py`) |
 | Section 4.5 confusions | `results/results_table.md`; `results/method_a_confusion.csv`; `results/method_b_confusion_*.csv` |
 | Section 4.7 six-month figures | `notes/logbook.md` (10 Nov entries) |
-| Error-analysis design | `notes/decisions.md` (17 Nov); `errors/sample_log.txt` |
+| Section 5: design, corrections, doesn't-fit decision | `notes/decisions.md` (17 and 23 Nov); `errors/sample_log.txt` |
+| Section 5: audit agreement and bias check | `results/error_analysis_audit.md`; `results/error_analysis.md` (built by `src/15_error_analysis.py`) |
+| Section 5: verdict shares, by method, adjusted accuracy, sensitivity | `results/error_analysis.md` and `results/error_analysis.csv` (built by `src/15_error_analysis.py`) |
+| Section 5 examples | `errors/review_queue.json` (items E016, E003, E172, E004) |
 | Figures 1 and 2 | `results/decision_chart.png`, `results/accuracy_chart.png` (built by `src/09_decision_chart.py`) |
 | Figure 3 | `results/confusion_matrices.png` (built by `src/06_results_table.py`) |

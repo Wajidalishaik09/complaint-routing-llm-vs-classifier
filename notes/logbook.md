@@ -766,3 +766,25 @@ and bias check, then unblinding and Section 5.
 Also: the main folder's working tree had all 34 tracked results/ files
 deleted (uncommitted) on 23 Nov; restored from git by the author
 (`git restore results/`).
+
+## Step 17 — error analysis unblinded; Section 5 written (24 Nov 2026)
+Human audit (45 items, committed 6c3b868 from another session) re-checked
+here: agreement 37/45 (82.2%), recomputed independently; Cohen's kappa 0.74.
+Unblinded only after the corrections (e8d4307) and the audit were committed.
+`src/15_error_analysis.py` → results/error_analysis.{csv,md}:
+- All 203: model wrong 35.5%, consumer wrong 32.0%, two products 24.1%,
+  doesn't fit 8.4%.
+- Classifier-sourced (60): model wrong 23.3%, consumer wrong 40.0%.
+  LLM-sourced (161 unique): model wrong 37.3%, consumer wrong 30.4%.
+  Flash (90): 26.7% / 40.0%. Flash-Lite (90): 43.3% / 27.8%.
+- Self-favouring check on the 37 LLM-sourced audited items: "model was
+  wrong" 16 Gemini-assisted vs 13 hand — no self-favouring pattern.
+- Adjusted accuracy (consumer-wrong share applied to all disagreements; upper
+  bound adds two products): Method A 0.921–0.958, Flash 0.899–0.942,
+  Flash-Lite 0.827–0.877. Ranking unchanged.
+- Sensitivity with the 45 hand verdicts substituted: no share moves more
+  than 3.4 points; no conclusion changes.
+Report Section 5 replaces the placeholder (design as it actually happened,
+audit, counts, by-method table, examples from human-checked items only,
+doesn't-fit departure, accuracy estimate, trust in the consumer label);
+Limitations updated (model-assisted adjudication replaces "single rater").
