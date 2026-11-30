@@ -6,14 +6,16 @@ untrained large language model at routing bank complaints — and at what cost?*
 MAIB research project · S P Jain School of Global Management, Dubai
 Shaik Wajid Ali (AM25DXB013) · Supervisor: Dr. Debashis Guha
 
-> **Status: in progress (updated 17 Nov 2026).** The data window was widened to
+> **Status: complete (updated 30 Nov 2026).** The data window was widened to
 > Sep 2023 – Aug 2026 at Dr. Guha's request (14 Nov). Both methods have been
-> re-run and scored on a new sealed test set, with accuracy, macro-F1, LLM cost,
+> run and scored on a sealed test set, with accuracy, macro-F1, LLM cost,
 > time and a confusion matrix for every method
 > ([results table](results/results_table.md)), Method A's labelling cost and the
 > four break-evens ([break-even](results/break_even.md)) and the
-> [decision chart](results/decision_chart.png). Still to do: the error analysis
-> and the report. The completed six-month version is kept as a baseline
+> [decision chart](results/decision_chart.png). The blind error-analysis audit
+> ([error analysis](results/error_analysis.md)), one-page decision memo
+> ([memo](report/memo.md)) and presentation deck (`slides/`) are complete.
+> The completed six-month version is kept as a baseline
 > (local git tag `six-month-baseline`, files in [`archive_6month/`](archive_6month/)).
 
 ---
