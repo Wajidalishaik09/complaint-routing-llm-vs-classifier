@@ -17,3 +17,4 @@ __pycache__/
 # reading material, not part of the deliverable
 *.pdf
 !report/*.pdf
+!paper/*.pdf
