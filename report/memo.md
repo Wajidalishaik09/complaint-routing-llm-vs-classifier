@@ -9,11 +9,12 @@
 
 | | Complaints routed correctly | Running cost per 1,000 complaints |
 |---|---|---|
-| Our classifier (trained) | 87% | close to $0 |
+| Our classifier, 2,000 labels | 84% | close to $0 |
+| Our classifier, 100,000 labels | 87% | close to $0 |
 | Stronger AI model (Flash) | 83% | about $0.91 |
 | Cheaper AI model (Flash-Lite) | 76% | about $0.23 |
 
-The classifier's lead is not luck. We re-ran the comparison 10,000 times on reshuffled versions of the test complaints, and it came out ahead of both AI models every time.
+At 2,000 labels the classifier **matches** the stronger AI model rather than beating it: one of our three trial runs at that size came in just below it. The classifier's clear and reliable lead is measured at 100,000 labels, where it came out ahead of both AI models in every one of 10,000 reshuffled re-runs of the test. Labelling more than 2,000 complaints buys a wider margin, not a different answer.
 
 **What it costs.** Labelling 2,000 complaints takes about 25 staff hours: about $614 at a US customer-service wage, or about $1,200 at a compliance-officer wage. That is a one-off cost. The same $614 would pay the stronger AI model to route about 674,000 complaints, and its price is due to double on 1 January 2027.
 

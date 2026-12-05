@@ -254,7 +254,7 @@ Labelling cost is a one-off at the main wage; high-wage figures are 1.95 times l
 
 So the answer to the brief's third question depends on which measure the bank cares about. The two break-evens do not differ by degree; they point in opposite directions.
 
-The two halves do not carry equal weight. Method A's accuracy lead over both LLMs held in every one of 10,000 paired resamples of the test set. Flash's 0.044 macro-F1 lead (95% interval −0.001 to +0.094) is suggestive rather than established: neither "Flash wins" nor "there is no difference" describes it.
+The two halves do not carry equal weight. Method A **at 100,000 labels** held its accuracy lead over both LLMs in every one of 10,000 paired resamples of the test set. Flash's 0.044 macro-F1 lead (95% interval −0.001 to +0.094) is suggestive rather than established: neither "Flash wins" nor "there is no difference" describes it.
 
 | Comparison | Measured bracket | Read as | Interpolated | Labelling cost at upper bracket ($24.01 / $46.79) | Same money routes through that LLM |
 |---|---|---|---|---|---|
@@ -271,7 +271,7 @@ The two halves do not carry equal weight. Method A's accuracy lead over both LLM
 
 **The decision rule.** In the form the memo will carry:
 
-> Label about 2,000 complaints and use the classifier. It routes more complaints correctly than either LLM — a lead that held in every one of 10,000 resamples — and costs essentially nothing to run. On rare categories the evidence does not separate the two methods, so if rare-category accuracy is critical, run both on your own complaints before committing.
+> Label about 2,000 complaints and use the classifier. At that size it matches the stronger LLM on accuracy (0.837 against 0.832, mean of three draws — one draw fell just below), and costs essentially nothing to run. The classifier's *established* accuracy lead — ahead in every one of 10,000 resamples — is measured at 100,000 labels (0.869 against 0.832), so labelling beyond 2,000 widens the margin rather than changing the answer. On rare categories the evidence does not separate the two methods, so if rare-category accuracy is critical, run both on your own complaints before committing.
 
 Labelling 2,000 complaints costs about $614 at the main wage ($1,200 at the high wage), the same as routing about 674,000 complaints through Flash. This replaces an earlier draft rule that sent rare categories to the LLM at any volume; the bootstrap does not support that advantage as established.
 
