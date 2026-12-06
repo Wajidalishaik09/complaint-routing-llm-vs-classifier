@@ -1,6 +1,6 @@
 const T = require("./ieee_a4.js");
 const {
-  Packer, title, authorBlock, abstractBlock, h1, h1u, h2, resetNums,
+  Packer, title, authorBlock, twoAuthorBlock, abstractBlock, h1, h1u, h2, resetNums,
   p, run, bold, ital, bullet, table, tableCaption, resetTables,
   figure, figCaption, resetFigs, referenceList, ref, buildDoc, COL_WIDTH,
 } = T;
@@ -12,13 +12,22 @@ resetNums(); resetTables(); resetFigs();
 // ============================ FRONT MATTER ============================
 const front = [
   title("Complaint Routing at a Bank: A Cost-Aware Comparison of a Classical Text Classifier and Zero-Shot Large Language Models"),
-  ...authorBlock([
-    "Shaik Wajid Ali",
-    "Master of Artificial Intelligence in Business",
-    "S P Jain School of Global Management",
-    "Dubai, United Arab Emirates",
-    "wajid.am25dxb013@spjain.org",
-  ]),
+  ...twoAuthorBlock(
+    [
+      "Shaik Wajid Ali",
+      "Master of Artificial Intelligence in Business",
+      "S P Jain School of Global Management",
+      "Dubai, United Arab Emirates",
+      "wajid.am25dxb013@spjain.org",
+    ],
+    [
+      "Debashis Guha",
+      "Director, Master of Artificial Intelligence in Business",
+      "Chair, Centre for Research on Technology in Business",
+      "S P Jain School of Global Management",
+      "debashis.guha@spjain.org",
+    ]
+  ),
   ...abstractBlock(
     "A bank must route every written complaint to the product team that handles it. " +
     "This paper compares two automation options on the same sealed test set of 2,000 United States " +
@@ -365,7 +374,7 @@ A(p("For practice the implication is that a bank should choose by category rathe
 
 // ---------------- ACKNOWLEDGMENT ----------------
 A(h1u("Acknowledgment"));
-A(p("The author thanks Dr. Debashis Guha, Director of the Master of Artificial Intelligence in Business programme and Chair of the Centre for Research on Technology in Business at S P Jain School of Global Management, for proposing this research problem and for supervision throughout."));
+A(p("The authors thank the Centre for Research on Technology in Business at S P Jain School of Global Management for supporting this work, and the United States Consumer Financial Protection Bureau for publishing the complaint narratives archive on which it depends."));
 
 // ---------------- REFERENCES ----------------
 A(h1u("References"));

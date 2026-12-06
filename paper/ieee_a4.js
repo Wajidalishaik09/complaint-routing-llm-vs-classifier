@@ -1,7 +1,7 @@
 // IEEE conference template helper — matches the official A4 Word template exactly.
 // Specs extracted from conference-template-a4.docx (styles.xml + sectPr).
 const {
-  Paragraph, TextRun, Table, TableRow, TableCell, ImageRun,
+  Paragraph, TextRun, Table, TableRow, TableCell, ImageRun, BorderStyle,
   WidthType, ShadingType, AlignmentType, Packer, Document, SectionType,
 } = require("docx");
 const fs = require("fs");
@@ -79,6 +79,41 @@ function authorBlock(lines) {
     spacing: { before: i === 0 ? 360 : 0, after: i === lines.length - 1 ? 240 : 40 },
     children: [new TextRun({ text: t, size: SZ_AUTHOR, font: FONT, italics: i > 0 && i < lines.length - 1 })],
   }));
+}
+
+// Two authors side by side, IEEE style: borderless 2-column table,
+// each cell centred with name then italic affiliation lines then email.
+function twoAuthorBlock(colA, colB) {
+  const col = (lines) => new TableCell({
+    width: { size: 5000, type: WidthType.DXA },
+    borders: {
+      top: { style: BorderStyle.NONE, size: 0 }, bottom: { style: BorderStyle.NONE, size: 0 },
+      left: { style: BorderStyle.NONE, size: 0 }, right: { style: BorderStyle.NONE, size: 0 },
+    },
+    margins: { top: 0, bottom: 0, left: 60, right: 60 },
+    children: lines.map((t, i) => new Paragraph({
+      alignment: AlignmentType.CENTER,
+      spacing: { after: i === lines.length - 1 ? 0 : 40 },
+      children: [new TextRun({
+        text: t, size: SZ_AUTHOR, font: FONT,
+        italics: i > 0 && i < lines.length - 1,
+      })],
+    })),
+  });
+  return [
+    new Table({
+      width: { size: 10000, type: WidthType.DXA },
+      columnWidths: [5000, 5000],
+      borders: {
+        top: { style: BorderStyle.NONE, size: 0 }, bottom: { style: BorderStyle.NONE, size: 0 },
+        left: { style: BorderStyle.NONE, size: 0 }, right: { style: BorderStyle.NONE, size: 0 },
+        insideHorizontal: { style: BorderStyle.NONE, size: 0 },
+        insideVertical: { style: BorderStyle.NONE, size: 0 },
+      },
+      rows: [new TableRow({ children: [col(colA), col(colB)] })],
+    }),
+    new Paragraph({ spacing: { after: 240 }, children: [] }),
+  ];
 }
 
 // Abstract: 9pt BOLD, justified, first-line indent 13.6pt
@@ -271,7 +306,7 @@ function buildDoc(frontChildren, bodyChildren) {
 module.exports = {
   Paragraph, TextRun, Packer, AlignmentType,
   COL_WIDTH, SZ_BODY, SZ_TINY,
-  title, authorBlock, abstractBlock,
+  title, authorBlock, twoAuthorBlock, abstractBlock,
   h1, h1u, h2, h3, resetNums,
   p, run, bold, ital, bullet,
   table, tableCaption, resetTables,
